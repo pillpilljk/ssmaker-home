@@ -5070,6 +5070,14 @@
           else if (isFullVi) collapseBtn.innerHTML = `<span>📁</span> Thu gọn tất cả`;
           else collapseBtn.innerHTML = `<span>📁</span> 모두 접기`;
         }
+
+        // Sync current language mode to localStorage & lesson-plan links
+        const langMode = isFullMn ? "mn" : isFullVi ? "vi" : isSubMn ? "sub-mn" : isSubVi ? "sub-vi" : "ko";
+        try { localStorage.setItem("rumi_lang_mode", langMode); } catch (e) {}
+        document.querySelectorAll('a[href^="lesson-plan.html"]').forEach(a => {
+          const base = a.getAttribute("href").split("&lang=")[0];
+          a.setAttribute("href", langMode === "ko" ? base : `${base}&lang=${langMode}`);
+        });
       }
 
       if (subMnBtn) {

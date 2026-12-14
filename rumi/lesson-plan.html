@@ -473,10 +473,94 @@
       .note-cell { display: none; }
     }
 
+    /* 다국어 전환 툴바 & 보조자막 스타일 */
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .lang-control-box {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 3px 6px;
+      gap: 4px;
+    }
+    .lang-control-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 0 4px 0 6px;
+      white-space: nowrap;
+    }
+    .lang-pill-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .lang-pill-btn:hover { background: rgba(255, 255, 255, 0.3); }
+    .lang-pill-btn.active {
+      background: #fef08a !important;
+      color: #854d0e !important;
+      border-color: #fde047 !important;
+    }
+    .lang-pill-btn.active-mn {
+      background: #dc2626 !important;
+      color: white !important;
+      border-color: #f87171 !important;
+    }
+    .lang-pill-btn.active-vi {
+      background: #10b981 !important;
+      color: white !important;
+      border-color: #34d399 !important;
+    }
+    .sub-line {
+      display: block;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-top: 5px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .sub-line.mn {
+      color: #92400e;
+      background: #fef3c7;
+      border-left: 3px solid #f59e0b;
+    }
+    .sub-line.vi {
+      color: #065f46;
+      background: #ecfdf5;
+      border-left: 3px solid #10b981;
+    }
+    .plan-hero .sub-line.mn {
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.24);
+      border-left-color: #fde047;
+    }
+    .plan-hero .sub-line.vi {
+      color: #a7f3d0;
+      background: rgba(0, 0, 0, 0.24);
+      border-left-color: #34d399;
+    }
+
     /* A4 인쇄 최적화 */
     @media print {
       body { background: white; }
-      .topbar { display: none !important; }
+      .topbar, .lang-bar { display: none !important; }
       .sheet {
         max-width: none;
         margin: 0;
@@ -501,7 +585,7 @@
   <nav class="topbar" aria-label="교안 탐색 도구">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <a href="index.html" class="btn">← 커리큘럼으로</a>
+        <a href="index.html" id="backBtn" class="btn">← 커리큘럼으로</a>
         <select id="lessonSelect" class="lesson-select" aria-label="차시 선택"></select>
       </div>
       <div class="topbar-right">
@@ -514,6 +598,8 @@
 
   <article class="sheet" id="planContainer"></article>
 
+  <script src="lesson-plan-i18n-mn.js"></script>
+  <script src="lesson-plan-i18n-vi.js"></script>
   <script>
     const LESSON_PLANS = [
       {
@@ -1436,6 +1522,82 @@
       }
     ];
 
+    const LP_UI_KO = {
+      backBtn: "← 커리큘럼으로",
+      prevBtn: "◀ 이전 차시",
+      nextBtn: "다음 차시 ▶",
+      printBtn: "🖨️ 인쇄 / PDF 저장",
+      subLabel: "🌐 보조자막:",
+      fullLabel: "🗣️ 전체 변환:",
+      stageBadge: "🟢 1단계 기본 활동 예시 교안",
+      subtitlePrefix: "핵심 1단계 활동:",
+      subtitleSuffix: "— 교사용 표준 교수학습과정안 (40분 기준)",
+      sec1: "📋 1. 수업 개요 (Lesson Overview)",
+      sec1Tag: "표준 교수학습과정안",
+      thLesson: "적용 차시",
+      thMode: "적용 모드",
+      thTarget: "대상 학령",
+      thDuration: "권장 시간",
+      thConcepts: "핵심 개념",
+      thLink: "교과 연계",
+      hwFeedback: "🔔 하드웨어 선택 및 동작 피드백 (최신 펌웨어 기준):",
+      goalsTitle: "🎯 학습 목표 (Objectives)",
+      materialsTitle: "🎒 준비물 (Materials)",
+      matTeacher: "[교사용]",
+      matStudent: "[학생·모둠용]",
+      sec2: "⏱️ 2. 본시 교수학습 과정안 (40분 수업 흐름)",
+      sec2Tag: "도입 → 탐색 → 1단계 활동 → 정리",
+      thPhase: "단계 (시간)",
+      thActivity: "교수 · 학습 활동 (교사 발문 T / 예상 반응 S)",
+      thNote: "유의점(▲) 및 자료(※)",
+      pIntro: "도입", pIntroTime: "5분",
+      pExplore: "전개 1", pExploreTime: "10분",
+      pCore: "전개 2<br>1단계 활동", pCoreTime: "20분",
+      pWrap: "정리", pWrapTime: "5분",
+      coreHeading: "▣ 1단계 핵심 활동:",
+      coreNote: "▲ 2~3인 1조로 역할을 교대하며 모든 학생이 직접 조작하도록 순회 지도함.<br>※ 모둠별 루미 1대, 활동지",
+      sec3: "🟢 3. 1단계 활동 실전 진행 가이드 & 디버깅 팁",
+      sec3Tag: "모둠 협동 놀이",
+      stepBadge: "Step-by-Step 4단계",
+      rolesTitle: "👥 추천 모둠 역할 분담 (2~3인 1조, 라운드별 교대):",
+      debugTitle: "🛠️ 현장 디버깅(시행착오 해결) 질문 가이드:",
+      sec4: "📝 4. 수업 활용 미니 활동지 (복사·인쇄용 예시)",
+      sec4Tag: "학생 기록지",
+      wsMeta: "반: _______ &nbsp;|&nbsp; 이름(모둠): ______________",
+      sec5: "📊 5. 수준별 지도 방안 & 관찰 평가 기준",
+      sec5Tag: "개별화 교육 · 루브릭",
+      diffSupport: "🌱 도움이 필요한 학생 (스캐폴딩 지원)",
+      diffExtend: "🚀 심화 도전 (2단계 응용·확장 연계)",
+      thLevel: "평가 수준",
+      thCriteria: "관찰 평가 기준 (1단계 활동 중심)",
+      footer: "루미(Rumi) 언플러그드 교사용 예시 교안 · 최신 펌웨어(lumi261210) 동작 기준 · 인쇄 시 A4 용지에 최적화됩니다.",
+      lessonUnitPrefix: "차시."
+    };
+
+    let currentLangMode = "ko"; // "ko" | "mn" | "vi" | "sub-mn" | "sub-vi"
+
+    function getInitialLangMode() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("lang");
+      if (["ko", "mn", "vi", "sub-mn", "sub-vi"].includes(q)) return q;
+      try {
+        const saved = localStorage.getItem("rumi_lang_mode");
+        if (["ko", "mn", "vi", "sub-mn", "sub-vi"].includes(saved)) return saved;
+      } catch (e) {}
+      return "ko";
+    }
+
+    function setLangMode(mode) {
+      currentLangMode = mode;
+      try { localStorage.setItem("rumi_lang_mode", mode); } catch (e) {}
+      const url = new URL(window.location.href);
+      if (mode === "ko") url.searchParams.delete("lang");
+      else url.searchParams.set("lang", mode);
+      window.history.replaceState({}, "", url);
+      populateLessonSelect();
+      renderPlan(getLessonId());
+    }
+
     function getLessonId() {
       const params = new URLSearchParams(window.location.search);
       const id = parseInt(params.get("id"), 10);
@@ -1443,75 +1605,133 @@
       return 1;
     }
 
-    function renderPlan(id) {
-      const plan = LESSON_PLANS.find(p => p.id === id) || LESSON_PLANS[0];
-      document.title = `[${plan.id}차시 예시 교안] ${plan.title} - 루미(Rumi) 언플러그드`;
+    function getUiDict() {
+      if (currentLangMode === "mn" && window.LP_UI_MN) return window.LP_UI_MN;
+      if (currentLangMode === "vi" && window.LP_UI_VI) return window.LP_UI_VI;
+      return LP_UI_KO;
+    }
 
+    function getPlanData(id) {
+      const ko = LESSON_PLANS.find(p => p.id === id) || LESSON_PLANS[0];
+      const mn = (window.LP_PLANS_MN && window.LP_PLANS_MN[ko.id]) ? { ...ko, ...window.LP_PLANS_MN[ko.id] } : ko;
+      const vi = (window.LP_PLANS_VI && window.LP_PLANS_VI[ko.id]) ? { ...ko, ...window.LP_PLANS_VI[ko.id] } : ko;
+      const active = (currentLangMode === "mn") ? mn : (currentLangMode === "vi") ? vi : ko;
+      const sub = (currentLangMode === "sub-mn") ? mn : (currentLangMode === "sub-vi") ? vi : null;
+      return { ko, mn, vi, active, sub };
+    }
+
+    function subHtml(text) {
+      if (!text) return "";
+      if (currentLangMode === "sub-mn") return `<span class="sub-line mn">🇲🇳 ${text}</span>`;
+      if (currentLangMode === "sub-vi") return `<span class="sub-line vi">🇻🇳 ${text}</span>`;
+      return "";
+    }
+
+    function populateLessonSelect() {
       const selectEl = document.getElementById("lessonSelect");
-      selectEl.value = String(plan.id);
+      const ui = getUiDict();
+      const curVal = String(getLessonId());
+      selectEl.innerHTML = "";
+      LESSON_PLANS.forEach(ko => {
+        const { active } = getPlanData(ko.id);
+        const opt = document.createElement("option");
+        opt.value = String(ko.id);
+        const prefix = currentLangMode === "vi" ? `Bài ${ko.id}. ` : `${ko.id}${ui.lessonUnitPrefix} `;
+        opt.textContent = `${prefix}${active.title}`;
+        selectEl.appendChild(opt);
+      });
+      selectEl.value = curVal;
+    }
+
+    function renderPlan(id) {
+      const ui = getUiDict();
+      const { active: plan, sub } = getPlanData(id);
+      const lessonLabel = currentLangMode === "vi" ? `Bài ${plan.id}` : (currentLangMode === "mn" ? `${plan.id}-р хичээл` : `${plan.id}차시`);
+      document.title = `[${lessonLabel}] ${plan.title} - Rumi`;
+      document.documentElement.lang = (currentLangMode === "mn") ? "mn" : (currentLangMode === "vi") ? "vi" : "ko";
+
+      document.getElementById("backBtn").textContent = ui.backBtn;
+      document.getElementById("prevBtn").textContent = ui.prevBtn;
+      document.getElementById("nextBtn").textContent = ui.nextBtn;
+      document.getElementById("printBtn").textContent = ui.printBtn;
+      document.getElementById("lessonSelect").value = String(plan.id);
       document.getElementById("prevBtn").disabled = plan.id <= 1;
       document.getElementById("nextBtn").disabled = plan.id >= LESSON_PLANS.length;
 
       const container = document.getElementById("planContainer");
       container.innerHTML = `
         <header class="plan-hero">
+          <div class="lang-bar">
+            <div class="lang-control-box">
+              <span class="lang-control-title">${ui.subLabel}</span>
+              <button type="button" class="lang-pill-btn ${currentLangMode === 'sub-mn' ? 'active' : ''}" data-lang="sub-mn">🇲🇳 몽골어</button>
+              <button type="button" class="lang-pill-btn ${currentLangMode === 'sub-vi' ? 'active-vi' : ''}" data-lang="sub-vi">🇻🇳 Tiếng Việt</button>
+            </div>
+            <div class="lang-control-box">
+              <span class="lang-control-title">${ui.fullLabel}</span>
+              <button type="button" class="lang-pill-btn ${currentLangMode === 'ko' || currentLangMode.startsWith('sub-') ? 'active' : ''}" data-lang="ko">🇰🇷 한국어</button>
+              <button type="button" class="lang-pill-btn ${currentLangMode === 'mn' ? 'active-mn' : ''}" data-lang="mn">🇲🇳 Монгол</button>
+              <button type="button" class="lang-pill-btn ${currentLangMode === 'vi' ? 'active-vi' : ''}" data-lang="vi">🇻🇳 Tiếng Việt</button>
+            </div>
+          </div>
           <div class="plan-badges">
             <span class="pill">📚 ${plan.unit}</span>
-            <span class="pill">🤖 ${plan.id}차시 · ${plan.modeText}</span>
-            <span class="pill stage">🟢 1단계 기본 활동 예시 교안</span>
+            <span class="pill">🤖 ${lessonLabel} · ${plan.modeText}</span>
+            <span class="pill stage">${ui.stageBadge}</span>
           </div>
-          <h1 class="plan-title">${plan.id}차시. ${plan.title}</h1>
-          <p class="plan-subtitle">핵심 1단계 활동: <strong>「${plan.stage1Title}」</strong> — 교사용 표준 교수학습과정안 (40분 기준)</p>
+          <h1 class="plan-title">${lessonLabel}. ${plan.title}${sub ? subHtml(sub.title) : ""}</h1>
+          <p class="plan-subtitle">${ui.subtitlePrefix} <strong>「${plan.stage1Title}」</strong> ${ui.subtitleSuffix}${sub ? subHtml(sub.stage1Title) : ""}</p>
         </header>
 
         <div class="plan-body">
           <!-- 1. 수업 개요 -->
           <section>
             <h2 class="section-h">
-              <span>📋 1. 수업 개요 (Lesson Overview)</span>
-              <span class="tag-sub">표준 교수학습과정안</span>
+              <span>${ui.sec1}</span>
+              <span class="tag-sub">${ui.sec1Tag}</span>
             </h2>
             <table class="meta-table">
               <tbody>
                 <tr>
-                  <th>적용 차시</th>
-                  <td><strong>${plan.id}차시</strong> (${plan.unit})</td>
-                  <th>적용 모드</th>
+                  <th>${ui.thLesson}</th>
+                  <td><strong>${lessonLabel}</strong> (${plan.unit})</td>
+                  <th>${ui.thMode}</th>
                   <td><strong>${plan.modeText}</strong></td>
                 </tr>
                 <tr>
-                  <th>대상 학령</th>
+                  <th>${ui.thTarget}</th>
                   <td>${plan.target}</td>
-                  <th>권장 시간</th>
+                  <th>${ui.thDuration}</th>
                   <td>${plan.duration}</td>
                 </tr>
                 <tr>
-                  <th>핵심 개념</th>
+                  <th>${ui.thConcepts}</th>
                   <td>${plan.concepts.map(c => `<span style="display:inline-block;background:#eff6ff;color:#1d4ed8;padding:1px 8px;border-radius:999px;font-size:0.8rem;font-weight:700;margin:1px 3px 1px 0;">#${c}</span>`).join("")}</td>
-                  <th>교과 연계</th>
+                  <th>${ui.thLink}</th>
                   <td>${plan.curriculumLink}</td>
                 </tr>
               </tbody>
             </table>
             <div class="mode-feedback-box">
-              <strong>🔔 하드웨어 선택 및 동작 피드백 (최신 펌웨어 기준):</strong><br>
+              <strong>${ui.hwFeedback}</strong><br>
               ${plan.modeFeedback}
+              ${sub ? subHtml(sub.modeFeedback) : ""}
             </div>
           </section>
 
           <!-- 2. 학습 목표 및 준비물 -->
           <section class="two-col">
             <div class="info-card">
-              <h3>🎯 학습 목표 (Objectives)</h3>
+              <h3>${ui.goalsTitle}</h3>
               <ul>
-                ${plan.goals.map(g => `<li>${g}</li>`).join("")}
+                ${plan.goals.map((g, i) => `<li>${g}${sub && sub.goals[i] ? subHtml(sub.goals[i]) : ""}</li>`).join("")}
               </ul>
             </div>
             <div class="info-card">
-              <h3>🎒 준비물 (Materials)</h3>
+              <h3>${ui.materialsTitle}</h3>
               <ul>
-                <li><strong>[교사용]</strong> ${plan.teacherMaterials}</li>
-                <li><strong>[학생·모둠용]</strong> ${plan.studentMaterials}</li>
+                <li><strong>${ui.matTeacher}</strong> ${plan.teacherMaterials}${sub ? subHtml(sub.teacherMaterials) : ""}</li>
+                <li><strong>${ui.matStudent}</strong> ${plan.studentMaterials}${sub ? subHtml(sub.studentMaterials) : ""}</li>
               </ul>
             </div>
           </section>
@@ -1519,57 +1739,60 @@
           <!-- 3. 40분 교수학습 과정안 -->
           <section>
             <h2 class="section-h">
-              <span>⏱️ 2. 본시 교수학습 과정안 (40분 수업 흐름)</span>
-              <span class="tag-sub">도입 → 탐색 → 1단계 활동 → 정리</span>
+              <span>${ui.sec2}</span>
+              <span class="tag-sub">${ui.sec2Tag}</span>
             </h2>
             <table class="flow-table">
               <thead>
                 <tr>
-                  <th>단계 (시간)</th>
-                  <th>교수 · 학습 활동 (교사 발문 T / 예상 반응 S)</th>
-                  <th class="note-cell">유의점(▲) 및 자료(※)</th>
+                  <th>${ui.thPhase}</th>
+                  <th>${ui.thActivity}</th>
+                  <th class="note-cell">${ui.thNote}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td class="phase-cell">도입<br><span class="phase-time">5분</span></td>
+                  <td class="phase-cell">${ui.pIntro}<br><span class="phase-time">${ui.pIntroTime}</span></td>
                   <td>
                     <div class="flow-title">▣ ${plan.intro.title}</div>
                     <div class="dialogue-box">
                       <div class="t-line">T: ${plan.intro.t}</div>
                       <div class="s-line">S: ${plan.intro.s}</div>
+                      ${sub ? subHtml(`T: ${sub.intro.t}`) : ""}
                     </div>
                   </td>
                   <td class="note-cell">${plan.intro.note.replace(/\n/g, "<br>")}</td>
                 </tr>
                 <tr>
-                  <td class="phase-cell">전개 1<br><span class="phase-time">10분</span></td>
+                  <td class="phase-cell">${ui.pExplore}<br><span class="phase-time">${ui.pExploreTime}</span></td>
                   <td>
                     <div class="flow-title">▣ ${plan.explore.title}</div>
                     <div class="dialogue-box">
                       <div class="t-line">T: ${plan.explore.t}</div>
                       <div class="s-line">S: ${plan.explore.s}</div>
+                      ${sub ? subHtml(`T: ${sub.explore.t}`) : ""}
                     </div>
                   </td>
                   <td class="note-cell">${plan.explore.note.replace(/\n/g, "<br>")}</td>
                 </tr>
                 <tr>
-                  <td class="phase-cell phase-core">전개 2<br>1단계 활동<br><span class="phase-time">20분</span></td>
+                  <td class="phase-cell phase-core">${ui.pCore}<br><span class="phase-time">${ui.pCoreTime}</span></td>
                   <td>
-                    <div class="flow-title">▣ 1단계 핵심 활동: 「${plan.stage1Title}」</div>
+                    <div class="flow-title">${ui.coreHeading} 「${plan.stage1Title}」</div>
                     <ol style="padding-left:18px; margin-top:6px;">
-                      ${plan.stage1Steps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join("")}
+                      ${plan.stage1Steps.map((s, i) => `<li style="margin-bottom:4px;">${s}${sub && sub.stage1Steps[i] ? subHtml(sub.stage1Steps[i]) : ""}</li>`).join("")}
                     </ol>
                   </td>
-                  <td class="note-cell">▲ 2~3인 1조로 역할을 교대하며 모든 학생이 직접 조작하도록 순회 지도함.<br>※ 모둠별 루미 1대, 활동지</td>
+                  <td class="note-cell">${ui.coreNote}</td>
                 </tr>
                 <tr>
-                  <td class="phase-cell">정리<br><span class="phase-time">5분</span></td>
+                  <td class="phase-cell">${ui.pWrap}<br><span class="phase-time">${ui.pWrapTime}</span></td>
                   <td>
                     <div class="flow-title">▣ ${plan.wrapUp.title}</div>
                     <div class="dialogue-box">
                       <div class="t-line">T: ${plan.wrapUp.t}</div>
                       <div class="s-line">S: ${plan.wrapUp.s}</div>
+                      ${sub ? subHtml(`T: ${sub.wrapUp.t}`) : ""}
                     </div>
                   </td>
                   <td class="note-cell">${plan.wrapUp.note.replace(/\n/g, "<br>")}</td>
@@ -1581,46 +1804,47 @@
           <!-- 4. 1단계 활동 실전 가이드 & 디버깅 -->
           <section>
             <h2 class="section-h">
-              <span>🟢 3. 1단계 활동 실전 진행 가이드 & 디버깅 팁</span>
-              <span class="tag-sub">모둠 협동 놀이</span>
+              <span>${ui.sec3}</span>
+              <span class="tag-sub">${ui.sec3Tag}</span>
             </h2>
             <div class="stage1-box">
               <div class="stage1-header">
                 <div class="stage1-title">🎮 ${plan.stage1Title}</div>
-                <span class="stage1-badge">Step-by-Step 4단계</span>
+                <span class="stage1-badge">${ui.stepBadge}</span>
               </div>
               <ol class="step-list">
                 ${plan.stage1Steps.map((st, idx) => `
                   <li class="step-item">
                     <span class="step-num">STEP ${idx + 1}</span>
-                    <div>${st}</div>
+                    <div>${st}${sub && sub.stage1Steps[idx] ? subHtml(sub.stage1Steps[idx]) : ""}</div>
                   </li>
                 `).join("")}
               </ol>
-              <div style="font-size:0.84rem; font-weight:800; color:#14532d; margin-top:6px;">👥 추천 모둠 역할 분담 (2~3인 1조, 라운드별 교대):</div>
+              <div style="font-size:0.84rem; font-weight:800; color:#14532d; margin-top:6px;">${ui.rolesTitle}</div>
               <div class="roles-strip">
                 ${plan.roles.map(r => `<span class="role-chip">${r}</span>`).join("")}
               </div>
             </div>
 
             <div class="debug-box" style="margin-top:14px;">
-              <strong>🛠️ 현장 디버깅(시행착오 해결) 질문 가이드:</strong><br>
+              <strong>${ui.debugTitle}</strong><br>
               ${plan.debugging}
+              ${sub ? subHtml(sub.debugging) : ""}
             </div>
           </section>
 
           <!-- 5. 인쇄용 미니 활동지 -->
           <section>
             <h2 class="section-h">
-              <span>📝 4. 수업 활용 미니 활동지 (복사·인쇄용 예시)</span>
-              <span class="tag-sub">학생 기록지</span>
+              <span>${ui.sec4}</span>
+              <span class="tag-sub">${ui.sec4Tag}</span>
             </h2>
             <div class="worksheet-box">
               <div class="ws-header">
                 <div class="ws-title">${plan.worksheet.title}</div>
-                <div class="ws-meta">반: _______ &nbsp;|&nbsp; 이름(모둠): ______________</div>
+                <div class="ws-meta">${ui.wsMeta}</div>
               </div>
-              <p style="font-size:0.86rem; color:var(--gray-600); margin-bottom:8px;">👉 ${plan.worksheet.guide}</p>
+              <p style="font-size:0.86rem; color:var(--gray-600); margin-bottom:8px;">👉 ${plan.worksheet.guide}${sub ? subHtml(sub.worksheet.guide) : ""}</p>
               <table class="ws-table">
                 <thead>
                   <tr>${plan.worksheet.headers.map(h => `<th>${h}</th>`).join("")}</tr>
@@ -1635,31 +1859,31 @@
           <!-- 6. 수준별 지도 & 관찰 평가 기준 -->
           <section>
             <h2 class="section-h">
-              <span>📊 5. 수준별 지도 방안 & 관찰 평가 기준</span>
-              <span class="tag-sub">개별화 교육 · 루브릭</span>
+              <span>${ui.sec5}</span>
+              <span class="tag-sub">${ui.sec5Tag}</span>
             </h2>
             <div class="diff-grid" style="margin-bottom:14px;">
               <div class="diff-card support">
-                <strong>🌱 도움이 필요한 학생 (스캐폴딩 지원)</strong>
-                <p style="margin-top:6px;">${plan.support}</p>
+                <strong>${ui.diffSupport}</strong>
+                <p style="margin-top:6px;">${plan.support}${sub ? subHtml(sub.support) : ""}</p>
               </div>
               <div class="diff-card extend">
-                <strong>🚀 심화 도전 (2단계 응용·확장 연계)</strong>
-                <p style="margin-top:6px;">${plan.extend}</p>
+                <strong>${ui.diffExtend}</strong>
+                <p style="margin-top:6px;">${plan.extend}${sub ? subHtml(sub.extend) : ""}</p>
               </div>
             </div>
             <table class="rubric-table">
               <thead>
                 <tr>
-                  <th style="width:18%;">평가 수준</th>
-                  <th>관찰 평가 기준 (1단계 활동 중심)</th>
+                  <th style="width:18%;">${ui.thLevel}</th>
+                  <th>${ui.thCriteria}</th>
                 </tr>
               </thead>
               <tbody>
-                ${plan.rubric.map(([lvl, desc]) => `
+                ${plan.rubric.map(([lvl, desc], i) => `
                   <tr>
                     <td style="text-align:center; font-weight:800; color:var(--primary-dark);">${lvl}</td>
-                    <td>${desc}</td>
+                    <td>${desc}${sub && sub.rubric[i] ? subHtml(sub.rubric[i][1]) : ""}</td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -1667,10 +1891,18 @@
           </section>
         </div>
 
-        <footer class="plan-footer">
-          루미(Rumi) 언플러그드 교사용 예시 교안 · 최신 펌웨어(lumi261210) 동작 기준 · 인쇄 시 A4 용지에 최적화됩니다.
-        </footer>
+        <footer class="plan-footer">${ui.footer}</footer>
       `;
+
+      // Bind language toggle buttons
+      container.querySelectorAll(".lang-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-lang");
+          if (target === "sub-mn" && currentLangMode === "sub-mn") setLangMode("ko");
+          else if (target === "sub-vi" && currentLangMode === "sub-vi") setLangMode("ko");
+          else setLangMode(target);
+        });
+      });
     }
 
     function navigateToLesson(id) {
@@ -1682,18 +1914,11 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const selectEl = document.getElementById("lessonSelect");
-      LESSON_PLANS.forEach(p => {
-        const opt = document.createElement("option");
-        opt.value = String(p.id);
-        opt.textContent = `${p.id}차시. ${p.title} (${p.modeText.split(" ")[0]} ${p.modeText.split(" ")[1] || ""})`.trim();
-        selectEl.appendChild(opt);
-      });
+      currentLangMode = getInitialLangMode();
+      populateLessonSelect();
+      renderPlan(getLessonId());
 
-      const currentId = getLessonId();
-      renderPlan(currentId);
-
-      selectEl.addEventListener("change", (e) => {
+      document.getElementById("lessonSelect").addEventListener("change", (e) => {
         navigateToLesson(parseInt(e.target.value, 10));
       });
 
@@ -1712,6 +1937,8 @@
       });
 
       window.addEventListener("popstate", () => {
+        currentLangMode = getInitialLangMode();
+        populateLessonSelect();
         renderPlan(getLessonId());
       });
     });
