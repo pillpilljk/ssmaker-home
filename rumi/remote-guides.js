@@ -42,9 +42,9 @@ window.RUMI_REMOTE_GUIDES = {
         title: { ko: "🎚️ 중앙 기능 버튼 (3옥타브 음역 변경)", mn: "🎚️ Голын товчлуур (3 октав шилжүүлэх)", vi: "🎚️ Phím chức năng giữa (Chuyển 3 quãng tám)" },
         color: "#ea580c",
         buttons: [
-          { key: "기본", badgeColor: "#64748b", ko: "L1/R1을 누르지 않으면 기본 5옥타브 (524~1046Hz)로 연주", mn: "L1/R1 дарахгүй бол үндсэн 5-р октав (524~1046Hz)", vi: "Không giữ L1/R1: Chơi mặc định ở quãng 5 (524~1046Hz)" },
-          { key: "L1 + 음계", badgeColor: "#0284c7", ko: "L1을 누른 채 음계 버튼을 누르면 한 옥타브 아래 4옥타브 (262~523Hz, 낮은 음)", mn: "L1 дарсан чигээр тогловол 1 октав доош 4-р октав (262~523Hz)", vi: "Giữ L1 + phím nốt: Hạ 1 quãng xuống quãng 4 (262~523Hz, âm trầm)" },
-          { key: "R1 + 음계", badgeColor: "#dc2626", ko: "R1을 누른 채 음계 버튼을 누르면 한 옥타브 위 6옥타브 (1048~2092Hz, 높은 음)", mn: "R1 дарсан чигээр тогловол 1 октав дээш 6-р октав (1048~2092Hz)", vi: "Giữ R1 + phím nốt: Nâng 1 quãng lên quãng 6 (1048~2092Hz, âm cao)" }
+          { key: "DEFAULT", badgeColor: "#64748b", ko: "L1/R1을 누르지 않으면 기본 5옥타브 (524~1046Hz)로 연주", mn: "L1/R1 дарахгүй бол үндсэн 5-р октав (524~1046Hz)", vi: "Không giữ L1/R1: Chơi mặc định ở quãng 5 (524~1046Hz)" },
+          { key: "L1 + KEY", badgeColor: "#0284c7", ko: "L1을 누른 채 음계 버튼을 누르면 한 옥타브 아래 4옥타브 (262~523Hz, 낮은 음)", mn: "L1 дарсан чигээр тогловол 1 октав доош 4-р октав (262~523Hz)", vi: "Giữ L1 + phím nốt: Hạ 1 quãng xuống quãng 4 (262~523Hz, âm trầm)" },
+          { key: "R1 + KEY", badgeColor: "#dc2626", ko: "R1을 누른 채 음계 버튼을 누르면 한 옥타브 위 6옥타브 (1048~2092Hz, 높은 음)", mn: "R1 дарсан чигээр тогловол 1 октав дээш 6-р октав (1048~2092Hz)", vi: "Giữ R1 + phím nốt: Nâng 1 quãng lên quãng 6 (1048~2092Hz, âm cao)" }
         ]
       }
     ]

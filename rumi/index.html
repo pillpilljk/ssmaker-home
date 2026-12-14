@@ -1833,13 +1833,19 @@
         <div class="lang-btn-group">
           <!-- 보조자막 선택 (Subtitles) -->
           <div class="lang-control-box">
-            <span class="lang-control-title">🌐 보조자막:</span>
-            <button id="subMnBtn" class="lang-pill-btn" title="몽골어 보조자막 켜기/끄기">🇲🇳 몽골어</button>
+            <span class="lang-control-title">
+              <span class="ko-txt">🌐 보조자막:</span><span class="mn-txt">🌐 Дэд хадмал:</span><span class="vi-txt">🌐 Phụ đề:</span>
+            </span>
+            <button id="subMnBtn" class="lang-pill-btn" title="몽골어 보조자막 켜기/끄기">
+              <span class="ko-txt">🇲🇳 몽골어</span><span class="mn-txt">🇲🇳 Монгол</span><span class="vi-txt">🇲🇳 Mông Cổ</span>
+            </button>
             <button id="subViBtn" class="lang-pill-btn" title="베트남어 보조자막 켜기/끄기">🇻🇳 Tiếng Việt</button>
           </div>
           <!-- 전체 언어 변환 (Full Language) -->
           <div class="lang-control-box">
-            <span class="lang-control-title">🗣️ 전체 변환:</span>
+            <span class="lang-control-title">
+              <span class="ko-txt">🗣️ 전체 변환:</span><span class="mn-txt">🗣️ Бүтэн орчуулга:</span><span class="vi-txt">🗣️ Chuyển toàn bộ:</span>
+            </span>
             <button id="langKoBtn" class="lang-pill-btn active" title="한국어로 보기">🇰🇷 한국어</button>
             <button id="langMnBtn" class="lang-pill-btn" title="Бүх текстийг Монгол хэлээр харах">🇲🇳 Монгол</button>
             <button id="langViBtn" class="lang-pill-btn" title="Xem toàn bộ bằng Tiếng Việt">🇻🇳 Tiếng Việt</button>
@@ -4344,8 +4350,62 @@
       "상태 머신(FSM)": "Төлөвийн машин (FSM)",
       "순발력 배틀": "Хурдны өрсөлдөөн",
       "순차 구조(Sequence)": "Дараалсан бүтэц",
-      "알고리즘 역산(Reverse)": "Урвуу тооцоолол (Reverse)"
+      "알고리즘 역산(Reverse)": "Урвуу тооцоолол (Reverse)",
+      "2.4GHz 무선 수신 모듈": "2.4GHz утасгүй хүлээн авагч",
+      "2cm 광폭 트랙 주행": "2см өргөн замаар явах",
+      "STEAM 예술 융합": "STEAM урлагийн нэгдэл",
+      "감도 자동 저장 메모리": "Мэдрэмж автоматаар хадгалах санах ой",
+      "내장 스피커 (주파수 생성)": "Суулгагдсан чанга яригч (Давтамж)",
+      "데이터-주파수 변환": "Өгөгдөл-давтамж хувиргалт",
+      "디지털 vs 아날로그": "Дижитал vs Аналог",
+      "메모리 배열": "Санах ойн массив",
+      "무선 패킷 통신": "Утасгүй пакет холбоо",
+      "바닥 낭떠러지(테두리) 감지": "Шалны ирмэг (хүрээ) мэдрэх",
+      "바닥 라인감지 센서 2개": "Шалны шугам мэдрэх 2 мэдрэгч",
+      "바닥 적외선 라인 센서 2개": "Шалны хэт улаан туяаны 2 мэдрэгч",
+      "바닥 트랙 센서 (2cm 감지)": "Шалны замын мэдрэгч (2см)",
+      "사전 보정 필수성": "Урьдчилсан тохируулга",
+      "상태 메모리": "Төлөвийн санах ой",
+      "상태 저장(Memory)": "Төлөв хадгалах (Memory)",
+      "센서 감도 캘리브레이션": "Мэдрэгчийн мэдрэмж тохируулах",
+      "신체 표현 예술": "Биеийн илэрхийллийн урлаг",
+      "십자 교차로(AND 조건)": "Замын уулзвар (AND нөхцөл)",
+      "양측 센서 밸런스": "Хоёр талын мэдрэгчийн тэнцвэр",
+      "역피드백(척력)": "Эсрэг эргэх холбоо (Түлхэх хүч)",
+      "연속적 데이터": "Тасралтгүй өгөгдөл",
+      "인공지능 배틀": "Хиймэл оюуны тулаан",
+      "전방 적외선 센서 (거리 변화)": "Урд IR мэдрэгч (Зайн өөрчлөлт)",
+      "전방 추돌 방지 센서": "Урд мөргөлдөөнөөс сэргийлэх мэдрэгч",
+      "전방 타겟 추적 센서": "Урд бай мөрдөх мэдрэгч",
+      "정밀 주차": "Нарийн зогсоолд байрлуулах",
+      "좌우 전방 센서 감도 비교": "Зүүн/баруун урд мэдрэгчийн харьцуулалт",
+      "좌우 차등 구동": "Зүүн/баруун ялгаатай хөтлөлт",
+      "차동 기어드 모터": "Дифференциал араат мотор",
+      "추적 및 회피 알고리즘": "Мөрдөх ба бултах алгоритм",
+      "후진 및 차등 조향": "Ухрах ба ялгаатай жолоодлого"
     };
+
+    function translateUnitFull(unitFull, lang) {
+      const m = unitFull.match(/(\d+)단원\/(\d+)차시(.*)/);
+      if (m) {
+        const suffix = m[3].includes("마스터") ? (lang === "mn" ? " Мастер" : " Master") : m[3];
+        return lang === "mn"
+          ? `${m[1]}-р бүлэг / ${m[2]}-р хичээл${suffix}`
+          : `Chương ${m[1]} / Bài ${m[2]}${suffix}`;
+      }
+      return unitFull;
+    }
+
+    function translateModeText(modeText, lang) {
+      if (modeText.includes("무선 조종기")) {
+        return lang === "mn" ? "Утасгүй удирдлага (2.4GHz RC)" : "Tay cầm không dây (2.4GHz RC)";
+      }
+      const m = modeText.match(/모드\s*(\d+)/);
+      if (m) {
+        return lang === "mn" ? `Горим ${m[1]}` : `Chế độ ${m[1]}`;
+      }
+      return modeText;
+    }
 
     function renderAccordion(data) {
       const container = document.getElementById("accordionContainer");
@@ -4573,7 +4633,9 @@
         let videoBlockHtml = "";
         if (item.videoId) {
           const ratioClass = (item.videoRatio === "16/9") ? "landscape" : "portrait";
-          const ratioBadge = (item.videoRatio === "16/9") ? "16:9 와이드" : "9:16 쇼츠";
+          const ratioBadgeHtml = (item.videoRatio === "16/9")
+            ? `<span class="ko-txt">16:9 와이드</span><span class="mn-txt">16:9 Өргөн</span><span class="vi-txt">16:9 Rộng</span>`
+            : `<span class="ko-txt">9:16 쇼츠</span><span class="mn-txt">9:16 Богино</span><span class="vi-txt">9:16 Shorts</span>`;
           const ytUrl = `https://youtu.be/${item.videoId}`;
           videoBlockHtml = `
             <div class="detail-block block-video">
@@ -4585,7 +4647,7 @@
                     <span class="mn-txt">Бодит ажиллагааны бичлэг (Video Demonstration)</span>
                     <span class="vi-txt">Video thao diễn chuyển động robot thực tế (Video Demonstration)</span>
                   </span>
-                  <span class="video-ratio-pill">${ratioBadge}</span>
+                  <span class="video-ratio-pill">${ratioBadgeHtml}</span>
                 </div>
                 <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="yt-pill-btn" title="새 창에서 유튜브로 열기">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="#ef4444"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
@@ -4778,9 +4840,9 @@
                 </div>
                 <div class="lesson-meta">
                   <div class="lesson-unit">
-                    <span>📚 ${item.unitFull}</span>
+                    <span>📚 <span class="ko-txt">${item.unitFull}</span><span class="mn-txt">${translateUnitFull(item.unitFull, 'mn')}</span><span class="vi-txt">${translateUnitFull(item.unitFull, 'vi')}</span></span>
                     <span style="color:var(--gray-400);">•</span>
-                    <span>${item.modeText}</span>
+                    <span><span class="ko-txt">${item.modeText}</span><span class="mn-txt">${translateModeText(item.modeText, 'mn')}</span><span class="vi-txt">${translateModeText(item.modeText, 'vi')}</span></span>
                     ${item.videoId ? `<span class="has-video-tag"><span class="ko-txt">🎬 영상 재생</span><span class="mn-txt">🎬 Бичлэг үзэх</span><span class="vi-txt">🎬 Xem video</span></span>` : ''}
                     <a href="lesson-plan.html?id=${item.id}" target="_blank" rel="noopener noreferrer" class="lesson-plan-chip" onclick="event.stopPropagation()" title="새 창에서 ${item.id}차시 1단계 예시 교안 열기">
                       <span>📄</span>
@@ -5178,6 +5240,14 @@
           else if (isFullVi) collapseBtn.innerHTML = `<span>📁</span> Thu gọn tất cả`;
           else collapseBtn.innerHTML = `<span>📁</span> 모두 접기`;
         }
+
+        // Update document lang & title
+        document.documentElement.lang = isFullMn ? "mn" : isFullVi ? "vi" : "ko";
+        document.title = isFullMn
+          ? "Руми (Rumi) Unplugged & Entry багшийн гарын авлага"
+          : isFullVi
+          ? "Rumi Unplugged & Lập trình khối Entry - Hướng dẫn giáo viên"
+          : "루미(Rumi) 언플러그드 & 엔트리 블록코딩 교사용 가이드 웹앱";
 
         // Sync current language mode to localStorage & lesson-plan links
         const langMode = isFullMn ? "mn" : isFullVi ? "vi" : isSubMn ? "sub-mn" : isSubVi ? "sub-vi" : "ko";

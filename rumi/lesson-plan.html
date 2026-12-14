@@ -1793,7 +1793,7 @@
           <div class="lang-bar">
             <div class="lang-control-box">
               <span class="lang-control-title">${ui.subLabel}</span>
-              <button type="button" class="lang-pill-btn ${currentLangMode === 'sub-mn' ? 'active' : ''}" data-lang="sub-mn">🇲🇳 몽골어</button>
+              <button type="button" class="lang-pill-btn ${currentLangMode === 'sub-mn' ? 'active' : ''}" data-lang="sub-mn">${currentLangMode === 'mn' ? '🇲🇳 Монгол' : (currentLangMode === 'vi' ? '🇲🇳 Mông Cổ' : '🇲🇳 몽골어')}</button>
               <button type="button" class="lang-pill-btn ${currentLangMode === 'sub-vi' ? 'active-vi' : ''}" data-lang="sub-vi">🇻🇳 Tiếng Việt</button>
             </div>
             <div class="lang-control-box">
