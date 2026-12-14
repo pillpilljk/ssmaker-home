@@ -1821,6 +1821,87 @@
       letter-spacing: 0.02em;
       box-shadow: 0 1px 3px rgba(0,0,0,0.15);
     }
+
+    /* 실제 엔트리 블록 이미지 도감 카드 */
+    .entry-compat-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 18px 0 24px;
+      font-size: 0.88rem;
+      color: #78350f;
+      line-height: 1.6;
+    }
+    .entry-cat-section {
+      margin-top: 32px;
+    }
+    .entry-cat-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .entry-cat-sub {
+      font-size: 0.88rem;
+      color: var(--gray-600);
+      margin-bottom: 14px;
+    }
+    .entry-img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .entry-img-card {
+      background: #ffffff;
+      border: 1px solid var(--gray-200);
+      border-top: 3px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .entry-img-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+    .entry-block-img-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 76px;
+    }
+    .entry-block-img-box img {
+      max-width: 100%;
+      max-height: 82px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+    .entry-block-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gray-900);
+    }
+    .entry-block-desc {
+      font-size: 0.84rem;
+      color: var(--gray-700);
+      line-height: 1.55;
+    }
   </style>
 </head>
 <body>
@@ -2231,7 +2312,7 @@
           <span class="ko-txt">검색 조건에 맞는 차시가 없습니다</span><span class="mn-txt">Хайлтын үр дүнд тохирох хичээл олдсонгүй</span><span class="vi-txt">Không tìm thấy bài học phù hợp với từ khóa tìm kiếm</span>
         </h3>
         <p style="color: var(--gray-500); font-size: 0.9rem;">
-          <span class="ko-txt">검색어나 단원 필터를 다시 확인해 주세요.</span><span class="mn-txt">Хайлтын үг эсвэл бүлгийн шүүлтүүрээ шалгана уу.</span><span class="vi-txt">검색어나 단원 필터를 다시 확인해 주세요.</span>
+          <span class="ko-txt">검색어나 단원 필터를 다시 확인해 주세요.</span><span class="mn-txt">Хайлтын үг эсвэл бүлгийн шүүлтүүрээ шалгана уу.</span><span class="vi-txt">Vui lòng kiểm tra lại từ khóa hoặc bộ lọc chương.</span>
         </p>
       </div>
 
@@ -2254,7 +2335,7 @@
             <div class="mn-sub">🇲🇳 Дунд, ахлах анги: Entry блок кодчлолоор 루미 роботыг удирдах практик дадлагын заавар</div>
         <div class="vi-sub">🇻🇳 Tiểu học & THCS: Hướng dẫn thực hành điều khiển robot Rumi bằng lập trình khối Entry</div>
           </div>
-          <span class="badge-entry">Target: 9~14 нас (3~8-р анги)</span>
+          <span class="badge-entry"><span class="ko-txt">대상: 초3~6 · 중1~2 (9~14세)</span><span class="mn-txt">Target: 9~14 нас (3~8-р анги)</span><span class="vi-txt">Độ tuổi: 9~14 tuổi (Lớp 3~8)</span></span>
         </div>
 
         <!-- 1. 통신 구조 -->
@@ -2340,275 +2421,29 @@
           </div>
         </div>
 
-        <!-- 3. 모터 제어 핵심 블록 -->
-        <h3 style="font-size: 1.2rem; font-weight:800; color:var(--gray-900); margin: 36px 0 14px; display:flex; align-items:center; gap:8px;">
-          <span>⚙️</span> 
-          <span class="ko-txt">2. 모터 제어 핵심 블록 및 엔지니어링 팁</span><span class="mn-txt">2. Мотор удирдлагын гол блокууд ба инженерчлэлийн зөвлөмж</span><span class="vi-txt">2. Các khối điều khiển động cơ chính & Mẹo kỹ thuật</span>
-        </h3>
-        <div class="mn-sub">🇲🇳 Мотор удирдах wheel, delay, motor блокуудын тайлбар ба инженерийн зөвлөгөө</div>
-        <div class="vi-sub">🇻🇳 Giải thích các khối điều khiển động cơ wheel, delay, motor và mẹo kỹ thuật</div>
-
-        <div class="entry-block-doc-grid">
-          <div class="entry-block-card">
-            <div style="font-size:0.8rem; font-weight:800; color:var(--purple); text-transform:uppercase;">
-              <span class="ko-txt">연속 제어 기본 블록</span><span class="mn-txt">Тасралтгүй хөдөлгөөний блок</span><span class="vi-txt">Khối điều khiển liên tục cơ bản</span>
-            </div>
-            <div class="block-syntax-pill"><span class="ko-txt">wheel( 왼쪽 속도 , 오른쪽 속도 );</span><span class="mn-txt">wheel( Зүүн хурд , Баруун хурд );</span><span class="vi-txt">wheel( Tốc độ trái , Tốc độ phải );</span></div>
-            <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.6;">
-              <span class="ko-txt">루미의 좌/우 모터 속도를 개별 설정합니다. 정지 명령이 실행되기 전까지 <strong>설정한 속도로 지속 회전</strong>합니다. (-20 ~ +20 속도 범위)</span><span class="mn-txt">Зүүн ба баруун моторын хурдыг тусад нь тохируулна. Зогсоох команд ирэх хүртэл <strong>тохируулсан хурдаар тасралтгүй эргэнэ</strong>. (-20-оос +20 хурд)</span><span class="vi-txt">Cài đặt tốc độ riêng cho động cơ trái/phải. Động cơ sẽ <strong>quay liên tục ở tốc độ đã đặt</strong> cho đến khi có lệnh dừng. (Phạm vi tốc độ: -20 ~ +20)</span>
-            </p>
-            <div style="background:#f1f5f9; padding:10px 12px; border-radius:6px; margin:10px 0; font-size:0.82rem;">
-              <span class="ko-txt">• <code>wheel(5, 5); delay(1000); wheel(0, 0);</code> ➔ 1초간 이동 후 정지<br>• ⚠️ 뒤에 <code>wheel(0,0)</code> 정지 블록을 넣지 않으면 로봇이 멈추지 않고 계속 달립니다!</span><span class="mn-txt">• <code>wheel(5, 5); delay(1000); wheel(0, 0);</code> ➔ 1 сек явж зогсоно<br>• ⚠️ Ард нь <code>wheel(0,0)</code> зогсоох блок тавихгүй бол зогсолтгүй гүйнэ!</span><span class="vi-txt">• <code>wheel(5, 5); delay(1000); wheel(0, 0);</code> ➔ Di chuyển 1 giây rồi dừng<br>• ⚠️ Nếu không đặt khối dừng <code>wheel(0,0)</code> phía sau, robot sẽ chạy mãi không dừng!</span>
-            </div>
-            <div class="mn-sub">🇲🇳 wheel() блок нь зогсоох блок залгах хүртэл тасралтгүй явдаг үндсэн мотор блок.</div>
-        <div class="vi-sub">🇻🇳 Khối wheel() chạy liên tục cho đến khi gặp lệnh dừng.</div>
+        <!-- 루미 vs 댕코봇 엔트리 호환 안내 (미로 주행 제외) -->
+        <div class="entry-compat-banner">
+          <div style="font-weight:800; margin-bottom:4px;">
+            <span class="ko-txt">📌 루미(Rumi) 엔트리 블록 사용 안내 (라인코딩 하드웨어 공통)</span>
+            <span class="mn-txt">📌 Руми (Rumi) Entry блок ашиглах санамж (LineCoding төхөөрөмж)</span>
+            <span class="vi-txt">📌 Lưu ý khối lệnh Entry cho Rumi (Dùng chung phần cứng LineCoding)</span>
           </div>
-
-          <div class="entry-block-card">
-            <div style="font-size:0.8rem; font-weight:800; color:var(--purple); text-transform:uppercase;">
-              <span class="ko-txt">동작 시간 제어</span><span class="mn-txt">Хугацаа тохируулах блок</span><span class="vi-txt">Khối điều khiển thời gian chạy</span>
-            </div>
-            <div class="block-syntax-pill delay"><span class="ko-txt">delay( ms 밀리초 );</span><span class="mn-txt">delay( ms миллисекунд );</span><span class="vi-txt">delay( ms mili-giây );</span></div>
-            <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.6;">
-              <span class="ko-txt">설정된 시간(1000 = 1초)만큼 다음 실행을 잠시 멈춥니다. 주행 경로를 맞추거나 회전 각도를 정밀하게 제어할 때 사용됩니다.</span><span class="mn-txt">Тохируулсан хугацаанд (1000 = 1 сек) дараагийн үйлдлийг түр хүлээнэ. Зам тохируулах, эргэлтийн өнцгийг нарийн удирдахад ашиглана.</span><span class="vi-txt">Tạm dừng chờ thực thi lệnh tiếp theo trong khoảng thời gian đã đặt (1000 = 1 giây). Dùng để căn quãng đường hoặc góc quay chính xác.</span>
-            </p>
-            <div style="background:#f1f5f9; padding:10px 12px; border-radius:6px; margin:10px 0; font-size:0.82rem;">
-              <span class="ko-txt">• 🏎️ <strong>관성 꿀팁:</strong> 직진 후 회전하기 전 짧게 <code>delay(200)</code>로 멈춰 서면 바퀴의 미끄러짐과 관성을 억제해 회전 정확도가 크게 향상됩니다!</span><span class="mn-txt">• 🏎️ <strong>Инерцийн зөвлөгөө:</strong> Чигээрээ яваад эргэхээс өмнө <code>delay(200)</code> зогсолт хийвэл гулсалт буурч эргэлт маш нарийн болно!</span><span class="vi-txt">• 🏎️ <strong>Mẹo giảm quán tính:</strong> Dừng ngắn <code>delay(200)</code> sau khi đi thẳng trước khi rẽ giúp giảm trượt bánh và tăng độ chính xác góc quay!</span>
-            </div>
-            <div class="mn-sub">🇲🇳 delay(ms) блок нь дараагийн код ажиллах хүртэл түр хүлээлгэх хугацаа (1000ms = 1 секунд).</div>
-        <div class="vi-sub">🇻🇳 Khối delay(ms) tạm chờ trước khi chạy lệnh kế tiếp (1000ms = 1 giây).</div>
+          <div>
+            <span class="ko-txt">루미는 댕코봇과 동일한 엔트리 <strong>[라인코딩]</strong> 하드웨어로 연결되어 모터·라인트레이서·RGB LED·스피커·센서 블록을 그대로 사용합니다. 단, <strong>전방 센서 3개가 필요한 미로(벽 따라가기) 주행 블록은 루미에서 제외</strong>되며, 아래에는 루미에서 실제로 동작하는 핵심 블록만 실제 엔트리 블록 이미지로 정리했습니다. <em>(블루투스 재연결이 늦을 때는 PC에서 동글을 뺐다 다시 꽂고 루미 전원을 껐다 켜면 바로 연결됩니다.)</em></span>
+            <span class="mn-txt">Руми нь Данкоботтой адил Entry <strong>[라인코딩 (LineCoding)]</strong> төхөөрөмжөөр холбогдож мотор, шугам дагагч, RGB LED, чанга яригч, мэдрэгчийн блокуудыг ашиглана. Харин <strong>урд 3 мэдрэгч шаардах төөрдөг замын (хана дагах) блокууд Румид ороогүй</strong> бөгөөд доор зөвхөн Румид бодитоор ажиллах блокуудыг жинхэнэ Entry зурагтайгаар эмхэтгэв.</span>
+            <span class="vi-txt">Rumi kết nối Entry qua cùng phần cứng <strong>[라인코딩 (LineCoding)]</strong> như DancoBot nên dùng chung các khối động cơ, dò đường, RGB LED, loa và cảm biến. Riêng <strong>nhóm khối đi mê cung bám tường (cần 3 cảm biến trước) không áp dụng cho Rumi</strong>; bên dưới là các khối hoạt động thực tế trên Rumi kèm hình ảnh khối Entry thật.</span>
           </div>
-
-          <div class="entry-block-card">
-            <div style="font-size:0.8rem; font-weight:800; color:var(--purple); text-transform:uppercase;">
-              <span class="ko-txt">일체형 거리 이동 블록</span><span class="mn-txt">Нэгдсэн зайн хөдөлгөөний блок</span><span class="vi-txt">Khối di chuyển tích hợp thời gian</span>
-            </div>
-            <div class="block-syntax-pill motor"><span class="ko-txt">motor( 왼쪽 속도 , 오른쪽 속도 , 동작시간 ms );</span><span class="mn-txt">motor( Зүүн хурд , Баруун хурд , Хугацаа ms );</span><span class="vi-txt">motor( Tốc độ trái , Tốc độ phải , Thời gian ms );</span></div>
-            <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.6;">
-              <span class="ko-txt"><code>wheel + delay</code>를 하나로 합쳐 설정한 시간 동안 모터를 움직이는 편리한 블록입니다. (최대 동작 시간: 1000ms = 1초)</span><span class="mn-txt"><code>wheel + delay</code>-г нэгтгэн заасан хугацаанд моторыг хөдөлгөх хялбар блок юм. (Хамгийн их хугацаа: 1000ms = 1 сек)</span><span class="vi-txt">Khối tiện lợi gộp chung <code>wheel + delay</code> để chạy động cơ trong thời gian chỉ định rồi tự dừng. (Thời gian tối đa: 1000ms = 1 giây)</span>
-            </p>
-            <div style="background:#f1f5f9; padding:10px 12px; border-radius:6px; margin:10px 0; font-size:0.82rem;">
-              <span class="ko-txt">• <strong>편차 보정 팁:</strong> 오른쪽으로 휘면 왼쪽 모터 속도를 1~2 낮춥니다. (예: <code>motor(17, 19, 500)</code>)<br>• 정밀 직선 주행을 원할 때는 <code>ffmotor</code> 미세 보정 함수 블록을 사용합니다.</span><span class="mn-txt">• <strong>Хазайлтын засвар:</strong> Баруун тийш хазайвал зүүн моторын хурдыг 1~2-оор бууруулна. (ж нь: <code>motor(17, 19, 500)</code>)<br>• Шулуун явахын тулд <code>ffmotor</code> нарийн тохируулгат функцийг ашиглана.</span><span class="vi-txt">• <strong>Mẹo cân chỉnh lệch hướng:</strong> Nếu xe lệch phải, giảm tốc độ động cơ trái đi 1~2. (VD: <code>motor(17, 19, 500)</code>)<br>• Để đi thẳng chính xác, dùng khối cân chỉnh tinh <code>ffmotor</code>.</span>
-            </div>
-            <div class="mn-sub">🇲🇳 motor() блок нь хурд болон хугацааг нэг дор өгдөг цогц хөдөлгөөний блок.</div>
-        <div class="vi-sub">🇻🇳 Khối motor() kết hợp cả tốc độ và thời gian di chuyển trong một lệnh.</div>
-          </div>
+          <div class="mn-sub">🇲🇳 Румид ажиллах бодит Entry блокуудын зурагт гарын авлага (Хана дагах төөрдөг зам ороогүй)</div>
+          <div class="vi-sub">🇻🇳 Bảng hình ảnh khối lệnh Entry thực tế hỗ trợ trên Rumi (Không gồm chế độ mê cung bám tường)</div>
         </div>
 
-        <!-- 4. 네오픽셀 RGB LED 제어 -->
-        <h3 style="font-size: 1.2rem; font-weight:800; color:var(--gray-900); margin: 36px 0 14px; display:flex; align-items:center; gap:8px;">
-          <span>💡</span> 
-          <span class="ko-txt">3. 네오픽셀 RGB LED 제어 (눈 색상 및 조명 연출)</span><span class="mn-txt">3. NeoPixel RGB LED удирдлага (Нүдний өнгө ба гэрэлтүүлэг)</span><span class="vi-txt">3. Điều khiển NeoPixel RGB LED (Màu mắt & Hiệu ứng ánh sáng)</span>
-        </h3>
-        <div class="mn-sub">🇲🇳 NeoPixel RGB LED өнгө тохируулах led(R, G, B, OUT1) блок ба гэрлийн 3 өнгийн хүснэгт</div>
-        <div class="vi-sub">🇻🇳 Khối chỉnh màu NeoPixel RGB LED led(R, G, B, OUT1) và bảng phối 3 màu ánh sáng cơ bản</div>
-
-        <div class="entry-block-doc-grid">
-          <div class="entry-block-card led-card">
-            <div style="font-size:0.8rem; font-weight:800; color:#db2777; text-transform:uppercase;">
-              <span class="ko-txt">RGB LED 기본 블록</span><span class="mn-txt">RGB LED үндсэн блок</span><span class="vi-txt">Khối cơ bản RGB LED</span>
-            </div>
-            <div class="block-syntax-pill led">
-              <span class="ko-txt">led( R밝기 , G밝기 , B밝기 , LED번호 );</span><span class="mn-txt">led( Rтод , Gтод , Bтод , LEDдугаар );</span><span class="vi-txt">led( Độ sáng R , Độ sáng G , Độ sáng B , Số LED );</span>
-            </div>
-            <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.6;">
-              <span class="ko-txt">루미의 눈에 내장된 풀컬러 네오픽셀 LED의 빛을 제어합니다.</span><span class="mn-txt">Румигийн нүдэнд суурилуулсан бүрэн өнгөт NeoPixel LED-ийн гэрлийг удирдана.</span><span class="vi-txt">Điều khiển ánh sáng đèn NeoPixel LED full-color tích hợp trên mắt robot Rumi.</span>
-            </p>
-            <div style="background:#fdf2f8; padding:10px 12px; border-radius:6px; margin:10px 0; font-size:0.82rem; color:#9d174d;">
-              <span class="ko-txt">
-                • <strong>밝기 범위:</strong> 0 ~ 255 (0: 끄기, 255: 최대 밝기)<br>
-                • <strong>LED 번호:</strong> <code>OUT1</code> ➔ 내장 눈 LED (OUT2, OUT3은 향후 확장 포트)
-              </span><span class="mn-txt">
-                • <strong>Тод байдлын хязгаар:</strong> 0 ~ 255 (0: унтраах, 255: дээд тод)<br>
-                • <strong>LED дугаар:</strong> <code>OUT1</code> ➔ Нүдний суурилуулсан LED (OUT2, OUT3 нь өргөтгөл)
-              </span><span class="vi-txt">• <strong>Độ sáng:</strong> 0 ~ 255 (0: tắt, 255: sáng tối đa)<br>
-                • <strong>Số LED:</strong> <code>OUT1</code> ➔ LED mắt tích hợp sẵn (OUT2, OUT3 là cổng mở rộng)</span>
-            </div>
-            
-            <div style="font-weight:700; font-size:0.85rem; color:#9d174d; margin-top:10px;">
-              <span class="ko-txt">🎨 빛의 삼원색 혼합 기준표</span><span class="mn-txt">🎨 Гэрлийн 3 үндсэн өнгө ба холимгийн хүснэгт</span><span class="vi-txt">🎨 Bảng phối 3 màu ánh sáng cơ bản (RGB)</span>
-            </div>
-            <table class="color-palette-table">
-              <thead>
-                <tr>
-                  <th><span class="ko-txt">색상명</span><span class="mn-txt">Өнгө</span><span class="vi-txt">Tên màu</span></th>
-                  <th>HEX</th>
-                  <th>RGB (R, G, B)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><span class="color-chip" style="background:#ffffff;"></span> White (<span class="ko-txt">흰색</span><span class="mn-txt">Цагаан</span><span class="vi-txt">Trắng</span>)</td><td>#FFFFFF</td><td>(255, 255, 255)</td></tr>
-                <tr><td><span class="color-chip" style="background:#ff0000;"></span> Red (<span class="ko-txt">빨간색</span><span class="mn-txt">Улаан</span><span class="vi-txt">Đỏ</span>)</td><td>#FF0000</td><td>(255, 0, 0)</td></tr>
-                <tr><td><span class="color-chip" style="background:#00ff00;"></span> Lime (<span class="ko-txt">초록색</span><span class="mn-txt">Ногоон</span><span class="vi-txt">Xanh lá</span>)</td><td>#00FF00</td><td>(0, 255, 0)</td></tr>
-                <tr><td><span class="color-chip" style="background:#0000ff;"></span> Blue (<span class="ko-txt">파란색</span><span class="mn-txt">Цэнхэр</span><span class="vi-txt">Xanh dương</span>)</td><td>#0000FF</td><td>(0, 0, 255)</td></tr>
-                <tr><td><span class="color-chip" style="background:#ffff00;"></span> Yellow (<span class="ko-txt">노란색</span><span class="mn-txt">Шар</span><span class="vi-txt">Vàng</span>)</td><td>#FFFF00</td><td>(255, 255, 0)</td></tr>
-                <tr><td><span class="color-chip" style="background:#00ffff;"></span> Cyan (<span class="ko-txt">하늘색</span><span class="mn-txt">Цайвар цэнхэр</span><span class="vi-txt">Xanh lơ (Cyan)</span>)</td><td>#00FFFF</td><td>(0, 255, 255)</td></tr>
-                <tr><td><span class="color-chip" style="background:#ff00ff;"></span> Magenta (<span class="ko-txt">자주색</span><span class="mn-txt">Ягаан</span><span class="vi-txt">Tím hồng (Magenta)</span>)</td><td>#FF00FF</td><td>(255, 0, 255)</td></tr>
-                <tr><td><span class="color-chip" style="background:#d2691e;"></span> Chocolate (<span class="ko-txt">갈색</span><span class="mn-txt">Хүрэн</span><span class="vi-txt">Nâu</span>)</td><td>#D2691E</td><td>(210, 105, 30)</td></tr>
-              </tbody>
-            </table>
-            <div class="mn-sub">🇲🇳 R, G, B утгуудыг 0-ээс 255 хооронд хольж олон өнгө гаргана.</div>
-        <div class="vi-sub">🇻🇳 Pha trộn các giá trị R, G, B từ 0 đến 255 để tạo hàng ngàn màu sắc</div>
-          </div>
-
-          <div class="entry-block-card led-card">
-            <div style="font-size:0.8rem; font-weight:800; color:#db2777; text-transform:uppercase;">
-              <span class="ko-txt">실전 LED 미션 & 손쉬운 함수</span><span class="mn-txt">Бодит LED даалгавар & Хялбар функц</span><span class="vi-txt">Nhiệm vụ LED thực tế & Khối lệnh nhanh</span>
-            </div>
-            
-            <div style="background:#fdf2f8; border:1px solid #fbcfe8; border-radius:6px; padding:12px; margin-bottom:12px;">
-              <h5 style="color:#9d174d; font-size:0.88rem; margin-bottom:4px;">
-                <span class="ko-txt">🔹 파란색(Blue) LED 깜빡이기 코드 예제</span><span class="mn-txt">🔹 Цэнхэр (Blue) LED анивчуулах кодын жишээ</span><span class="vi-txt">🔹 Ví dụ code nhấp nháy đèn LED Xanh dương (Blue)</span>
-              </h5>
-              <div style="font-family:monospace; font-size:0.82rem; color:#831843;">
-                <div><span class="ko-txt">[계속 반복하기]</span><span class="mn-txt">[Үргэлж давтах]</span><span class="vi-txt">[Lặp lại liên tục]</span></div>
-                <div>&nbsp;&nbsp;<code>led(0, 0, 255, OUT1);</code> <span class="ko-txt">(파랑 ON)</span><span class="mn-txt">(Цэнхэр асаах)</span><span class="vi-txt">(Bật xanh dương)</span></div>
-                <div>&nbsp;&nbsp;<span class="ko-txt">[1 초 기다리기]</span><span class="mn-txt">[1 сек хүлээх]</span><span class="vi-txt">[Đợi 1 giây]</span></div>
-                <div>&nbsp;&nbsp;<code>led(0, 0, 0, OUT1);</code> <span class="ko-txt">(OFF)</span><span class="mn-txt">(Унтраах)</span><span class="vi-txt">(Tắt LED)</span></div>
-                <div>&nbsp;&nbsp;<span class="ko-txt">[1 초 기다리기]</span><span class="mn-txt">[1 сек хүлээх]</span><span class="vi-txt">[Đợi 1 giây]</span></div>
-              </div>
-            </div>
-
-            <div style="background:#f8fafc; border:1px solid var(--gray-200); border-radius:6px; padding:12px; margin-bottom:12px;">
-              <h5 style="color:var(--gray-800); font-size:0.88rem; margin-bottom:4px;">
-                <span class="ko-txt">🔹 0.3초 간격 무지개 순차 변경 미션</span><span class="mn-txt">🔹 0.3 сек зайтай солонгын өнгө солих даалгавар</span><span class="vi-txt">🔹 Nhiệm vụ đổi màu cầu vồng chu kỳ 0.3 giây</span>
-              </h5>
-              <p style="font-size:0.82rem; color:var(--gray-600);">
-                <code>RED → ORANGE → YELLOW → GREEN → BLUE → CYAN → MAGENTA → WHITE</code>
-                <span class="ko-txt">순으로 0.3초 간격 변경!</span><span class="mn-txt">дарааллаар 0.3 сек зайтай солигдоно!</span><span class="vi-txt">đổi màu lần lượt cách nhau 0.3 giây!</span>
-              </p>
-            </div>
-
-            <div style="background:#ede9fe; border:1px solid #ddd6fe; border-radius:6px; padding:12px;">
-              <h5 style="color:#6d28d9; font-size:0.88rem; margin-bottom:4px;">
-                <span class="ko-txt">🌟 손쉬운 LED 제어 블록</span><span class="mn-txt">🌟 Хялбар сонголттой LED блок</span><span class="vi-txt">🌟 Khối điều khiển LED chọn màu nhanh</span>
-              </h5>
-              <p style="font-size:0.82rem; color:#5b21b6;">
-                <span class="ko-txt">복잡한 숫자를 외우지 않고 <strong>[RGB LED 1 색상 빨,주,노,초,파,남,보,흰,끄기]</strong> 드롭다운 블록으로 즉시 제어할 수 있습니다.</span><span class="mn-txt">Тоо цээжлэхгүйгээр <strong>[RGB LED 1 өнгө: Улаан, Шар, Ногоон, Цэнхэр, Цагаан, Унтраах]</strong> цэснээс сонгоод шууд удирдаж болно.</span><span class="vi-txt">Không cần nhớ con số RGB, có thể điều khiển ngay bằng khối danh sách <strong>[Màu RGB LED 1: Đỏ, Cam, Vàng, Xanh lá, Xanh dương, Xanh ngọc, Tím, Trắng, Tắt]</strong>.</span>
-              </p>
-            </div>
-            <div class="mn-sub">🇲🇳 0.3 сек тутамд LED өнгө солих ба цэснээс өнгө сонгох хялбар блок</div>
-        <div class="vi-sub">🇻🇳 Đổi màu LED mỗi 0.3 giây và khối chọn màu trực quan từ bảng màu</div>
-          </div>
-        </div>
-
-        <!-- 5. 바닥 적외선 센서 라인트레이서 -->
-        <h3 style="font-size: 1.2rem; font-weight:800; color:var(--gray-900); margin: 36px 0 14px; display:flex; align-items:center; gap:8px;">
-          <span>🛣️</span> 
-          <span class="ko-txt">4. 바닥 센서 라인트레이서 (line / lt / rt 블록 정밀 해부)</span><span class="mn-txt">4. Замын мэдрэгч Шугам дагагч (line / lt / rt блокын дэлгэрэнгүй)</span><span class="vi-txt">4. Cảm biến đáy dò đường (Phân tích chi tiết khối line / lt / rt)</span>
-        </h3>
-        <div class="mn-sub">🇲🇳 Шугам дагах, уулзвараар эргэх line, lt, rt блокуудын дэлгэрэнгүй тайлбар</div>
-        <div class="vi-sub">🇻🇳 Giải thích chi tiết các khối dò đường và rẽ ngã tư: line, lt, rt</div>
-
-        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:var(--radius-sm); padding:14px 18px; margin-bottom:18px;">
-          <h4 style="color:#166534; font-size:0.95rem; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
-            <span>🎯</span> 
-            <span class="ko-txt">라인트레이서 주행 전 필수: 오토센싱(Auto-Sensing 자동 보정)</span><span class="mn-txt">Шугам дагагч явахаас өмнө: Auto-Sensing (Мэдрэгчийг автоматаар тохируулах)</span><span class="vi-txt">Cần thiết trước khi dò đường: Auto-Sensing (Tự động cân chỉnh cảm biến)</span>
-          </h4>
-          <p style="font-size:0.86rem; color:#15803d; line-height:1.5;">
-            <span class="ko-txt">바닥 센서는 검은색과 흰색의 빛 반사율 차이를 감지합니다. 교실 바닥 재질과 조명 밝기에 따라 감도가 달라지므로, <strong>주행 전 오토센싱을 먼저 실행</strong>하여 센서 기준값을 최적화해야 로봇이 탈선하지 않습니다.</span><span class="mn-txt">Замын мэдрэгч нь хар ба цагаан өнгөнөөс ойх гэрлийг мэдэрдэг. Ангийн шал ба гэрэлтүүлгээс шалтгаалан мэдрэмж өөрчлөгддөг тул <strong>явуулахаас өмнө Auto-Sensing заавал хийж</strong> робот шугамаас гарахаас сэргийлнэ.</span><span class="vi-txt">Cảm biến đáy phân biệt độ phản xạ ánh sáng giữa màu đen và trắng. Vì độ nhạy thay đổi theo chất liệu sàn và ánh sáng lớp học, hãy <strong>chạy Auto-Sensing trước khi dò đường</strong> để tối ưu giá trị chuẩn giúp robot không bị trệch vạch.</span>
-          </p>
-          <div class="mn-sub">🇲🇳 Шугам дагагч ажиллуулахаас өмнө шалны өнгөнд тааруулан Auto-Sensing хийх ёстой.</div>
-        <div class="vi-sub">🇻🇳 Trước khi chạy dò đường cần thực hiện Auto-Sensing theo màu sàn và ánh sáng lớp học.</div>
-        </div>
-
-        <div class="entry-block-doc-grid">
-          
-          <div class="entry-block-card line-card">
-            <div style="font-size:0.8rem; font-weight:800; color:var(--teal); text-transform:uppercase;">
-              <span class="ko-txt">교차로 감지 직진 블록</span><span class="mn-txt">Уулзвар мэдрэх чигээрээ явах блок</span><span class="vi-txt">Khối đi thẳng & phát hiện ngã tư</span>
-            </div>
-            <div class="block-syntax-pill line">
-              <span class="ko-txt">line( 교차로 형태 , 직진 속도 , 추가 직진 시간 );</span><span class="mn-txt">line( Уулзварын хэлбэр , Хурд , Нэмэлт явах хугацаа );</span><span class="vi-txt">line( Dạng ngã tư , Tốc độ thẳng , Thời gian đi thêm );</span>
-            </div>
-            <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.6;">
-              <span class="ko-txt">선을 따라 달리다가 지정한 모양의 교차로를 만나면 반응하는 자율주행 핵심 블록입니다.</span><span class="mn-txt">Шугам даган явж байгаад заасан хэлбэрийн уулзвартай таармагц хариу үйлдэл үзүүлэх жолоодлогын гол блок юм.</span><span class="vi-txt">Khối tự hành cốt lõi giúp robot bám theo vạch đen và phản hồi khi gặp ngã tư đúng hình dạng đã chỉ định.</span>
-            </p>
-            <div style="background:#f0fdfa; padding:10px 12px; border-radius:6px; margin:10px 0; font-size:0.82rem; color:#115e59;">
-              <span class="ko-txt">
-                • <strong>교차로 형태:</strong> <code>T1</code> (십자 ➕ 및 삼거리 ┳), <code>L1</code> (좌측 갈림길 ㅓ), <code>R1</code> (우측 갈림길 ㅏ)<br>
-                • <strong>직진 속도:</strong> 0 ~ 20 (기본 주행 속도)<br>
-                • <strong>교차로 감지 후 추가 직진 시간:</strong> 교차로 검은 라인을 통과하기 위한 시간 (0이면 감지 즉시 정지)
-              </span><span class="mn-txt">
-                • <strong>Уулзварын хэлбэр:</strong> <code>T1</code> (дөрвөн зам ➕ ба гурван зам ┳), <code>L1</code> (зүүн салаа ㅓ), <code>R1</code> (баруун салаа ㅏ)<br>
-                • <strong>Хурд:</strong> 0 ~ 20 (Үндсэн явах хурд)<br>
-                • <strong>Нэмэлт явах хугацаа:</strong> Хар шугамыг бүрэн давах хугацаа (0 бол мэдрээд шууд зогсоно)
-              </span><span class="vi-txt">• <strong>Dạng ngã tư:</strong> <code>T1</code> (ngã tư ➕ và ngã ba ┳), <code>L1</code> (rẽ trái ㅓ), <code>R1</code> (rẽ phải ㅏ)<br>
-                • <strong>Tốc độ thẳng:</strong> 0 ~ 20<br>
-                • <strong>Thời gian đi thêm:</strong> Thời gian tiến qua hẳn vạch đen ngã tư (nếu đặt 0 sẽ dừng ngay trên vạch)</span>
-            </div>
-
-            <div style="background:#fff; border:1px solid #99f6e4; border-radius:6px; padding:10px; margin-top:8px;">
-              <div style="font-weight:800; font-size:0.82rem; color:#0f766e;">
-                <span class="ko-txt">💡 추가 직진 시간이 왜 1 이상(50~150ms)이어야 할까요?</span><span class="mn-txt">💡 Нэмэлт явах хугацаа яагаад 1-ээс их (50~150ms) байх ёстой вэ?</span><span class="vi-txt">💡 Tại sao thời gian đi thêm phải lớn hơn 1 (50~150ms)?</span>
-              </div>
-              <p style="font-size:0.8rem; color:#475569; margin-top:4px; line-height:1.45;">
-                <span class="ko-txt">
-                  추가 직진 시간이 0이면 교차로 검은 선 위에서 즉시 멈춥니다. 그러면 다음 <code>line</code> 블록이 실행되자마자 "어? 이미 교차로네!" 하고 1칸만 가고 끝나버립니다.<br>
-                  따라서 <strong>교차로 검은 선이 끝나는 구간까지 살짝 더 직진(50~150ms)</strong> 시켜야 흰색 바닥에 정렬되어 다음 주행이나 회전이 100% 안정적으로 이어집니다!
-                </span><span class="mn-txt">
-                  Нэмэлт явах хугацаа 0 байвал уулзварын хар шугам дээр шууд зогсоно. Ингэвэл дараагийн <code>line</code> блок ажилламагц "Уулзвар дээр байна" гэж үзээд шууд зогсоно.<br>
-                  Тиймээс <strong>хар шугамыг бүрэн давтал бага зэрэг нэмж чигээрээ явуулж (50~150ms)</strong> цагаан шал дээр байрлуулснаар дараагийн хөдөлгөөн 100% найдвартай болно!
-                </span><span class="vi-txt">Nếu thời gian đi thêm bằng 0, robot sẽ dừng ngay trên vạch đen ngã tư. Khi chạy khối <code>line</code> tiếp theo, cảm biến tưởng "đang ở ngã tư" và dừng ngay lập tức.<br>
-                  Vì vậy cần <strong>đi thẳng thêm một chút (50~150ms) qua khỏi vạch đen</strong> để cảm biến nằm trên nền trắng, đảm bảo bước tiếp theo chính xác 100%!</span>
-              </p>
-            </div>
-            <div class="mn-sub">🇲🇳 line(хэлбэр, хурд, нэмэлт_хугацаа) нь уулзварыг таньж чигээрээ явах блок юм.</div>
-        <div class="vi-sub">🇻🇳 Khối line(dạng ngã tư, tốc độ, thời gian đi thêm) dùng để bám vạch và nhận diện ngã tư.</div>
-          </div>
-
-          <div class="entry-block-card line-card">
-            <div style="font-size:0.8rem; font-weight:800; color:var(--teal); text-transform:uppercase;">
-              <span class="ko-txt">교차로 회전 블록</span><span class="mn-txt">Уулзвараар эргэх блок</span><span class="vi-txt">Khối xoay tại ngã tư</span>
-            </div>
-            <div class="block-syntax-pill line">
-              <span class="ko-txt">lt( 속도 , 초기 모터 회전 시간 ); / rt( 속도 , 초기 모터 회전 시간 );</span><span class="mn-txt">lt( Хурд , Эхний эргэх хугацаа ); / rt( Хурд , Эхний эргэх хугацаа );</span><span class="vi-txt">lt( Tốc độ , Thời gian xoay ban đầu ); / rt( Tốc độ , Thời gian xoay ban đầu );</span>
-            </div>
-            <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.6;">
-              <span class="ko-txt">교차로에서 좌회전(lt) 또는 우회전(rt)을 수행하는 제자리 차동 회전 블록입니다.</span><span class="mn-txt">Уулзвар дээр зүүн тийш (lt) эсвэл баруун тийш (rt) байрандаа эргэх блок юм.</span><span class="vi-txt">Khối xoay vi sai tại chỗ để rẽ trái (lt) hoặc rẽ phải (rt) chính xác tại ngã tư.</span>
-            </p>
-            <div style="background:#f0fdfa; padding:10px 12px; border-radius:6px; margin:10px 0; font-size:0.82rem; color:#115e59;">
-              <span class="ko-txt">
-                • <strong>모터 속도:</strong> 0 ~ 20<br>
-                • <strong>초기 모터 회전 시간:</strong> 회전 시작 시 센서 감지를 무시하고 강제로 회전하는 시간 (예: 100ms)<br>
-                • <em>(참고: 블록 이름의 lt1, rt8 등 뒤의 숫자는 엔트리 버전상의 표기이며 루미 제어 기능은 동일합니다.)</em>
-              </span><span class="mn-txt">
-                • <strong>Моторын хурд:</strong> 0 ~ 20<br>
-                • <strong>Эхний эргэх хугацаа:</strong> Эргэлт эхлэх үед мэдрэгчийг алгасан хүчээр эргэх хугацаа (ж нь: 100ms)<br>
-                • <em>(Тайлбар: lt1, rt8 зэрэг ард нь байгаа тоо нь Entry-ийн хувилбарын тэмдэглэгээ бөгөөд адилхан ажиллана.)</em>
-              </span><span class="vi-txt">• <strong>Tốc độ động cơ:</strong> 0 ~ 20<br>
-                • <strong>Thời gian xoay ban đầu:</strong> Thời gian xoay cưỡng bức bỏ qua cảm biến khi mới bắt đầu rẽ (VD: 100ms)<br>
-                • <em>(Lưu ý: Các số như lt1, rt8 chỉ là ký hiệu phiên bản khối trong Entry, chức năng hoàn toàn giống nhau.)</em></span>
-            </div>
-
-            <div style="background:#fff; border:1px solid #99f6e4; border-radius:6px; padding:10px; margin-top:8px;">
-              <div style="font-weight:800; font-size:0.82rem; color:#0f766e;">
-                <span class="ko-txt">💡 초기 모터 회전 시간이 필요한 이유</span><span class="mn-txt">💡 Эхний эргэх хугацаа шаардлагатай шалтгаан</span><span class="vi-txt">💡 Lý do cần có thời gian xoay ban đầu</span>
-              </div>
-              <p style="font-size:0.8rem; color:#475569; margin-top:4px; line-height:1.45;">
-                <span class="ko-txt">
-                  로봇 센서가 이미 라인 근처에 있을 때 회전을 시작하면 센서가 즉시 검은색을 감지하여 <strong>충분히 회전하지 못하고 멈추는 오류</strong>가 발생합니다. 초기 시간(예: 100ms) 동안 센서를 무시하고 돌린 뒤, 그 후 센서로 검은색 감지 ➔ 흰색 감지 시 딱 멈추게 설계되었습니다.<br>
-                  • <strong>좌회전 정지 기준:</strong> 왼쪽 센서<br>
-                  • <strong>우회전 정지 기준:</strong> 오른쪽 센서
-                </span><span class="mn-txt">
-                  Мэдрэгч шугам дээр байх үед эргэж эхэлбэл хар шугамыг шууд мэдрээд <strong>гүйцэд эргэлгүй зогсох алдаа</strong> гардаг. Иймд эхний хугацаанд (100ms) мэдрэгчийг алгасан эргүүлээд, дараа нь мэдрэгчээр хар өнгө ➔ цагаан өнгө мэдрэх үед яг зөв зогсохоор бүтээгдсэн.<br>
-                  • <strong>Зүүн эргэлтийн зогсох жишиг:</strong> Зүүн мэдрэгч<br>
-                  • <strong>Баруун эргэлтийн зогсох жишиг:</strong> Баруун мэдрэгч
-                </span><span class="vi-txt">Nếu bắt đầu xoay khi cảm biến đang nằm trên vạch đen, robot sẽ nhận diện nhầm ngay vạch cũ và <strong>dừng lại khi chưa xoay đủ góc</strong>. Vì vậy robot xoay bỏ qua cảm biến trong thời gian đầu (100ms), sau đó dừng chính xác khi cảm biến quét từ đen ➔ trắng.<br>
-                  • <strong>Chuẩn dừng rẽ trái (lt):</strong> Cảm biến trái<br>
-                  • <strong>Chuẩn dừng rẽ phải (rt):</strong> Cảm biến phải</span>
-              </p>
-            </div>
-            <div class="mn-sub">🇲🇳 lt(), rt() нь эргэлтийн эхний хугацааг тохируулж 90 градус нарийн эргэх боломж олгодог.</div>
-        <div class="vi-sub">🇻🇳 Khối lt(), rt() dùng thời gian xoay ban đầu để rẽ vuông góc 90 độ chính xác tại ngã tư.</div>
-          </div>
-
-        </div>
+        <!-- 실제 엔트리 블록 이미지 도감 (entry-blocks-data.js 자동 렌더링) -->
+        <div id="entryBlocksRoot"></div>
 
         <!-- 6. 실전 격자 라인트레이서 미션 1~4 -->
         <h3 style="font-size: 1.2rem; font-weight:800; color:var(--gray-900); margin: 36px 0 14px; display:flex; align-items:center; gap:8px;">
           <span>🏁</span> 
-          <span class="ko-txt">5. 실전 격자 라인트레이서 미션 (미션 1~4 & 융합 과제)</span><span class="mn-txt">5. Бодит тор замын шугам дагагч даалгавар (Даалгавар 1~4 & Нэгдсэн төсөл)</span><span class="vi-txt">5. Nhiệm vụ dò đường lưới tọa độ thực tế (Nhiệm vụ 1~4 & Dự án tích hợp)</span>
+          <span class="ko-txt">6. 실전 격자 라인트레이서 미션 (미션 1~4 & 융합 과제)</span><span class="mn-txt">6. Бодит тор замын шугам дагагч даалгавар (Даалгавар 1~4 & Нэгдсэн төсөл)</span><span class="vi-txt">6. Nhiệm vụ dò đường lưới tọa độ thực tế (Nhiệm vụ 1~4 & Dự án tích hợp)</span>
         </h3>
         <div class="mn-sub">🇲🇳 Тор зам дээр уулзвараар чиглэл сонгон барианд хүрэх практик даалгавар</div>
         <div class="vi-sub">🇻🇳 Nhiệm vụ thực hành chọn hướng rẽ tại các ngã tư trên bản đồ lưới để về đích</div>
@@ -3089,6 +2924,7 @@
   </footer>
 
   <script src="remote-guides.js"></script>
+  <script src="entry-blocks-data.js"></script>
   <script>
     const lessonsData = [
       {
@@ -5160,8 +4996,52 @@
       window.scrollTo({ top: 320, behavior: 'smooth' });
     }
 
+    function renderEntryBlocks() {
+      const root = document.getElementById("entryBlocksRoot");
+      if (!root || !window.RUMI_ENTRY_CATEGORIES) return;
+      root.innerHTML = window.RUMI_ENTRY_CATEGORIES.map(cat => `
+        <div class="entry-cat-section">
+          <h3 class="entry-cat-title">
+            <span>${cat.icon}</span>
+            <span class="ko-txt">${cat.title.ko}</span>
+            <span class="mn-txt">${cat.title.mn}</span>
+            <span class="vi-txt">${cat.title.vi}</span>
+          </h3>
+          <div class="mn-sub">🇲🇳 ${cat.title.mn}</div>
+          <div class="vi-sub">🇻🇳 ${cat.title.vi}</div>
+          <p class="entry-cat-sub">
+            <span class="ko-txt">${cat.sub.ko}</span>
+            <span class="mn-txt">${cat.sub.mn}</span>
+            <span class="vi-txt">${cat.sub.vi}</span>
+          </p>
+          <div class="entry-img-grid">
+            ${cat.blocks.map(b => `
+              <div class="entry-img-card" style="border-top-color:${cat.accent};">
+                <div class="entry-block-img-box" style="background:${cat.bg};">
+                  ${b.imgs.map(src => `<img src="${src}" alt="${b.name.ko} 엔트리 블록" loading="lazy">`).join("")}
+                </div>
+                <div class="entry-block-name" style="color:${cat.accent};">
+                  <span class="ko-txt">${b.name.ko}</span>
+                  <span class="mn-txt">${b.name.mn}</span>
+                  <span class="vi-txt">${b.name.vi}</span>
+                </div>
+                <div class="entry-block-desc">
+                  <span class="ko-txt">${b.ko}</span>
+                  <span class="mn-txt">${b.mn}</span>
+                  <span class="vi-txt">${b.vi}</span>
+                  <div class="mn-sub">🇲🇳 ${b.mn}</div>
+                  <div class="vi-sub">🇻🇳 ${b.vi}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       renderAccordion(lessonsData);
+      renderEntryBlocks();
 
       const chips = document.querySelectorAll(".chip-btn");
       chips.forEach(chip => {
