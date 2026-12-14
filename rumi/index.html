@@ -1735,6 +1735,92 @@
       color: #ffffff !important;
       border-color: #15803d;
     }
+    /* 조종기 버튼 상세 가이드 (모드 10, 12, 13, 14) */
+    .remote-hero-img-wrap {
+      background: #ffffff;
+      border: 2px solid #e9d5ff;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.08);
+      margin-bottom: 14px;
+    }
+    .remote-hero-img-wrap img {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+    .remote-img-caption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #6b21a8;
+      line-height: 1.5;
+    }
+    .remote-prep-banner {
+      background: #ffffff;
+      border: 1px solid #d8b4fe;
+      border-left: 4px solid #7c3aed;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #4c1d95;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .remote-btn-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .remote-group-card {
+      background: #ffffff;
+      border: 1px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .remote-group-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .remote-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .remote-btn-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--gray-800);
+    }
+    .remote-key-pill {
+      flex-shrink: 0;
+      min-width: 52px;
+      text-align: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
   </style>
 </head>
 <body>
@@ -2996,6 +3082,7 @@
     </div>
   </footer>
 
+  <script src="remote-guides.js"></script>
   <script>
     const lessonsData = [
       {
@@ -4306,42 +4393,62 @@
         }
 
         let remoconBlockHtml = "";
-        if (item.remoconDetails) {
-          const mnR = item.mongolRemoconDetails || {};
-          const viR = item.vietRemoconDetails || {};
+        const rGuide = window.RUMI_REMOTE_GUIDES && window.RUMI_REMOTE_GUIDES[item.id];
+        if (rGuide) {
+          const groupsHtml = rGuide.groups.map(g => `
+            <div class="remote-group-card">
+              <div class="remote-group-title" style="color:${g.color};">
+                <span class="ko-txt">${g.title.ko}</span>
+                <span class="mn-txt">${g.title.mn}</span>
+                <span class="vi-txt">${g.title.vi}</span>
+                <div class="mn-sub">🇲🇳 ${g.title.mn}</div>
+                <div class="vi-sub">🇻🇳 ${g.title.vi}</div>
+              </div>
+              <div class="remote-btn-grid">
+                ${g.buttons.map(b => `
+                  <div class="remote-btn-row">
+                    <span class="remote-key-pill" style="background:${b.badgeColor};">${b.key}</span>
+                    <div style="flex:1;">
+                      <span class="ko-txt">${b.ko}</span>
+                      <span class="mn-txt">${b.mn}</span>
+                      <span class="vi-txt">${b.vi}</span>
+                      <div class="mn-sub">🇲🇳 ${b.mn}</div>
+                      <div class="vi-sub">🇻🇳 ${b.vi}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `).join("");
+
           remoconBlockHtml = `
             <div class="detail-block block-remocon">
               <div class="detail-label">
                 <span>🎮</span>
-                <span class="ko-txt">조종기 버튼 매핑 & 주행 가이드 (교재 18~19차시 매뉴얼)</span>
-                <span class="mn-txt">Удирдлагын товчлуурын хуваарилалт & замын заавар</span>
+                <span class="ko-txt">조종기 버튼별 상세 역할 가이드 (${rGuide.modeLabel.ko})</span>
+                <span class="mn-txt">Удирдлагын товч бүрийн дэлгэрэнгүй заавар (${rGuide.modeLabel.mn})</span>
+                <span class="vi-txt">Hướng dẫn chi tiết từng nút tay cầm (${rGuide.modeLabel.vi})</span>
               </div>
-              <div class="detail-text" style="display:flex; flex-direction:column; gap:8px;">
-                <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
-                  <div style="max-width:200px; background:white; padding:6px; border-radius:8px; border:1px solid #e9d5ff; text-align:center;">
-                    <img src="image/005.png" alt="조종기 버튼" style="width:100%; height:auto; max-height:120px; object-fit:contain;">
+              <div class="detail-text">
+                <div class="remote-hero-img-wrap">
+                  <img src="image/005.png" alt="루미 2.4GHz 무선 조종기 버튼 배치도 (LU, LD, LL, LR, L1, R1, RU, RD, RL, RR)">
+                  <div class="remote-img-caption">
+                    <span class="ko-txt">${rGuide.imageCaption.ko}</span>
+                    <span class="mn-txt">${rGuide.imageCaption.mn}</span>
+                    <span class="vi-txt">${rGuide.imageCaption.vi}</span>
+                    <div class="mn-sub">🇲🇳 ${rGuide.imageCaption.mn}</div>
+                    <div class="vi-sub">🇻🇳 ${rGuide.imageCaption.vi}</div>
                   </div>
-                  <div style="flex:1; min-width:220px; background:white; padding:10px 14px; border-radius:6px; border:1px solid #e9d5ff; font-weight:700; color:#6b21a8; line-height:1.5;">
-                    <span class="ko-txt">${item.remoconDetails.step1}</span>
-                    <span class="mn-txt">${mnR.step1 || item.remoconDetails.step1}</span>
-                  </div>
                 </div>
-                ${item.remoconDetails.rc ? `
-                <div style="padding-left:4px;">
-                  <span class="ko-txt">${item.remoconDetails.rc}</span>
-                  <span class="mn-txt">${mnR.rc || item.remoconDetails.rc}</span>
-                </div>` : ''}
-                <div style="padding-left:4px;">
-                  <span class="ko-txt">${item.remoconDetails.save}</span>
-                  <span class="mn-txt">${mnR.save || item.remoconDetails.save}</span>
+                <div class="remote-prep-banner">
+                  <span class="ko-txt">⚡ ${rGuide.prepNote.ko}</span>
+                  <span class="mn-txt">⚡ ${rGuide.prepNote.mn}</span>
+                  <span class="vi-txt">⚡ ${rGuide.prepNote.vi}</span>
+                  <div class="mn-sub">🇲🇳 ${rGuide.prepNote.mn}</div>
+                  <div class="vi-sub">🇻🇳 ${rGuide.prepNote.vi}</div>
                 </div>
-                <div style="padding-left:4px;">
-                  <span class="ko-txt">${item.remoconDetails.run}</span>
-                  <span class="mn-txt">${mnR.run || item.remoconDetails.run}</span>
-                </div>
-                <div style="padding-left:4px;">
-                  <span class="ko-txt">${item.remoconDetails.reset}</span>
-                  <span class="mn-txt">${mnR.reset || item.remoconDetails.reset}</span>
+                <div class="remote-btn-groups">
+                  ${groupsHtml}
                 </div>
               </div>
             </div>
@@ -4735,6 +4842,8 @@
 
                   ${remoteGuideHtml}
 
+                  ${remoconBlockHtml}
+
                   ${videoBlockHtml}
 
                   
@@ -4849,7 +4958,6 @@
                   </div>
 
                   ${soundDemoHtml}
-                  ${remoconBlockHtml}
 
                   <div class="detail-block block-guide">
                     <div class="detail-label">

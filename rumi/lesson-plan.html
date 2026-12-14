@@ -557,6 +557,87 @@
       border-left-color: #34d399;
     }
 
+    /* 조종기 버튼 상세 가이드 (모드 10, 12, 13, 14 교안용) */
+    .lp-remote-box {
+      background: #faf5ff;
+      border: 2px solid #e9d5ff;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .lp-remote-img-wrap {
+      background: #ffffff;
+      border: 1px solid #d8b4fe;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .lp-remote-img-wrap img {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .lp-remote-caption {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #6b21a8;
+    }
+    .lp-remote-prep {
+      background: white;
+      border: 1px solid #d8b4fe;
+      border-left: 4px solid #7c3aed;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: #4c1d95;
+      margin-bottom: 12px;
+    }
+    .lp-remote-group {
+      background: white;
+      border: 1px solid #e9d5ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .lp-remote-group:last-child { margin-bottom: 0; }
+    .lp-remote-group-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--gray-200);
+    }
+    .lp-remote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 8px;
+    }
+    .lp-remote-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+    .lp-key-pill {
+      flex-shrink: 0;
+      min-width: 52px;
+      text-align: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: white;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
     /* A4 인쇄 최적화 */
     @media print {
       body { background: white; }
@@ -598,6 +679,7 @@
 
   <article class="sheet" id="planContainer"></article>
 
+  <script src="remote-guides.js"></script>
   <script src="lesson-plan-i18n-mn.js"></script>
   <script src="lesson-plan-i18n-vi.js"></script>
   <script>
@@ -1658,6 +1740,53 @@
       document.getElementById("prevBtn").disabled = plan.id <= 1;
       document.getElementById("nextBtn").disabled = plan.id >= LESSON_PLANS.length;
 
+      const rGuide = window.RUMI_REMOTE_GUIDES && window.RUMI_REMOTE_GUIDES[plan.id];
+      const langKey = (currentLangMode === "mn") ? "mn" : (currentLangMode === "vi") ? "vi" : "ko";
+      const subKey = (currentLangMode === "sub-mn") ? "mn" : (currentLangMode === "sub-vi") ? "vi" : null;
+      const remoteSectionTitle = langKey === "mn" ? "🎮 Удирдлагын товч бүрийн дэлгэрэнгүй заавар" : (langKey === "vi" ? "🎮 Hướng dẫn chi tiết từng nút tay cầm" : "🎮 조종기 버튼별 상세 역할 가이드");
+      const remoteSectionTag = langKey === "mn" ? "2.4GHz Удирдлага" : (langKey === "vi" ? "Tay cầm 2.4GHz" : "2.4GHz 무선 조종기");
+      const remoteGuideSectionHtml = rGuide ? `
+          <!-- 조종기 버튼 상세 가이드 -->
+          <section>
+            <h2 class="section-h">
+              <span>${remoteSectionTitle}</span>
+              <span class="tag-sub">${remoteSectionTag}</span>
+            </h2>
+            <div class="lp-remote-box">
+              <div class="lp-remote-img-wrap">
+                <img src="image/005.png" alt="루미 2.4GHz 무선 조종기 버튼 배치도">
+                <div class="lp-remote-caption">
+                  ${rGuide.imageCaption[langKey]}
+                  ${subKey ? subHtml(rGuide.imageCaption[subKey]) : ""}
+                </div>
+              </div>
+              <div class="lp-remote-prep">
+                ⚡ ${rGuide.prepNote[langKey]}
+                ${subKey ? subHtml(rGuide.prepNote[subKey]) : ""}
+              </div>
+              ${rGuide.groups.map(g => `
+                <div class="lp-remote-group">
+                  <div class="lp-remote-group-title" style="color:${g.color};">
+                    ${g.title[langKey]}
+                    ${subKey ? subHtml(g.title[subKey]) : ""}
+                  </div>
+                  <div class="lp-remote-grid">
+                    ${g.buttons.map(b => `
+                      <div class="lp-remote-row">
+                        <span class="lp-key-pill" style="background:${b.badgeColor};">${b.key}</span>
+                        <div style="flex:1;">
+                          ${b[langKey]}
+                          ${subKey ? subHtml(b[subKey]) : ""}
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+      ` : "";
+
       const container = document.getElementById("planContainer");
       container.innerHTML = `
         <header class="plan-hero">
@@ -1718,6 +1847,8 @@
               ${sub ? subHtml(sub.modeFeedback) : ""}
             </div>
           </section>
+
+          ${remoteGuideSectionHtml}
 
           <!-- 2. 학습 목표 및 준비물 -->
           <section class="two-col">
