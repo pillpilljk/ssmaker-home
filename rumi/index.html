@@ -1853,18 +1853,18 @@
     }
     .entry-img-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
     }
     .entry-img-card {
       background: #ffffff;
       border: 1px solid var(--gray-200);
       border-top: 3px solid var(--primary);
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -1875,22 +1875,69 @@
     .entry-block-img-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 10px;
+      border-radius: 10px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 76px;
+      gap: 8px;
+      min-height: 96px;
     }
     .entry-block-img-box img {
       max-width: 100%;
-      max-height: 82px;
+      min-height: 46px;
+      max-height: 150px;
       width: auto;
       height: auto;
       object-fit: contain;
-      border-radius: 4px;
+      border-radius: 5px;
+    }
+    .entry-example-box {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .entry-example-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .entry-example-body {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+    .entry-example-img {
+      flex: 0 1 320px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .entry-example-img img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .entry-example-steps {
+      flex: 1 1 300px;
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--gray-700);
+      line-height: 1.6;
     }
     .entry-block-name {
       font-size: 0.9rem;
@@ -1945,12 +1992,12 @@
       box-shadow: 0 2px 5px rgba(22, 163, 74, 0.25);
     }
     .mission-block-img {
-      height: 36px;
+      height: 50px;
       width: auto;
-      max-width: 260px;
+      max-width: 380px;
       object-fit: contain;
       display: block;
-      border-radius: 4px;
+      border-radius: 5px;
     }
     .mission-param-badge {
       font-family: 'JetBrains Mono', Consolas, monospace;
@@ -2549,68 +2596,57 @@
               </div>
               <div class="mission-block-step">
                 <span class="mission-step-num">2</span>
-                <img src="image/entry/line.png" alt="line 블록" class="mission-block-img">
-                <span class="mission-param-badge">T1, 20, 80</span>
+                <img src="image/entry/line.png" alt="line(T1, 20, 80) 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">1번째 교차로 직진</span><span class="mn-txt">1-р уулзвараар чигээрээ</span><span class="vi-txt">Đi thẳng qua ngã tư 1</span></span>
               </div>
               <div class="mission-block-step">
                 <span class="mission-step-num">3</span>
-                <img src="image/entry/line.png" alt="line 블록" class="mission-block-img">
-                <span class="mission-param-badge">T1, 20, 80</span>
+                <img src="image/entry/line.png" alt="line(T1, 20, 80) 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">2번째 교차로 직진</span><span class="mn-txt">2-р уулзвараар чигээрээ</span><span class="vi-txt">Đi thẳng qua ngã tư 2</span></span>
               </div>
               <div class="mission-block-step" style="background:#eff6ff; border-color:#bfdbfe;">
                 <span class="mission-step-num" style="background:#2563eb;">4</span>
-                <img src="image/entry/turn1.png" alt="lt1 좌회전 블록" class="mission-block-img">
-                <span class="mission-param-badge">lt1(20, 100)</span>
+                <img src="image/entry/m006_lt1.png" alt="lt1(20, 100) 좌회전 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">교차로에서 좌회전 90°</span><span class="mn-txt">Уулзвараар 90° зүүн эргэх</span><span class="vi-txt">Rẽ trái 90° tại ngã tư</span></span>
               </div>
               <div class="mission-block-step">
                 <span class="mission-step-num">5</span>
-                <img src="image/entry/line.png" alt="line 블록" class="mission-block-img">
-                <span class="mission-param-badge">T1, 20, 80</span>
+                <img src="image/entry/line.png" alt="line(T1, 20, 80) 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">3번째 교차로 직진</span><span class="mn-txt">3-р уулзвараар чигээрээ</span><span class="vi-txt">Đi thẳng qua ngã tư 3</span></span>
               </div>
               <div class="mission-block-step" style="background:#fff7ed; border-color:#fed7aa;">
                 <span class="mission-step-num" style="background:#ea580c;">6</span>
-                <img src="image/entry/turn2.png" alt="rt8 우회전 블록" class="mission-block-img">
-                <span class="mission-param-badge">rt8(20, 100)</span>
+                <img src="image/entry/m006_rt8.png" alt="rt8(20, 100) 우회전 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">교차로에서 우회전 90°</span><span class="mn-txt">Уулзвараар 90° баруун эргэх</span><span class="vi-txt">Rẽ phải 90° tại ngã tư</span></span>
               </div>
               <div class="mission-block-step">
                 <span class="mission-step-num">7</span>
-                <img src="image/entry/line.png" alt="line 블록" class="mission-block-img">
-                <span class="mission-param-badge">T1, 20, 80</span>
+                <img src="image/entry/line.png" alt="line(T1, 20, 80) 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">4번째 교차로 직진</span><span class="mn-txt">4-р уулзвараар чигээрээ</span><span class="vi-txt">Đi thẳng qua ngã tư 4</span></span>
               </div>
               <div class="mission-block-step">
                 <span class="mission-step-num">8</span>
-                <img src="image/entry/line.png" alt="line 블록" class="mission-block-img">
-                <span class="mission-param-badge">T1, 20, 80</span>
+                <img src="image/entry/line.png" alt="line(T1, 20, 80) 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">5번째 교차로 직진</span><span class="mn-txt">5-р уулзвараар чигээрээ</span><span class="vi-txt">Đi thẳng qua ngã tư 5</span></span>
               </div>
               <div class="mission-block-step" style="background:#fff7ed; border-color:#fed7aa;">
                 <span class="mission-step-num" style="background:#ea580c;">9</span>
-                <img src="image/entry/turn2.png" alt="rt8 우회전 블록" class="mission-block-img">
-                <span class="mission-param-badge">rt8(20, 100)</span>
+                <img src="image/entry/m006_rt8.png" alt="rt8(20, 100) 우회전 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">교차로에서 우회전 90°</span><span class="mn-txt">Уулзвараар 90° баруун эргэх</span><span class="vi-txt">Rẽ phải 90° tại ngã tư</span></span>
               </div>
               <div class="mission-block-step">
                 <span class="mission-step-num">10</span>
-                <img src="image/entry/line.png" alt="line 블록" class="mission-block-img">
-                <span class="mission-param-badge">T1, 20, 80</span>
+                <img src="image/entry/line.png" alt="line(T1, 20, 80) 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">6번째 교차로 직진</span><span class="mn-txt">6-р уулзвараар чигээрээ</span><span class="vi-txt">Đi thẳng qua ngã tư 6</span></span>
               </div>
               <div class="mission-block-step">
                 <span class="mission-step-num">11</span>
-                <img src="image/entry/line.png" alt="line 블록" class="mission-block-img">
-                <span class="mission-param-badge">T1, 20, 80</span>
+                <img src="image/entry/line.png" alt="line(T1, 20, 80) 블록" class="mission-block-img">
                 <span class="mission-step-note"><span class="ko-txt">최종 목적지 교차로 도착</span><span class="mn-txt">Эцсийн барианд очиж хүрэх</span><span class="vi-txt">Đến ngã tư đích cuối cùng</span></span>
               </div>
               <div class="mission-block-step" style="background:#fef2f2; border-color:#fecaca;">
                 <span class="mission-step-num" style="background:#dc2626;">12</span>
-                <img src="image/entry/led_rgb.png" alt="RGB LED 블록" class="mission-block-img">
-                <span class="mission-param-badge" style="color:#b91c1c; background:#fee2e2;">255, 0, 0, OUT1</span>
+                <img src="image/entry/led_rgb.png" alt="led(255, 0, 0, OUT1) 빨간 LED 블록" class="mission-block-img">
                 <span class="mission-step-note" style="color:#dc2626;"><span class="ko-txt">도착 완료! 눈 LED를 빨간색으로 변경</span><span class="mn-txt">Барианд хүрлээ! Нүдний LED-г улаан болгох</span><span class="vi-txt">Về đích! Đổi đèn LED mắt sang màu đỏ</span></span>
               </div>
               <div class="mission-block-step" style="background:#f0fdf4; border-color:#bbf7d0;">
@@ -5140,6 +5176,33 @@
               </div>
             `).join("")}
           </div>
+          ${cat.example ? `
+          <div class="entry-example-box" style="border-left-color:${cat.accent};">
+            <div class="entry-example-title" style="color:${cat.accent};">
+              <span class="ko-txt">${cat.example.title.ko}</span>
+              <span class="mn-txt">${cat.example.title.mn}</span>
+              <span class="vi-txt">${cat.example.title.vi}</span>
+              <div class="mn-sub">🇲🇳 ${cat.example.title.mn}</div>
+              <div class="vi-sub">🇻🇳 ${cat.example.title.vi}</div>
+            </div>
+            <div class="entry-example-body">
+              ${cat.example.img ? `
+              <div class="entry-example-img">
+                <img src="${cat.example.img}" alt="${cat.example.title.ko}" loading="lazy">
+              </div>` : ''}
+              <ul class="entry-example-steps">
+                ${cat.example.steps.map(st => `
+                  <li>
+                    <span class="ko-txt">${st.ko}</span>
+                    <span class="mn-txt">${st.mn}</span>
+                    <span class="vi-txt">${st.vi}</span>
+                    <div class="mn-sub">🇲🇳 ${st.mn}</div>
+                    <div class="vi-sub">🇻🇳 ${st.vi}</div>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+          </div>` : ''}
         </div>
       `).join("");
     }

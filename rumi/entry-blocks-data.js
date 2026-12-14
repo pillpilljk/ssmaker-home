@@ -52,7 +52,32 @@ window.RUMI_ENTRY_CATEGORIES = [
         mn: "Чигээрээ явах үед хазайвал зүүн/баруун моторын зөрүүг засч EEPROM-д хадгална.",
         vi: "Cân chỉnh độ lệch lực kéo giữa hai động cơ khi đi thẳng và lưu vào bộ nhớ EEPROM."
       }
-    ]
+    ],
+    example: {
+      img: "image/entry/ex_motor.png",
+      title: {
+        ko: "💡 모터 블록 활용 동작 예제 (전진 · 회전 · 관성 줄이기)",
+        mn: "💡 Мотор блок ашиглах жишээ (Урагшлах · Эргэх · Инерц бууруулах)",
+        vi: "💡 Ví dụ thực hành khối động cơ (Tiến · Xoay · Giảm quán tính)"
+      },
+      steps: [
+        {
+          ko: "<strong>기본 전진:</strong> <code>motor(5, 5, 1000)</code>을 실행하면 속도 5로 1초간 직진 후 자동 정지합니다. (속도를 고정하고 시간으로 이동 거리를 조절!)",
+          mn: "<strong>Үндсэн урагшлалт:</strong> <code>motor(5, 5, 1000)</code> нь 5 хурдаар 1 сек яваад автоматаар зогсоно.",
+          vi: "<strong>Tiến cơ bản:</strong> <code>motor(5, 5, 1000)</code> chạy thẳng tốc độ 5 trong 1 giây rồi tự dừng."
+        },
+        {
+          ko: "<strong>제자리 회전 & 관성 팁:</strong> 좌/우 속도를 반대로(예: <code>motor(-10, 10, 400)</code>) 주면 제자리 회전합니다. 직진 후 회전하기 전에 짧은 <code>delay(200)</code>을 넣으면 미끄러짐 오차가 크게 줄어듭니다.",
+          mn: "<strong>Байрандаа эргэх зөвлөмж:</strong> Зүүн/баруун эсрэг хурд (<code>motor(-10, 10, 400)</code>) өгвөл эргэнэ. Эргэхээс өмнө <code>delay(200)</code> хийвэл гулсалт багасна.",
+          vi: "<strong>Xoay tại chỗ & Giảm trượt:</strong> Đặt tốc độ ngược chiều (<code>motor(-10, 10, 400)</code>) để xoay. Thêm <code>delay(200)</code> trước khi rẽ giúp giảm sai số quán tính."
+        },
+        {
+          ko: "<strong>직진 보정:</strong> 직진 시 오른쪽으로 휘면 왼쪽 속도를 1~2 낮추거나(예: <code>motor(18, 20, 500)</code>) <code>ffmotor</code> 블록으로 편차를 저장하세요.",
+          mn: "<strong>Чиг тэгшлэх:</strong> Баруун тийш хазайвал зүүн хурдыг 1~2 бууруулах эсвэл <code>ffmotor</code> блокоор засна.",
+          vi: "<strong>Cân chỉnh thẳng:</strong> Nếu xe lệch phải, giảm tốc độ trái 1~2 (VD: <code>motor(18, 20, 500)</code>) hoặc dùng khối <code>ffmotor</code>."
+        }
+      ]
+    }
   },
   {
     id: "line",
@@ -126,7 +151,27 @@ window.RUMI_ENTRY_CATEGORIES = [
         mn: "Шугам дагаж яваад урд мэдрэгчид саад илэрвэл шууд зогсох аюулгүй жолоодлогын блок.",
         vi: "Bám vạch đen và tự động dừng ngay khi cảm biến hồng ngoại phía trước phát hiện vật cản vượt ngưỡng."
       }
-    ]
+    ],
+    example: {
+      img: "image/entry/ex_line.png",
+      title: {
+        ko: "💡 라인트레이서 활용 동작 예제 (교차로 2칸 직진 & 회전 튜닝)",
+        mn: "💡 Шугам дагагч ашиглах жишээ (2 уулзвар чигээрээ & 90° эргэлт)",
+        vi: "💡 Ví dụ thực hành dò đường (Đi thẳng 2 ngã tư & Tinh chỉnh rẽ 90°)"
+      },
+      steps: [
+        {
+          ko: "<strong>추가 직진 시간의 비밀:</strong> <code>line(T1, 10, 0)</code>처럼 추가 시간이 <code>0</code>이면 교차로 선 위에서 멈춰 다음 <code>line</code> 블록도 즉시 끝나버립니다. <strong>1 이상(회전 전에는 50~150ms)</strong>을 넣어야 다음 칸으로 정상 주행합니다!",
+          mn: "<strong>Нэмэлт хугацааны нууц:</strong> Нэмэлт хугацаа <code>0</code> бол хар шугам дээр зогсож дараагийн блок шууд дуусна. <strong>1-ээс их (эргэхээс өмнө 50~150ms)</strong> тавина!",
+          vi: "<strong>Bí quyết thời gian đi thêm:</strong> Nếu đặt <code>0</code>, xe dừng ngay trên vạch đen khiến khối <code>line</code> sau kết thúc ngay. Hãy đặt <strong>≥ 1 (trước khi rẽ đặt 50~150ms)</strong>!"
+        },
+        {
+          ko: "<strong>교차로 90° 회전 팁:</strong> <code>lt1(20, 100)</code> / <code>rt8(20, 100)</code>에서 초기 회전 시간(100ms)은 출발 직후 기존 검은 선을 무시하는 시간입니다. 그 뒤 왼쪽(lt)/오른쪽(rt) 센서가 다음 선을 감지하면 정확히 90°에 멈춥니다.",
+          mn: "<strong>90° эргэлтийн зөвлөмж:</strong> <code>lt1(20, 100)</code> / <code>rt8(20, 100)</code>-ийн эхний 100ms нь хуучин шугамыг алгасах хугацаа бөгөөд дараагийн шугаман дээр яг 90° зогсоно.",
+          vi: "<strong>Mẹo xoay 90°:</strong> Thời gian đầu <code>100ms</code> trong <code>lt1/rt8(20, 100)</code> giúp bỏ qua vạch cũ, sau đó cảm biến tự dừng chuẩn 90° khi chạm vạch mới."
+        }
+      ]
+    }
   },
   {
     id: "led_speaker",
@@ -172,7 +217,27 @@ window.RUMI_ENTRY_CATEGORIES = [
         mn: "Давтамж, зай, тоог зааж дохионы дуу болон LED анивчилтыг зэрэг гаргана.",
         vi: "Phát âm thanh báo hiệu (tiếng sủa/bíp) kèm nháy LED theo số lần, khoảng nghỉ và cao độ tùy chọn."
       }
-    ]
+    ],
+    example: {
+      img: "image/entry/ex_led.png",
+      title: {
+        ko: "💡 LED & 스피커 활용 동작 예제 (첫 소리 확인 + 파란색 깜박이기)",
+        mn: "💡 LED ба Чанга яригчийн жишээ (Дуу шалгах + Цэнхэр LED анивчуулах)",
+        vi: "💡 Ví dụ thực hành LED & Loa (Thử nốt nhạc + Nhấp nháy LED xanh)"
+      },
+      steps: [
+        {
+          ko: "<strong>연결 확인 & 1초 점멸:</strong> 시작 시 <code>스피커 5옥타브 도 음 0.25초</code>로 시작음을 울린 뒤, <code>계속 반복하기</code> 안에서 <code>led(0, 0, 255, OUT1)</code> ➔ <code>1초 기다리기</code> ➔ <code>led(0, 0, 0, OUT1)</code> ➔ <code>1초 기다리기</code>를 조립하면 파란 눈이 1초마다 깜박입니다.",
+          mn: "<strong>1 сек анивчуулах:</strong> Эхэндээ 5-р октавын До дуугаргаад <code>Үргэлж давтах</code> дотор <code>led(0,0,255,OUT1)</code> ба <code>led(0,0,0,OUT1)</code>-ийг 1 сек хүлээлттэйгээр ээлжилнэ.",
+          vi: "<strong>Nháy LED 1 giây:</strong> Phát nốt Đô 0.25s khi bắt đầu, rồi lặp liên tục <code>led(0,0,255,OUT1)</code> ➔ đợi 1s ➔ <code>led(0,0,0,OUT1)</code> ➔ đợi 1s."
+        },
+        {
+          ko: "<strong>응용 미션:</strong> 간편 색상 블록으로 빨→주→노→초→파→청록→보라→흰색을 0.3초 간격으로 바꾸거나, 도착 지점에서 도·레·미·파 4음을 순차 연주해 보세요!",
+          mn: "<strong>Нэмэлт даалгавар:</strong> Хялбар өнгөний блокоор солонгын 8 өнгийг 0.3 сек зайтай сольж, До-Ре-Ми-Фа аялгуу тоглоорой!",
+          vi: "<strong>Thử thách mở rộng:</strong> Đổi 8 màu cầu vồng mỗi 0.3 giây bằng khối chọn màu nhanh hoặc phát giai điệu Đô-Rê-Mi-Pha khi về đích!"
+        }
+      ]
+    }
   },
   {
     id: "sensor_etc",
@@ -232,6 +297,26 @@ window.RUMI_ENTRY_CATEGORIES = [
         mn: "Төхөөрөмжийн START ба SELECT товч дарагдсан эсэхийг (үнэн/худал) шалгана.",
         vi: "Kiểm tra trạng thái nhấn (Đúng/Sai) của nút START và SELECT trên thân Rumi."
       }
-    ]
+    ],
+    example: {
+      img: null,
+      title: {
+        ko: "💡 센서 & 버튼 활용 동작 예제 (출발 대기 · 장애물 자동 브레이크)",
+        mn: "💡 Мэдрэгч ба товчны жишээ (START хүлээх · Саад мэдэрч зогсох)",
+        vi: "💡 Ví dụ thực hành cảm biến & nút bấm (Chờ START · Phanh tự động)"
+      },
+      steps: [
+        {
+          ko: "<strong>출발선 대기 출발:</strong> 코드 맨 앞에 <code>restart</code> 블록을 넣으면 엔트리 시작 후에도 로봇을 출발선에 맞춘 뒤 본체 <strong>START 버튼</strong>을 누르는 순간 주행이 시작됩니다.",
+          mn: "<strong>START товчоор эхлүүлэх:</strong> Кодын эхэнд <code>restart</code> тавибал роботыг гараанд байрлуулаад START дарах мөчид хөдөлнө.",
+          vi: "<strong>Xuất phát bằng nút START:</strong> Đặt khối <code>restart</code> ở đầu chương trình để căn chỉnh robot xong bấm nút START trên thân máy mới chạy."
+        },
+        {
+          ko: "<strong>장애물 자동 정지:</strong> <code>계속 반복하기</code> 안에서 전방 아날로그 센서값이 기준치보다 크면 <code>wheel(0, 0)</code> + 빨간 LED + 부저 울리기, 아니면 <code>wheel(10, 10)</code>으로 자동 브레이크 로봇을 만들 수 있습니다.",
+          mn: "<strong>Саад мэдэрч зогсох:</strong> <code>Үргэлж давтах</code> дотор урд мэдрэгч саад илрүүлбэл <code>wheel(0,0)</code> + улаан LED + дохио, үгүй бол урагшлахаар програмчилна.",
+          vi: "<strong>Phanh tự động:</strong> Trong vòng lặp liên tục, nếu cảm biến trước vượt ngưỡng thì dừng <code>wheel(0,0)</code> + LED đỏ + kêu còi, ngược lại chạy thẳng."
+        }
+      ]
+    }
   }
 ];
