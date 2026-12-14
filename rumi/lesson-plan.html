@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>루미(Rumi) 언플러그드 차시별 예시 교안 (1단계 활동)</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #ea580c;
+      --accent-light: #fff7ed;
+      --accent-border: #fed7aa;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+      --green-border: #bbf7d0;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.07);
+      --shadow-md: 0 6px 20px rgba(15,23,42,0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f1f5f9;
+      color: var(--gray-800);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 고정 컨트롤 바 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+    }
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid var(--gray-300);
+      background: white;
+      color: var(--gray-700);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { background: var(--gray-100); border-color: var(--gray-500); }
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .btn.primary:hover { background: var(--primary-dark); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .lesson-select {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+      max-width: 340px;
+    }
+
+    /* 교안 본문 용지 */
+    .sheet {
+      max-width: 1000px;
+      margin: 26px auto 60px;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+    }
+
+    /* 헤더 배너 */
+    .plan-hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+      color: white;
+      padding: 32px 36px 28px;
+    }
+    .plan-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: white;
+    }
+    .pill.stage {
+      background: #fef08a;
+      color: #854d0e;
+      border-color: #fde047;
+    }
+    .plan-title {
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .plan-subtitle {
+      font-size: 0.98rem;
+      color: rgba(255,255,255,0.92);
+      font-weight: 500;
+    }
+
+    .plan-body {
+      padding: 30px 36px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-h {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: 14px;
+    }
+    .section-h .tag-sub {
+      margin-left: auto;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* 기본 정보 테이블 */
+    table.meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      border: 1px solid var(--gray-300);
+    }
+    table.meta-table th, table.meta-table td {
+      border: 1px solid var(--gray-200);
+      padding: 10px 14px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.meta-table th {
+      background: var(--gray-50);
+      color: var(--gray-700);
+      font-weight: 800;
+      width: 16%;
+      white-space: nowrap;
+    }
+    table.meta-table td { color: var(--gray-800); }
+
+    .mode-feedback-box {
+      margin-top: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0d9488;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #134e4a;
+    }
+    .mode-feedback-box strong { color: #0f766e; }
+
+    /* 학습목표 & 준비물 2열 카드 */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .info-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-card ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--gray-700);
+    }
+    .info-card li { margin-bottom: 6px; }
+
+    /* 40분 교수학습 과정안 테이블 */
+    table.flow-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      border: 1px solid var(--gray-300);
+    }
+    table.flow-table th {
+      background: #1e3a8a;
+      color: white;
+      font-weight: 700;
+      padding: 10px 12px;
+      text-align: center;
+      border: 1px solid #1e40af;
+    }
+    table.flow-table td {
+      border: 1px solid var(--gray-200);
+      padding: 12px 14px;
+      vertical-align: top;
+    }
+    .phase-cell {
+      text-align: center;
+      background: var(--gray-50);
+      font-weight: 800;
+      color: var(--primary-dark);
+      width: 13%;
+      white-space: nowrap;
+    }
+    .phase-time {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gray-600);
+      background: var(--gray-200);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .phase-core {
+      background: #fff7ed;
+      color: #c2410c;
+    }
+    .flow-title {
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+    }
+    .dialogue-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 8px 0;
+      font-size: 0.85rem;
+    }
+    .dialogue-box .t-line { color: #1e3a8a; font-weight: 600; margin-bottom: 3px; }
+    .dialogue-box .s-line { color: #475569; }
+    .note-cell {
+      width: 24%;
+      background: #fffbeb;
+      font-size: 0.83rem;
+      color: #78350f;
+    }
+
+    /* 1단계 활동 상세 카드 */
+    .stage1-box {
+      background: var(--green-light);
+      border: 2px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+    .stage1-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stage1-badge {
+      background: var(--green);
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .stage1-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #14532d;
+    }
+    .step-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .step-item {
+      background: white;
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: white;
+      background: var(--green);
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .roles-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .role-chip {
+      background: white;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* 디버깅 카드 */
+    .debug-box {
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: #7c2d12;
+    }
+    .debug-box strong { color: #c2410c; }
+
+    /* 인쇄용 미니 활동지 */
+    .worksheet-box {
+      border: 2px dashed var(--gray-400);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      background: #ffffff;
+    }
+    .ws-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--gray-300);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .ws-title { font-size: 1.02rem; font-weight: 900; color: var(--gray-900); }
+    .ws-meta { font-size: 0.84rem; color: var(--gray-600); font-weight: 600; }
+    table.ws-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 10px;
+    }
+    table.ws-table th, table.ws-table td {
+      border: 1px solid var(--gray-300);
+      padding: 10px;
+      text-align: center;
+    }
+    table.ws-table th { background: var(--gray-100); font-weight: 800; }
+    table.ws-table td { height: 40px; }
+
+    /* 수준별 지도 & 평가 루브릭 */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .diff-card {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.87rem;
+    }
+    .diff-card.support { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .diff-card.extend { background: #f5f3ff; border: 1px solid #ddd6fe; color: #4c1d95; }
+
+    table.rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    table.rubric-table th, table.rubric-table td {
+      border: 1px solid var(--gray-200);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    table.rubric-table th { background: var(--gray-50); font-weight: 800; text-align: center; }
+
+    .plan-footer {
+      text-align: center;
+      padding: 18px 20px 26px;
+      font-size: 0.82rem;
+      color: var(--gray-500);
+      border-top: 1px solid var(--gray-200);
+      background: var(--gray-50);
+    }
+
+    @media (max-width: 720px) {
+      .plan-hero, .plan-body { padding: 20px; }
+      table.meta-table th { width: 26%; }
+      .note-cell { display: none; }
+    }
+
+    /* A4 인쇄 최적화 */
+    @media print {
+      body { background: white; }
+      .topbar { display: none !important; }
+      .sheet {
+        max-width: none;
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .plan-hero {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 20px 24px;
+      }
+      .plan-body { padding: 18px 24px; gap: 18px; }
+      .stage1-box, .worksheet-box, .debug-box, table.flow-table tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="교안 탐색 도구">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="btn">← 커리큘럼으로</a>
+        <select id="lessonSelect" class="lesson-select" aria-label="차시 선택"></select>
+      </div>
+      <div class="topbar-right">
+        <button id="prevBtn" class="btn" type="button">◀ 이전 차시</button>
+        <button id="nextBtn" class="btn" type="button">다음 차시 ▶</button>
+        <button id="printBtn" class="btn primary" type="button">🖨️ 인쇄 / PDF 저장</button>
+      </div>
+    </div>
+  </nav>
+
+  <article class="sheet" id="planContainer"></article>
+
+  <script>
+    const LESSON_PLANS = [
+      {
+        id: 1,
+        unit: "1단원. 루미와 첫 만남 & 감각 깨우기",
+        modeText: "모드 1 (SELECT 1회)",
+        modeFeedback: "🔘 SELECT 1회 ➔ 🔴 LED 빨강 점등 + 🎵 '도' 소리 ➔ START 실행 (실행 중 SELECT 누르면 즉시 정지)",
+        title: "마법의 눈빛, 감정 캡처!",
+        stage1Title: "선생님이 정한 색상에서 멈추기 게임",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["입력(Input)", "출력(Output)", "적외선 감지", "감정 표현"],
+        curriculumLink: "누리과정 [사회관계·예술경험] / 초등 통합교과 [봄·여름] 감정 표현하기",
+        goals: [
+          "전방 적외선 센서(입력)에 손을 가까이 대면 눈 LED(출력) 색상이 멈추는 인과관계를 말로 설명할 수 있다.",
+          "목표 색상이 나타나는 순간에 맞춰 손을 대어 색상을 캡처하고, 그 색깔에 어울리는 감정을 표현할 수 있다."
+        ],
+        teacherMaterials: "루미 1대(시연용), 감정 색깔 카드 6장(빨강·주황·노랑·초록·파랑·보라), 화이트보드",
+        studentMaterials: "2~3인 1조 루미 1대, 미니 활동지(감정 색깔 캡처표), 색연필",
+        intro: {
+          title: "동기 유발: 로봇도 기분이 있을까?",
+          t: "“친구들, 기분이 좋을 때나 화가 날 때 우리 얼굴은 어떻게 변하나요? 오늘 만날 루미는 눈빛 색깔로 자기 기분을 보여준대요!”",
+          s: "“웃어요!”, “빨간색이면 화난 것 같아요!”, “노란색이면 신나요!”",
+          note: "▲ 실제 루미의 무지개 눈빛을 켜서 보여주면 집중도가 즉시 높아짐.\n※ 루미 실물, 감정 카드"
+        },
+        explore: {
+          title: "루미 버튼 & 센서 탐색 (모드 1 켜기)",
+          t: "“SELECT 버튼을 딱 1번 눌러볼까요? 무슨 색 불이 켜지고 어떤 소리가 났나요? 이제 START를 누르고 루미 눈앞에 손을 살짝 대어 보세요!”",
+          s: "“빨간불이랑 '도' 소리가 났어요!”, “손을 대니까 '우웅~' 소리 나며 색깔이 멈췄어요!”",
+          note: "▲ 손을 계속 대고 있어도 한 번만 토글되도록 설계되어 있으므로, 다시 움직이려면 손을 뗐다가 다시 대야 함을 안내.\n※ 모드 1 동작 확인"
+        },
+        stage1Steps: [
+          "모둠별로 루미를 책상 중앙에 두고 모드 1(무지개 순환)을 실행합니다.",
+          "선생님이 “오늘은 바다처럼 파란색!”처럼 목표 색상과 감정을 외칩니다.",
+          "차례를 맡은 학생이 루미의 눈이 목표 색상에 가까워지는 순간 손을 대어 캡처합니다.",
+          "캡처한 색깔을 모둠 친구들과 확인하고 활동지에 색칠한 뒤, 다음 친구에게 역할을 넘깁니다."
+        ],
+        roles: ["🖐️ 캡처 담당 (손으로 색 멈추기)", "👀 심판 담당 (목표 색 일치 확인)", "🖍️ 기록 담당 (활동지 색칠 & 응원)"],
+        debugging: "로봇 색이 안 멈추거나 자꾸 딴 색에서 멈춘다면? ➔ “손을 루미 코(전방 센서) 정면에 3~5cm 거리로 가까이 대었나요? 무지개가 5초마다 한 바퀴 도니 원하는 색 바로 직전에 손을 준비해 볼까요?”",
+        wrapUp: {
+          title: "배움 정리 & 감정 나누기",
+          t: "“오늘 루미의 눈 색깔을 멈추게 한 ‘입력’은 무엇이었고, 변한 ‘출력’은 무엇이었나요? 지금 내 기분을 색깔로 고른다면?”",
+          s: "“내 손이 입력이고, 루미 눈 색깔이 출력이에요!”, “재밌어서 노란색이에요!”",
+          note: "▲ ‘입력(손) → 출력(LED)’ 연결을 아이들 언어로 정리.\n※ 활동지 발표"
+        },
+        worksheet: {
+          title: "🌈 루미 감정 색깔 캡처 기록표 (1단계)",
+          guide: "선생님이 외친 색깔을 루미 눈에서 잡았다면 동그라미(○) 하고, 그 색깔의 기분을 그려보세요!",
+          headers: ["도전 번호", "목표 색깔", "캡처 성공 여부", "이 색깔의 기분(표정 그리기)"],
+          rows: [
+            ["1회차", "❤️ 빨강", "○ / △", ""],
+            ["2회차", "💛 노랑", "○ / △", ""],
+            ["3회차", "💙 파랑", "○ / △", ""],
+            ["4회차", "💚 초록", "○ / △", ""]
+          ]
+        },
+        support: "무지개 변화가 빠르게 느껴지는 유아는 ‘따뜻한 색(빨·주·노) / 차가운 색(초·파·보)’처럼 넓은 색 범위로 성공 기준을 완화해 줍니다.",
+        extend: "캡처한 색깔에 맞는 표정과 몸짓을 3초간 흉내 내고, 친구들이 어떤 감정인지 맞히는 ‘감정 퀴즈’로 확장합니다.",
+        rubric: [
+          ["매우 잘함", "SELECT 1회·START 조작을 스스로 수행하고, 목표 색상을 정확히 캡처하며 입력·출력 원리를 말로 표현한다."],
+          ["잘함", "교사 안내에 따라 모드 1을 실행하고, 2회 이상 목표 색상을 캡처하며 색과 감정을 연결한다."],
+          ["노력 요함", "센서 위치 파악에 도움이 필요하며, 교사·친구와 함께 손을 대어 색 변화를 관찰한다."]
+        ]
+      },
+      {
+        id: 2,
+        unit: "1단원. 루미와 첫 만남 & 감각 깨우기",
+        modeText: "모드 2 (SELECT 2회)",
+        modeFeedback: "🔘 SELECT 2회 ➔ 🟠 LED 주황 점등 + 🎵 '레' 소리 ➔ START 실행 (전방 장애물 감지 시 마젠타 LED + 3초 정지)",
+        title: "요리조리 탐험대, 루미를 잡아라!",
+        stage1Title: "안전구역(오아시스) 지키기",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["무작위(Random)", "조건문(If-Then)", "장애물 감지", "브레이크 정지"],
+        curriculumLink: "누리과정 [신체운동·건강] 교통안전 / 초등 통합교과 [안전한 생활]",
+        goals: [
+          "로봇이 직진·후진·회전을 번갈아 무작위로 이동하는 특징을 관찰할 수 있다.",
+          "‘만약 앞에 장애물이 나타나면 3초간 멈춘다’는 조건문 원리를 놀이를 통해 설명할 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 마스킹 테이프(바닥 구역 표시용), 종이 정지 표지판 샘플",
+        studentMaterials: "모둠별 루미 1대, A4 도화지(정지 표지판 제작용), 크레파스, 점수 스티커",
+        intro: {
+          title: "동기 유발: 어디로 갈지 모르는 장난꾸러기 루미!",
+          t: "“만약 강아지가 공원에서 마음대로 뛰어다니다가 차도로 나가려 하면 어떻게 멈춰야 할까요? 오늘은 어디로 갈지 모르는 루미를 표지판으로 안전하게 멈춰 볼 거예요!”",
+          s: "“멈춰! 하고 소리쳐요!”, “손으로 앞을 막아요!”",
+          note: "▲ 안전 구역(오아시스)과 위험 구역(차도)을 바닥 테이프로 미리 표시해 두면 몰입감 상승.\n※ 마스킹 테이프"
+        },
+        explore: {
+          title: "모드 2 작동 및 3초 브레이크 확인",
+          t: "“SELECT를 2번 누르면 주황 불에 ‘레’ 소리가 나요! START를 누르면 루미가 어떻게 움직이나요? 앞을 종이로 막아 3초를 같이 세어 볼까요? 하나, 둘, 셋!”",
+          s: "“앞뒤랑 옆으로 마음대로 움직여요!”, “막으니까 보라색 불이 켜지고 비행기 소리 나며 3초 멈췄어요!”",
+          note: "▲ 최신 펌웨어 기준 정지 시간은 3초(마젠타 LED + 비행기 효과음)입니다.\n※ 종이 표지판"
+        },
+        stage1Steps: [
+          "바닥에 마스킹 테이프로 지름 약 1m 크기의 ‘안전 구역(오아시스)’ 원을 만듭니다.",
+          "원 안에서 루미 모드 2를 실행하면 루미가 무작위로 직진·후진·회전을 번갈아 탐험합니다.",
+          "루미가 테이프 선 밖으로 나가려는 순간, 수비 담당 학생이 종이 표지판으로 루미 앞을 막아 3초 브레이크를 걸어줍니다.",
+          "성공적으로 3초 멈추게 할 때마다 팀 점수 1점을 기록하고, 1분 동안 팀 최고 기록에 도전합니다."
+        ],
+        roles: ["🛑 표지판 수비수 (앞 막아 정지)", "⏱️ 3초 카운터 (하나-둘-셋 세기)", "⭐ 점수 기록원 (성공 횟수 체크)"],
+        debugging: "루미가 표지판을 보고도 안 멈춘다면? ➔ “검은색이나 너무 어두운 종이는 빛을 흡수해서 센서가 잘 못 볼 수 있어요. 밝은 흰색 종이를 루미 정면 눈높이에 바짝 세워볼까요?”",
+        wrapUp: {
+          title: "조건문 정리: ‘만약 ~하면, ~한다’",
+          t: "“루미 머릿속에는 어떤 약속이 들어 있었을까요? ‘만약 앞에 (   )가 보이면, (   )초 동안 멈춘다!’ 빈칸을 채워 볼까요?”",
+          s: "“장애물(표지판)이 보이면 3초 동안 멈춘다!”",
+          note: "▲ 일상생활의 자동문·횡단보도 센서와 연결 지어 설명."
+        },
+        worksheet: {
+          title: "🛑 안전구역 오아시스 수비 기록표 (1단계)",
+          guide: "루미가 선 밖으로 나가려 할 때 표지판으로 3초 멈추기에 성공할 때마다 별(★)을 칠해요!",
+          headers: ["라운드", "수비 담당 이름", "3초 멈추기 성공 횟수", "우리 팀 작전 메모"],
+          rows: [
+            ["1라운드 (1분)", "", "★ ★ ★ ★ ★", ""],
+            ["2라운드 (1분)", "", "★ ★ ★ ★ ★", ""],
+            ["3라운드 (1분)", "", "★ ★ ★ ★ ★", ""]
+          ]
+        },
+        support: "반응이 느린 유아는 안전 구역 원을 넓게(1.5m) 만들어 루미가 선에 닿기 전 준비할 시간을 충분히 줍니다.",
+        extend: "‘무궁화 꽃이 피었습니다’ 신체 놀이와 결합해 루미가 3초 멈출 때 아이들도 함께 ‘얼음!’ 자세를 유지하는 협동 미션으로 확장합니다.",
+        rubric: [
+          ["매우 잘함", "무작위 이동 방향을 예측해 제때 표지판으로 3초 정지시키고, ‘만약~하면’ 조건문을 스스로 설명한다."],
+          ["잘함", "표지판을 이용해 루미를 2회 이상 성공적으로 멈추고 3초를 셀 수 있다."],
+          ["노력 요함", "로봇의 움직임을 관찰하며 친구와 함께 표지판을 대어 정지 반응을 경험한다."]
+        ]
+      },
+      {
+        id: 3,
+        unit: "1단원. 루미와 첫 만남 & 감각 깨우기",
+        modeText: "무선 조종기 (2.4GHz RC)",
+        modeFeedback: "🔗 SELECT 길게 누름(파란 LED 깜박임) ➔ 조종기 L1 누른 채 전원 ON ➔ 페어링 완료 시 즉시 방향키 주행!",
+        title: "무선 조종기의 비밀과 방향 학습 & 첫 페어링!",
+        stage1Title: "1:1 페어링 마법사",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["무선 통신(2.4GHz RF)", "1:1 페어링", "4방향 공간 좌표", "실시간 제어"],
+        curriculumLink: "누리과정 [자연탐구] 위치와 방향 / 초등 수학 [1학년] 위치와 방향",
+        goals: [
+          "보이지 않는 전파로 내 조종기와 내 로봇만 짝을 짓는 ‘페어링’의 의미를 이해할 수 있다.",
+          "조종기의 위·아래·왼쪽·오른쪽 버튼을 눌러 루미를 원하는 방향으로 정확히 움직일 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 2.4GHz 무선 조종기 1대, 대형 방향 화살표 카드 4장(↑↓←→)",
+        studentMaterials: "모둠별 루미 1대 + 조종기 1대, 방향 스티커, 컵 장애물 3개",
+        intro: {
+          title: "동기 유발: 줄이 없는데 어떻게 움직일까?",
+          t: "“우리 교실에 루미가 여러 대 있는데, 내 조종기를 눌렀을 때 옆 친구 루미가 움직이면 어떨까요? 내 루미와 단짝 약속을 맺는 ‘페어링 마법’을 배워볼게요!”",
+          s: "“엉망이 돼요!”, “내 로봇만 움직이게 이름표를 붙여야 해요!”",
+          note: "▲ 페어링을 ‘단짝 친구와 비밀 번호 맞추기’로 비유하면 이해가 매우 쉬움."
+        },
+        explore: {
+          title: "인간 로봇 4방향 몸풀기 (언플러그드 워밍업)",
+          t: "“조종기를 잡기 전에 먼저 우리가 로봇이 되어 볼게요! 선생님이 ↑ 카드를 들면 앞으로 한 걸음, ← 카드를 들면 왼쪽으로 돌기!”",
+          s: "“앞으로 하나!”, “어? 내 왼손 쪽이 왼쪽이에요!”",
+          note: "▲ Bee-Bot/Cubetto 표준 워밍업 기법 적용: 좌/우 방향 혼동을 신체 놀이로 먼저 해소."
+        },
+        stage1Steps: [
+          "루미 전원을 켜고 본체 SELECT 버튼을 ‘삐—’ 소리가 날 때까지 길게 눌러 파란불 깜박임(페어링 대기) 상태로 만듭니다.",
+          "조종기의 왼쪽 위 L1 버튼을 누른 채로 조종기 전원을 켭니다.",
+          "파란불 깜박임이 멈추면 페어링 성공! (한 번 연결되면 전원을 꺼도 영구 기억됩니다.)",
+          "조종기 왼쪽 방향키(↑↓←→)를 눌러 루미를 제자리 춤추기(좌/우 회전)와 앞뒤 주행으로 테스트합니다."
+        ],
+        roles: ["🔗 페어링 마법사 (버튼 동시 조작)", "🎮 드라이버 (방향키 조종)", "🧭 내비게이터 (앞/뒤/좌/우 말로 안내)"],
+        debugging: "조종기를 눌러도 루미가 안 움직인다면? ➔ “1) 루미와 조종기 전원이 모두 ON인가요? 2) 페어링할 때 다른 모둠과 동시에 누르면 섞일 수 있으니 한 모둠씩 5초만 떨어져서 다시 페어링해 볼까요?”",
+        wrapUp: {
+          title: "페어링과 방향 감각 정리",
+          t: "“페어링은 왜 필요했을까요? 그리고 루미를 왼쪽으로 돌리고 싶을 때 어떤 버튼을 눌렀나요?”",
+          s: "“내 조종기 신호를 내 루미만 알아듣게 하려고요!”, “왼쪽 화살표 버튼이요!”",
+          note: "▲ 다음 차시부터 조종기 모드에서도 이 페어링이 그대로 유지됨을 안내."
+        },
+        worksheet: {
+          title: "🎮 1:1 페어링 마법사 인증서 (1단계)",
+          guide: "페어링에 성공하고 4방향 운전 테스트를 모두 통과하면 체크(✔) 하세요!",
+          headers: ["미션 항목", "조작 방법", "성공 체크"],
+          rows: [
+            ["1. 1:1 페어링 성공", "루미 SELECT 길게 + 조종기 L1 켜기", "☐ 완료"],
+            ["2. 앞으로 쭉 전진", "위쪽 버튼 (↑) 누르기", "☐ 완료"],
+            ["3. 뒤로 조심 후진", "아래쪽 버튼 (↓) 누르기", "☐ 완료"],
+            ["4. 빙글빙글 춤추기", "왼쪽(←) / 오른쪽(→) 버튼 누르기", "☐ 완료"]
+          ]
+        },
+        support: "좌/우를 헷갈리는 유아의 조종기 왼쪽 버튼에 파랑 스티커, 오른쪽 버튼에 빨강 스티커를 붙여 시각적 힌트를 제공합니다.",
+        extend: "종이컵 3개를 일렬로 세우고 컵을 쓰러뜨리지 않고 지그재그(S자)로 통과하는 ‘미니 운전면허 시험’에 도전합니다.",
+        rubric: [
+          ["매우 잘함", "페어링 절차를 스스로 수행하고, 4방향 버튼을 정확히 조작하여 원하는 위치로 이동시킨다."],
+          ["잘함", "교사의 도움으로 페어링을 완료하고, 상하좌우 버튼으로 로봇을 이동시킬 수 있다."],
+          ["노력 요함", "방향 버튼의 역할을 탐색 중이며, 전진/후진 위주로 조종을 연습한다."]
+        ]
+      },
+      {
+        id: 4,
+        unit: "2단원. 센서로 소통하는 똑똑한 루미",
+        modeText: "모드 3 (SELECT 3회)",
+        modeFeedback: "🔘 SELECT 3회 ➔ 🟡 LED 노랑 점등 + 🎵 '미' 소리 ➔ START 실행 (직진 흰색 / 좌벽 노랑 / 우벽 보라 / 정면·코너탈출 빨강)",
+        title: "요리조리 어보이더, 미로를 탈출하라!",
+        stage1Title: "루미 양떼 몰기",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["조건 분기(If-Else If)", "좌/우 듀얼 센서", "장애물 회피", "코너 탈출"],
+        curriculumLink: "누리과정 [자연탐구] 문제 해결 / 초등 과학 [물체의 위치와 움직임]",
+        goals: [
+          "왼쪽 센서에 벽이 닿으면 오른쪽으로, 오른쪽 센서에 닿으면 왼쪽으로 피하는 조건 분기를 관찰할 수 있다.",
+          "로봇을 직접 만지지 않고 손이나 책으로 방향을 유도하여 목표 골대 안으로 이동시킬 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 책 2권(가림막 시연용), 골대 표시 테이프",
+        studentMaterials: "모둠별 루미 1대, 동화책 또는 A4 판 2개, 마스킹 테이프(울타리 골대)",
+        intro: {
+          title: "동기 유발: 만지지 않고 양떼를 몰 수 있을까?",
+          t: "“목장 주인이 아기 양을 손으로 들지 않고 울타리 안으로 데려가려면 어떻게 해야 할까요? 양의 왼쪽을 막으면 양은 어느 쪽으로 도망갈까요?”",
+          s: "“오른쪽으로 가요!”, “막혀 있지 않은 빈 곳으로 가요!”",
+          note: "▲ 루미의 사선 전방 센서 2개 위치를 손가락으로 짚어 보여주며 ‘루미의 두 눈’으로 비유."
+        },
+        explore: {
+          title: "모드 3 좌/우/정면 회피 & LED 색 관찰",
+          t: "“모드 3을 켜고 루미 왼쪽 눈앞에 책을 대어 보세요. 무슨 색 불이 켜지고 어느 쪽으로 도나요? 이번엔 양쪽을 다 막아 볼까요?”",
+          s: "“왼쪽 막으니 노란불 켜지고 오른쪽으로 돌아요!”, “오른쪽 막으니 보라색 불이요!”, “둘 다 막으니 빨간불 켜고 뒤로 가요!”",
+          note: "▲ 최신 펌웨어: 4회 연속 코너에 갇히면 빨강 LED와 함께 크게 유턴하여 탈출하는 스마트 기능도 함께 소개."
+        },
+        stage1Steps: [
+          "교실 바닥 한쪽 끝에 테이프나 책으로 ‘양떼 울타리(골대)’를 만듭니다.",
+          "출발선에서 루미 모드 3을 실행합니다.",
+          "학생들은 루미 몸을 절대 만지지 않고, 책이나 손바닥으로 루미의 왼쪽/오른쪽 시야만 번갈아 막아 방향을 조종합니다.",
+          "모둠원들이 이어달리기하듯 루미를 안전하게 울타리 안으로 몰아넣으면 미션 성공!"
+        ],
+        roles: ["🛡️ 왼쪽 가이드 (왼쪽 막아 우회전 유도)", "🛡️ 오른쪽 가이드 (오른쪽 막아 좌회전 유도)", "🏁 골대 심판 (골인 확인 & 기록)"],
+        debugging: "루미가 자꾸 뒤로만 가고 빨간불이 켜진다면? ➔ “양쪽 센서를 동시에 너무 가까이 막았기 때문이에요! 책 한 권으로 한쪽 눈만 살짝 가려주면 부드럽게 방향을 틀어요.”",
+        wrapUp: {
+          title: "센서 분기 규칙 정리",
+          t: "“루미가 오른쪽으로 가게 하려면 어느 쪽을 막아야 했나요? 왼쪽과 오른쪽을 다르게 판단하는 것을 ‘조건 분기’라고 해요.”",
+          s: "“왼쪽을 막으면 오른쪽으로 가고, 오른쪽을 막으면 왼쪽으로 가요!”",
+          note: "▲ 로봇청소기의 벽 회피 원리와 연결해 마무리."
+        },
+        worksheet: {
+          title: "🐑 루미 양떼 몰기 센서 관찰표 (1단계)",
+          guide: "막은 방향에 따라 루미의 눈 색깔과 도망간 방향을 연결해 보세요!",
+          headers: ["막은 위치", "루미 눈 LED 색깔", "루미가 움직인 방향"],
+          rows: [
+            ["왼쪽 눈앞 막기", "🟡 노랑", "뒤로 갔다가 ➔ (   )회전"],
+            ["오른쪽 눈앞 막기", "🟣 보라(마젠타)", "뒤로 갔다가 ➔ (   )회전"],
+            ["양쪽 모두 막기", "🔴 빨강", "뒤로 갔다가 크게 방향 전환!"]
+          ]
+        },
+        support: "출발선과 골대 사이 거리를 1m 이내로 짧게 설정하고, 직선 유도부터 연습합니다.",
+        extend: "책과 필통으로 ㄱ자·ㄷ자 미로를 직접 쌓아 올리고, 루미가 스스로 벽을 피해 미로를 탈출하는 시간을 측정합니다.",
+        rubric: [
+          ["매우 잘함", "좌/우/정면 회피 규칙과 LED 색 변화를 정확히 이해하고, 만지지 않고 목표 지점까지 유도한다."],
+          ["잘함", "한쪽 센서를 가려 원하는 방향으로 루미를 돌릴 수 있다."],
+          ["노력 요함", "센서 반응에 흥미를 보이며 교사와 함께 장애물 회피 동작을 관찰한다."]
+        ]
+      },
+      {
+        id: 5,
+        unit: "2단원. 센서로 소통하는 똑똑한 루미",
+        modeText: "모드 4 (SELECT 4회)",
+        modeFeedback: "🔘 SELECT 4회 ➔ 🟢 LED 초록 점등 + 🎵 '파' 소리 ➔ START 실행 (대기 흰색 / 전진 파랑 / 후진 빨강 / 적정거리 초록)",
+        title: "밀당의 고수, 다정한 펫 산책",
+        stage1Title: "보이지 않는 목줄 산책",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["피드백 제어(P제어)", "일정 거리 유지", "인력·척력", "센서 반사량"],
+        curriculumLink: "누리과정 [자연탐구] 동물과 교감 / 초등 통합교과 [가을·겨울] 동물 돌보기",
+        goals: [
+          "물체가 멀어지면 따라오고(파랑), 너무 가까우면 물러나며(빨강), 알맞은 거리에서 멈추는(초록) 피드백 제어를 관찰할 수 있다.",
+          "흰 도화지(보이지 않는 목줄)의 간격을 일정하게 유지하며 루미와 함께 산책할 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 흰색 A4 도화지 1장, 산책 코스 콘(종이컵) 4개",
+        studentMaterials: "모둠별 루미 1대, 흰색 도화지(강아지 간식 그림 그려 꾸미기 가능)",
+        intro: {
+          title: "동기 유발: 강아지 루미와 산책해 볼까요?",
+          t: "“강아지랑 산책할 때 내가 너무 빨리 뛰어가면 강아지가 놓치고, 너무 가까이 붙으면 놀라겠죠? 오늘은 줄이 없는데도 나를 졸졸 따라오는 ‘보이지 않는 목줄’ 산책을 해볼 거예요!”",
+          s: "“우와! 진짜 강아지 같아요!”, “간식 들고 가면 따라올 것 같아요!”",
+          note: "▲ 흰 도화지에 뼈다귀나 간식을 간단히 그리게 하면 스토리텔링 효과 극대화."
+        },
+        explore: {
+          title: "모드 4 신호등 LED(흰·파·초·빨) 실험",
+          t: "“모드 4를 켜고 흰 종이를 루미 코앞에 대어 보세요. 종이를 조금 멀리 떼면 무슨 색(파랑)? 바짝 붙이면 무슨 색(빨강)? 딱 좋은 거리에서는 무슨 색(초록)인가요?”",
+          s: "“멀면 파란불 켜고 따라와요!”, “가까우면 빨간불 켜고 도망가요!”, “딱 맞으면 초록불로 멈춰요!”",
+          note: "▲ 적외선 반사량에 따른 비례 제어(P제어)와 데드존(초록 정지)의 원리를 색깔로 직관적 이해."
+        },
+        stage1Steps: [
+          "교실 바닥에 종이컵 2~3개로 반환점(공원 나무)을 세워 산책 코스를 만듭니다.",
+          "루미 모드 4를 실행하고, 흰 도화지를 루미 앞 약 5~8cm 거리에 수직으로 듭니다.",
+          "파란불이 켜지도록 천천히 뒷걸음질 치며 루미가 멈추거나 놀라지 않게 나만의 속도를 찾습니다.",
+          "반환점을 돌아 출발선까지 루미를 데려오면 산책 완료! 다음 친구에게 도화지를 넘겨줍니다."
+        ],
+        roles: ["🦮 산책 리더 (도화지로 루미 유도)", "🚦 LED 관찰자 (파랑/초록/빨강 외치기)", "🛡️ 안전 지킴이 (뒷걸음질 시 뒤 장애물 확인)"],
+        debugging: "루미가 흰색 불이 되며 갑자기 안 따라온다면? ➔ “도화지가 너무 멀어져서 루미 시야에서 사라진 거예요! 다시 루미 코앞에 가까이 대어 파란불이 켜지면 조금 더 천천히 걸어보세요.”",
+        wrapUp: {
+          title: "피드백 제어 정리",
+          t: "“루미는 왜 가까우면 뒤로 가고 멀면 앞으로 왔을까요? 스스로 알맞은 거리를 계속 확인하고 고치는 것을 ‘피드백 제어’라고 해요.”",
+          s: "“부딪히지 않고 딱 좋은 거리를 지키려고요!”",
+          note: "▲ 뒷걸음질 안전 규칙을 잘 지킨 모둠을 칭찬하며 마무리."
+        },
+        worksheet: {
+          title: "🐾 보이지 않는 목줄 산책 일지 (1단계)",
+          guide: "루미의 눈 색깔에 따라 어떤 행동을 했는지 적어보고 산책 성공에 색칠해요!",
+          headers: ["루미 눈 색깔", "도화지와의 거리", "루미의 행동", "관찰 체크"],
+          rows: [
+            ["⚪ 흰색", "너무 멀어짐 (안 보임)", "제자리 대기", "☐ 확인"],
+            ["🔵 파랑", "조금 떨어짐", "졸졸 따라옴 (전진)", "☐ 확인"],
+            ["🟢 초록", "딱 좋은 거리!", "편안히 정지", "☐ 확인"],
+            ["🔴 빨강", "너무 가까움!", "깜짝 놀라 물러남 (후진)", "☐ 확인"]
+          ]
+        },
+        support: "뒷걸음질이 불안한 유아는 바닥에 앉아서 도화지를 손으로만 천천히 뒤로 끌어당기며 거리 감각을 먼저 익힙니다.",
+        extend: "반환점 2개를 8자 모양으로 돌아오는 ‘공원 장애물 산책 코스’에 도전합니다.",
+        rubric: [
+          ["매우 잘함", "4가지 LED 상태(흰·파·초·빨)를 이해하고, 도화지 거리를 조절해 반환점까지 끊김 없이 산책시킨다."],
+          ["잘함", "도화지를 이용해 루미를 따라오게 하고 가까이 대면 물러나는 현상을 설명할 수 있다."],
+          ["노력 요함", "도화지를 대었을 때 루미가 반응하는 거리를 탐색하며 체험한다."]
+        ]
+      },
+      {
+        id: 6,
+        unit: "2단원. 센서로 소통하는 똑똑한 루미",
+        modeText: "모드 5 (SELECT 5회)",
+        modeFeedback: "🔘 SELECT 5회 ➔ 🔵 LED 파랑 점등 + 🎵 '솔' 소리 ➔ START 실행 (균형 후진 초록 / 좌강 파랑 / 우강 주황 / 대기 흰색)",
+        title: "루미를 몰아라! 척척 센서 밀어내기",
+        stage1Title: "초정밀 후방 주차장",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["역피드백(척력)", "좌/우 균형(밸런스)", "비례 속도 제어", "조향"],
+        curriculumLink: "누리과정 [자연탐구] 자석의 성질 / 초등 과학 [자석의 이용]",
+        goals: [
+          "자석의 같은 극처럼 다가갈수록 뒤로 멀어지는 역피드백(척력)과 비례 속도를 이해할 수 있다.",
+          "조종판의 수평 균형을 맞춰 초록 LED를 유지하며 루미를 주차장 안으로 일직선 후진시킬 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 두꺼운 도화지(또는 클립보드) 1개, 책 2권(주차장 벽)",
+        studentMaterials: "모둠별 루미 1대, A4 판(조종판), 책 2권(또는 테이프 주차선)",
+        intro: {
+          title: "동기 유발: 자석 마법으로 자동차 주차하기!",
+          t: "“자석의 같은 극끼리 가까이 대면 어떻게 되나요? 서로 밀어내죠! 오늘은 손을 대지 않고 보이지 않는 자석 힘처럼 루미를 뒤로 밀어 좁은 주차장에 쏙 넣어볼게요!”",
+          s: "“자석처럼 슝 밀려나요!”, “삐뚤어지지 않게 똑바로 밀어야 해요!”",
+          note: "▲ 모드 4(따라오기)와 모드 5(밀어내기만 하기)의 차이를 비교해 주면 개념이 명확해짐."
+        },
+        explore: {
+          title: "수평 밸런스 LED(초록·파랑·주황) 찾기",
+          t: "“모드 5를 켜고 조종판을 루미 앞에 똑바로 대어 보세요. 초록불이 켜지면 똑바로 뒤로 가요! 판을 왼쪽으로 살짝 기울이면 무슨 색(파랑)이 되나요?”",
+          s: "“초록불일 때 똑바로 가요!”, “기울이니까 파란불·주황불이 되면서 옆으로 휘어요!”",
+          note: "▲ 최신 펌웨어: 가까울수록 후진 속도가 빨라지고, 수평=초록 / 좌강=파랑 / 우강=주황으로 LED가 즉시 피드백됨."
+        },
+        stage1Steps: [
+          "책상이나 바닥에 책 2권을 나란히 세워 루미 폭보다 살짝 넓은 ‘후방 주차장’을 만듭니다.",
+          "주차장 앞 40cm 지점에 루미를 뒤돌려 놓고 모드 5를 실행합니다.",
+          "조종판을 양손으로 수평으로 잡아 초록 LED를 유지하며 루미를 천천히 뒤로 밀어 주차선에 맞춥니다.",
+          "한쪽으로 기울어지면 파랑/주황 LED를 보고 각도를 미세 조정해 주차장 안에 완벽히 넣습니다."
+        ],
+        roles: ["🚗 주차 드라이버 (조종판 수평 밀기)", "🔦 밸런스 코치 (초록불 유지 안내)", "🏁 주차 요원 (주차선 안착 확인)"],
+        debugging: "루미가 자꾸 옆으로 돌아서 책에 부딪힌다면? ➔ “조종판이 한쪽으로 살짝 기울어져 파랑이나 주황 불이 켜졌을 거예요! 양손 팔꿈치를 몸에 붙이고 판을 루미 눈과 나란히 맞춰 초록불을 만들어 보세요.”",
+        wrapUp: {
+          title: "균형과 조향 원리 정리",
+          t: "“루미가 똑바로 뒤로 가려면 양쪽 센서에 들어오는 빛이 어때야 했나요? 한쪽만 가까우면 왜 휘었을까요?”",
+          s: "“양쪽이 똑같이 가까워야 초록불이 켜지고 똑바로 가요!”",
+          note: "▲ 양쪽 바퀴의 속도 차이가 회전(조향)을 만든다는 점을 자연스럽게 연결."
+        },
+        worksheet: {
+          title: "🅿️ 초정밀 후방 주차 면허 테스트 (1단계)",
+          guide: "조종판으로 루미를 밀어 주차장에 성공적으로 넣은 횟수와 LED 색깔을 기록해요!",
+          headers: ["도전", "주차 폭", "성공 여부", "가장 많이 켠 LED 색"],
+          rows: [
+            ["1단계 (넓음)", "책 간격 20cm", "☐ 성공 / ☐ 재도전", "🟢 / 🔵 / 🟠"],
+            ["2단계 (보통)", "책 간격 15cm", "☐ 성공 / ☐ 재도전", "🟢 / 🔵 / 🟠"],
+            ["3단계 (좁음)", "책 간격 12cm", "☐ 성공 / ☐ 재도전", "🟢 / 🔵 / 🟠"]
+          ]
+        },
+        support: "주차장 입구를 넓게(25cm) 만들고, 바닥에 직선 테이프를 붙여 조종판을 따라 밀 수 있게 안내합니다.",
+        extend: "주차장 앞까지 S자 곡선을 그리며 후진하는 ‘평행 주차 챌린지’ 또는 미니 축구공(탁구공)을 루미 뒤로 밀어 골인시키는 게임으로 확장합니다.",
+        rubric: [
+          ["매우 잘함", "초록/파랑/주황 LED를 보고 조종판 각도를 스스로 보정해 좁은 주차장에 정확히 후진 주차한다."],
+          ["잘함", "조종판 수평을 유지하여 루미를 직선으로 뒤로 밀어 주차장 안으로 넣을 수 있다."],
+          ["노력 요함", "센서로 로봇을 밀어내는 현상을 체험하며 양손으로 판을 잡는 연습을 한다."]
+        ]
+      },
+      {
+        id: 7,
+        unit: "3단원. 선을 따라 달리는 자율주행 자동차",
+        modeText: "모드 6 (SELECT 6회)",
+        modeFeedback: "🔘 SELECT 6회 ➔ 🔷 LED 청록 점등 + 🎵 '라' 소리 ➔ START 실행 (바닥 흑/백 기준값 EEPROM 영구 저장)",
+        title: "바닥 감도 자동 기억, 오토센싱(Auto-Sensing)!",
+        stage1Title: "루미의 눈맞춤 마스터",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["센서 캘리브레이션", "빛 반사율(흑/백)", "EEPROM 기억", "환경 적응"],
+        curriculumLink: "누리과정 [자연탐구] 빛과 색깔 / 초등 과학 [빛의 반사]",
+        goals: [
+          "흰색 바닥은 빛을 많이 반사하고 검은 선은 빛을 흡수한다는 원리를 쉽게 이해할 수 있다.",
+          "모드 6 오토센싱을 실행해 루미가 바닥의 흑/백 기준값을 스스로 기억(EEPROM 저장)하도록 도울 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 검은 전기테이프가 붙은 흰 전지 1장, 오토센싱 성공 스티커(뱃지)",
+        studentMaterials: "모둠별 루미 1대, A4 용지 + 검은 테이프 선(연습용), 미니 활동지",
+        intro: {
+          title: "동기 유발: 어두운 방에 들어가면 우리 눈은?",
+          t: "“밝은 낮에 있다가 갑자기 어두운 영화관에 들어가면 처음엔 잘 안 보이다가 조금 있으면 보이죠? 루미도 새로운 교실 바닥에 오면 ‘아하, 여기가 흰색이고 여기가 검은 선이구나!’ 하고 눈맞춤을 해요!”",
+          s: "“눈이 적응해요!”, “루미도 바닥을 먼저 보고 기억해요!”",
+          note: "▲ 최신 펌웨어 참고: 모드 7·8·14는 출발 시 자동 도리도리 스캔이 내장되어 있지만, 모드 6은 바닥 감도를 EEPROM에 영구 저장하거나 엔트리 코딩 전 정밀 보정할 때 꼭 필요한 원리 수업임을 교사가 인지."
+        },
+        explore: {
+          title: "루미 배 아래 ‘바닥 눈(듀얼 라인 센서)’ 찾기",
+          t: "“루미를 살며시 뒤집어 배 아래를 볼까요? 작은 눈 2개가 보이죠? 이 눈이 검은 선과 흰 종이를 어떻게 구별하는지 모드 6으로 눈맞춤을 시켜 볼게요!”",
+          s: "“바닥에 센서 2개가 있어요!”, “스스로 빙글 돌면서 바닥을 살펴봐요!”",
+          note: "▲ 루미가 검은 선 위에 올려진 상태에서 모드 6을 실행해야 흑/백 값을 모두 읽음."
+        },
+        stage1Steps: [
+          "흰 종이 위에 검은 선(전기테이프 또는 굵은 매직선)을 일직선으로 준비합니다.",
+          "루미의 바닥 센서 중앙이 검은 선 위에 오도록 올려놓고 모드 6(청록 LED, ‘라’ 소리)을 선택합니다.",
+          "START를 눌러 루미가 스스로 바닥의 흰색과 검은색을 스캔하고 완료 신호(청록 LED/완료음)를 낼 때까지 기다립니다.",
+          "오토센싱을 성공한 학생은 ‘눈맞춤 마스터’ 스티커를 활동지에 붙이고, 창가(밝은 곳)와 책상 아래(어두운 곳)의 차이도 이야기해 봅니다."
+        ],
+        roles: ["🎯 세팅 담당 (검은 선 중앙에 루미 놓기)", "🔍 관찰 담당 (스캔 동작 및 LED 확인)", "🏅 인증 담당 (성공 체크 및 스티커 부여)"],
+        debugging: "루미가 검은 선을 못 찾고 계속 돌거나 실패음이 난다면? ➔ “루미가 흰 종이만 있는 곳에서 시작하면 검은색을 못 봐요! 반드시 검은 선 바로 위에 루미를 올려놓고 START를 눌러보세요.”",
+        wrapUp: {
+          title: "캘리브레이션(기준 맞추기) 정리",
+          t: "“오늘 루미가 바닥과 눈맞춤을 해서 무엇을 기억했나요? 왜 교실이 밝을 때와 어두울 때 기준을 맞춰야 할까요?”",
+          s: "“흰색이랑 검은색 차이를 기억했어요!”, “그래야 선 밖으로 안 벗어나요!”",
+          note: "▲ 다음 시간(모드 7·8)에 진짜 라인트레이싱 도로를 달릴 것을 예고하며 기대감 조성."
+        },
+        worksheet: {
+          title: "👁️ 루미 눈맞춤(오토센싱) 마스터 인증표 (1단계)",
+          guide: "서로 다른 종이나 밝기에서 오토센싱을 연습하고 성공할 때마다 체크해요!",
+          headers: ["테스트 장소", "바닥 상태", "오토센싱 성공", "발견한 점"],
+          rows: [
+            ["1. 책상 위 (밝은 곳)", "흰 A4 + 검은 선", "☐ 성공", ""],
+            ["2. 바닥 매트 위", "전지 + 전기테이프", "☐ 성공", ""],
+            ["3. 그늘진 곳", "조명이 약한 곳", "☐ 성공", ""]
+          ]
+        },
+        support: "검은 선 위에 루미를 놓는 정확한 위치(바퀴 사이 앞쪽)를 종이에 발자국 그림으로 표시해 줍니다.",
+        extend: "검은색 선 대신 파란색·노란색·회색 테이프 위에서는 루미가 어떻게 반응하는지 비교 실험해 빛의 반사율 차이를 탐구합니다.",
+        rubric: [
+          ["매우 잘함", "검은 선 위에 정확히 배치해 모드 6 오토센싱을 스스로 완료하고, 흰색과 검은색의 반사 차이를 설명한다."],
+          ["잘함", "안내에 따라 모드 6을 실행하여 바닥 감도 저장에 성공할 수 있다."],
+          ["노력 요함", "로봇 하단 센서의 위치를 찾고 오토센싱 동작을 관찰한다."]
+        ]
+      },
+      {
+        id: 8,
+        unit: "3단원. 선을 따라 달리는 자율주행 자동차",
+        modeText: "모드 7 (SELECT 7회)",
+        modeFeedback: "🔘 SELECT 7회 ➔ 🟣 LED 보라 점등 + 🎵 '시' 소리 ➔ START 실행 (출발 직전 자동 도리도리 스캔 후 5mm 선 주행!)",
+        title: "5mm 얇은 선을 달리는 스마트 라인트레이서!",
+        stage1Title: "내가 그린 마법의 길",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["라인트레이싱", "자동 도리도리 스캔", "차동 모터 제어", "교차로 통과"],
+        curriculumLink: "누리과정 [예술경험] 길 그리기 / 초등 통합교과 [우리 동네] 지도 만들기",
+        goals: [
+          "출발 직전 루미가 스스로 좌우 도리도리 스캔으로 바닥 감도를 맞춘 뒤 5mm 검은 선을 따라가는 과정을 관찰할 수 있다.",
+          "로봇이 탈선하지 않는 선의 굵기(약 5mm)와 완만한 곡선 조건을 알고 나만의 길을 그릴 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 8절 도화지, 굵은 검은색 네임펜/보드마카(5mm 두께)",
+        studentMaterials: "모둠별 루미 1대, A4 용지(1인 1장), 굵은 검은 사인펜, 스카치테이프",
+        intro: {
+          title: "동기 유발: 내가 그린 그림 위로 자동차가 달린다면?",
+          t: "“종이 위에 검은 사인펜으로 길을 그리면 루미가 그 길만 쏙쏙 따라 달린대요! 우리 반 친구들이 그린 길을 모두 이어 붙이면 얼마나 멋진 고속도로가 될까요?”",
+          s: "“우와! 구불구불한 롤러코스터 길 그릴래요!”, “우리 집까지 가는 길 만들어요!”",
+          note: "▲ Ozobot 대표 수업(마커로 선 그리기) 방식 응용: 너무 뾰족한 각도(예각)나 끊긴 선은 탈선 원인이 됨을 미리 안내."
+        },
+        explore: {
+          title: "모드 7 자동 도리도리 스캔 & 주행 원리 관찰",
+          t: "“모드 7을 누르고 START를 눌러보세요! 출발하기 전에 루미가 청록색 불을 켜고 고개를 좌우로 ‘도리도리’ 흔들죠? 이게 바닥을 스스로 확인하는 거예요! 그다음 파란불이 켜지면 5mm 선을 따라 출발!”",
+          s: "“도리도리 귀엽다!”, “십자(+) 교차로에서는 잠깐 0.5초 멈췄다가 앞으로 쭉 가요!”",
+          note: "▲ 최신 펌웨어: 모드 6을 미리 안 해도 출발 시 `quick_scan_line`으로 자동 스캔 후 주행함."
+        },
+        stage1Steps: [
+          "학생 1명당 A4 용지 1장에 5mm 굵기 검은 사인펜으로 ‘입구(왼쪽 끝)에서 출구(오른쪽 끝)’까지 이어지는 길을 그립니다.",
+          "각자 그린 종이 위에서 모드 7을 실행해 루미가 탈선하지 않고 끝까지 통과하는지 테스트(디버깅)합니다.",
+          "모둠원 3~4명의 종이를 테이프로 길게 이어 붙여 ‘우리 모둠 마법의 고속도로’를 완성합니다.",
+          "모드 7을 실행해 연결된 모든 구간을 루미가 완주하는지 다 함께 응원하며 관찰합니다."
+        ],
+        roles: ["🎨 도로 설계자 (내 구간 길 그리기)", "🔧 도로 보수원 (끊긴 선·급커브 수정)", "📣 응원단장 (출발·완주 확인)"],
+        debugging: "루미가 커브에서 길을 벗어났다면? ➔ “1) 선이 너무 얇거나 흐리지 않나요? 5mm 굵기로 진하게 칠해 주세요. 2) 뾰족한 V자 코너는 둥글게(U자) 다듬어 볼까요?”",
+        wrapUp: {
+          title: "라인트레이싱과 디버깅 정리",
+          t: "“루미가 잘 달리는 길과 탈선했던 길은 어떤 차이가 있었나요? 길을 고쳐서 성공했을 때 기분이 어땠나요?”",
+          s: "“선이 진하고 커브가 둥글어야 잘 달렸어요!”, “고쳐서 완주하니까 뿌듯해요!”",
+          note: "▲ 종이 연결 부분을 반듯하게 맞추는 협동 과정을 칭찬."
+        },
+        worksheet: {
+          title: "✏️ 내가 그린 마법의 길 체크리스트 (1단계)",
+          guide: "내가 그린 길이 루미가 달리기 좋은 길인지 점검하고 고쳐보세요!",
+          headers: ["점검 항목", "기준", "1차 테스트", "수정 후 성공"],
+          rows: [
+            ["선의 굵기", "약 5mm (굵은 사인펜 1~2줄)", "☐ 통과 / ☐ 수정", "☐ 성공"],
+            ["선의 진하기", "빈틈없이 진한 검은색", "☐ 통과 / ☐ 수정", "☐ 성공"],
+            ["커브 모양", "뾰족하지 않고 둥근 곡선", "☐ 통과 / ☐ 수정", "☐ 성공"],
+            ["친구 길 연결", "종이 끝 선이 딱 맞게 이어짐", "☐ 통과 / ☐ 수정", "☐ 성공"]
+          ]
+        },
+        support: "선 그리기가 어려운 유아에게는 연한 점선 가이드가 인쇄된 종이를 주고 검은 사인펜으로 따라 그리게 합니다.",
+        extend: "길 중간에 십자(+) 교차로를 그려 넣어 루미가 0.5초 잠시 멈췄다가 직진 통과하는 ‘신호등 사거리 마을’을 꾸며 봅니다.",
+        rubric: [
+          ["매우 잘함", "5mm 선 조건과 곡률을 고려해 길을 그리고, 탈선 구간을 스스로 수정하여 모둠 연결 트랙을 완주시킨다."],
+          ["잘함", "검은 사인펜으로 길을 그려 루미가 따라가게 하고, 친구와 종이를 이어 붙일 수 있다."],
+          ["노력 요함", "선의 굵기나 곡선 수정에 도움이 필요하며, 루미가 선을 따라가는 모습을 관찰한다."]
+        ]
+      },
+      {
+        id: 9,
+        unit: "3단원. 선을 따라 달리는 자율주행 자동차",
+        modeText: "모드 8 (SELECT 8회)",
+        modeFeedback: "🔘 SELECT 8회 ➔ ⚪ LED 흰색 점등 + 🎵 '높은 도' 소리 ➔ START 실행 (2cm 자동 스캔 + 비례 크루즈 컨트롤)",
+        title: "2cm 넓은 트랙 위의 루미 기차 & 크루즈 컨트롤!",
+        stage1Title: "루미 KTX 기차놀이",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["2cm 광폭 라인 주행", "비례 크루즈 컨트롤(ACC)", "안전거리 유지", "군집 주행"],
+        curriculumLink: "누리과정 [사회관계] 교통수단과 규칙 / 초등 통합교과 [교통과 안전]",
+        goals: [
+          "앞차가 없으면 정상 주행(흰색), 가까워지면 서서히 감속(노랑), 안전거리에서 정지(빨강)하는 크루즈 컨트롤을 이해할 수 있다.",
+          "여러 대의 루미가 충돌하지 않고 기차처럼 줄지어 달리는 군집 주행을 체험할 수 있다."
+        ],
+        teacherMaterials: "루미 3~4대, 검은색 전기테이프(폭 18~20mm), 대형 전지 또는 교실 바닥 타원 트랙",
+        studentMaterials: "모둠별 루미 1대, 전기테이프, 기차역 표지판 카드",
+        intro: {
+          title: "동기 유발: 기차들이 부딪히지 않고 알아서 멈춘다면?",
+          t: "“고속도로에서 앞차가 갑자기 멈추면 뒤차는 어떻게 해야 할까요? 요즘 똑똑한 자율주행 자동차는 앞차를 보고 스스로 속도를 줄였다가 멈춘대요! 오늘 루미 KTX 기차를 만들어 볼까요?”",
+          s: "“브레이크를 밟아야 해요!”, “뒤차가 알아서 멈추면 사고가 안 나요!”",
+          note: "▲ 2cm 폭 검은 전기테이프로 교실 중앙에 큰 타원 트랙을 미리 붙여두면 수업 진행이 매우 매끄러움."
+        },
+        explore: {
+          title: "모드 8 비례 감속(흰→노→빨) 확인하기",
+          t: "“모드 8을 켜면 2cm 넓은 길에 맞게 크게 도리도리 스캔을 해요! 그다음 흰색 불로 쌩쌩 달리다가 앞에 손을 대면 어떻게 되나요? 천천히 가까워져 보세요!”",
+          s: "“조금 가까우니 노란불이 되고 느려졌어요!”, “더 가까우니 빨간불 켜고 딱 멈췄어요!”",
+          note: "▲ 최신 펌웨어: 속도 70(흰색) → 거리 비례 70→25 감속(노랑) → 완전 정지(빨강) 3단계 시각 피드백 강조."
+        },
+        stage1Steps: [
+          "교실 바닥의 2cm 검은 전기테이프 타원 트랙 위에 루미 3~4대를 30cm 간격으로 줄지어 세웁니다.",
+          "모두 모드 8을 실행해 자동 스캔 후 ‘루미 KTX 기차’ 군집 주행을 시작합니다.",
+          "‘역장’ 역할을 맡은 학생이 맨 앞 루미 앞에 기차역 표지판을 세워 맨 앞 기차를 멈춥니다.",
+          "뒤따라오던 루미들이 노란불로 감속하다가 빨간불로 차례차례 충돌 없이 멈추고, 표지판을 치우면 다시 줄줄이 출발하는 모습을 관찰합니다."
+        ],
+        roles: ["🚉 역장 (맨 앞 루미 정지·출발 신호)", "🚂 기관사 (내 루미 출발 및 간격 확인)", "🚦 신호 관찰자 (흰→노→빨 변화 기록)"],
+        debugging: "뒤차가 앞차를 살짝 건드리거나 너무 빨리 멈춘다면? ➔ “앞차 뒷면이 밝은 색이면 센서가 더 일찍 잘 감지해요! 앞차 뒤에 흰색 종이 꼬리표(번호판)를 붙여주면 100% 깔끔하게 안전거리를 지켜요.”",
+        wrapUp: {
+          title: "스마트 크루즈 컨트롤(ACC) 정리",
+          t: "“루미 기차는 왜 서로 부딪히지 않았을까요? 흰색·노란색·빨간색 눈빛은 각각 어떤 신호였나요?”",
+          s: "“흰색은 쌩쌩 출발, 노란색은 천천히 감속, 빨간색은 안전 정지예요!”",
+          note: "▲ 실제 자율주행 자동차의 적응형 크루즈 컨트롤(ACC) 기술과 연결."
+        },
+        worksheet: {
+          title: "🚄 루미 KTX 크루즈 컨트롤 관찰표 (1단계)",
+          guide: "맨 앞 기차가 멈췄을 때 뒤따르는 루미의 눈 색깔과 속도를 기록해요!",
+          headers: ["상황", "루미 눈 색깔", "루미의 속도", "충돌 여부"],
+          rows: [
+            ["앞에 아무것도 없을 때", "⚪ 흰색", "빠르게 주행", "—"],
+            ["앞차에 가까워질 때", "🟡 노랑", "서서히 감속", "☐ 안 부딪힘"],
+            ["앞차가 완전히 멈췄을 때", "🔴 빨강", "완전 정지!", "☐ 안 부딪힘"]
+          ]
+        },
+        support: "여러 대 동시 출발이 복잡하면 먼저 루미 2대(기관차 1대 + 객차 1대)로 시작해 안전거리 정지를 체험합니다.",
+        extend: "트랙 중간에 ‘건널목 차단기’를 설치해 보행자 인형이 건널 때 모든 루미 기차가 일제히 멈추고 출발하는 스마트 시티 놀이를 진행합니다.",
+        rubric: [
+          ["매우 잘함", "흰·노·빨 3단계 비례 크루즈 컨트롤 원리를 설명하고, 다중 로봇 군집 주행에서 안전거리 정지를 성공시킨다."],
+          ["잘함", "모드 8을 실행하여 앞차나 표지판 앞에서 루미가 감속·정지하는 모습을 관찰하고 설명한다."],
+          ["노력 요함", "타원 트랙 위에 루미를 올려두고 기차놀이에 참여하며 정지 반응을 경험한다."]
+        ]
+      },
+      {
+        id: 10,
+        unit: "3단원. 선을 따라 달리는 자율주행 자동차",
+        modeText: "모드 9 (SELECT 9회)",
+        modeFeedback: "🔘 SELECT 9회 ➔ 🔴 LED 빨강(깜박임) + 🎵 '높은 도' 소리 ➔ START 실행 (3초 카운트다운 후 스모 시작!)",
+        title: "타겟을 찾아라! 추적하는 스모 로봇",
+        stage1Title: "내 방 쓰레기 청소 대작전",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["복합 조건 알고리즘", "경계선 회피", "타겟 추적·공격", "카운트다운 초기화"],
+        curriculumLink: "누리과정 [신체운동·건강] 깨끗한 환경 / 초등 통합교과 [정리 정돈]",
+        goals: [
+          "바닥 센서(검은 테두리 회피)와 전방 센서(물체 발견 시 돌격)가 동시에 작동하는 복합 알고리즘을 이해할 수 있다.",
+          "3초 카운트다운 동안 손을 떼고 물러나 센서가 정확히 초기화되도록 기다릴 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 대형 흰 전지에 검은 전기테이프로 만든 원형 링(지름 60~80cm), 구긴 흰 종이공 5개",
+        studentMaterials: "모둠별 루미 1대, 스모 링 판, 종이공(쓰레기) 5개, 초시계(타이머)",
+        intro: {
+          title: "동기 유발: 방 안 쓰레기를 밖으로 밀어내는 청소 로봇!",
+          t: "“내 방 바닥에 종이 쓰레기가 잔뜩 떨어져 있어요! 루미가 방 밖(검은 선 바깥)으로 떨어지지 않으면서 쓰레기만 쏙쏙 찾아 밖으로 밀어낼 수 있을까요?”",
+          s: "“우와! 청소 로봇이다!”, “검은 선을 밟으면 뒤로 돌아와야 해요!”",
+          note: "▲ 공격적인 ‘싸움’보다 ‘쓰레기 청소 대작전’ 스토리텔링으로 접근하면 유아·저학년에게 교육적이고 안전함."
+        },
+        explore: {
+          title: "모드 9의 3초 카운트다운 & 두 센서 확인",
+          t: "“모드 9에서 START를 누르면 바로 안 움직이고 노란불이 3번 깜박여요! 왜 그럴까요? 우리가 손을 떼고 물러날 시간을 주는 거예요! 빨간불이 켜지고 ‘삐!’ 하면 시작!”",
+          s: "“하나, 둘, 셋! 빨간불 켜지고 출발했다!”, “종이공을 보더니 빨간불 켜고 쌩 밀어냈어요!”",
+          note: "▲ 최신 펌웨어: 3초 카운트다운 직후 전방/바닥 기준값을 자동 측정하므로 카운트다운 중 손을 반드시 떼야 함!"
+        },
+        stage1Steps: [
+          "원형 스모 링(흰 바닥 + 검은 테두리) 안에 구긴 흰 종이공(또는 가벼운 종이컵) 5개를 흩어 놓습니다.",
+          "링 중앙에 루미를 놓고 모드 9(빨강 깜박임, ‘높은 도’)를 선택한 뒤 START를 누릅니다.",
+          "3초 카운트다운(노랑 3회) 동안 손을 떼고 물러나며 “3, 2, 1, 청소 시작!”을 외칩니다.",
+          "루미가 테두리 밖으로 나가지 않으면서 종이공 5개를 모두 링 밖으로 밀어내는 데 걸린 시간을 측정합니다."
+        ],
+        roles: ["⏱️ 타임키퍼 (청소 완료 시간 측정)", "🧹 심판 (링 밖으로 나간 쓰레기 개수 세기)", "🤖 로봇 세팅 (3초 카운트다운 후 손 떼기)"],
+        debugging: "루미가 쓰레기를 못 보고 지나친다면? ➔ “종이공이 너무 작거나 검은색이면 전방 적외선 센서가 잘 못 볼 수 있어요. 주먹만 한 흰 종이공이나 뒤집은 흰 종이컵으로 바꿔 볼까요?”",
+        wrapUp: {
+          title: "복합 알고리즘 정리",
+          t: "“루미가 청소할 때 머릿속에서는 두 가지 규칙이 동시에 일했어요. 1) 검은 선을 밟으면? 2) 앞에 쓰레기가 보이면?”",
+          s: "“검은 선 밟으면 뒤로 도망가고, 쓰레기 보면 앞으로 돌격해요!”",
+          note: "▲ 우선순위(경계선 회피가 적 추적보다 최우선) 개념을 쉽게 언급."
+        },
+        worksheet: {
+          title: "🧹 내 방 쓰레기 청소 대작전 기록표 (1단계)",
+          guide: "3초 카운트다운 후 루미가 종이공 5개를 모두 밀어낸 기록을 적어보세요!",
+          headers: ["도전 회차", "쓰레기 개수", "링 밖으로 밀어낸 개수", "걸린 시간"],
+          rows: [
+            ["1차 도전", "5개", "     / 5개", "     초"],
+            ["2차 도전", "5개", "     / 5개", "     초"],
+            ["우리 팀 최고 기록", "5개", "5 / 5개", "     초"]
+          ]
+        },
+        support: "종이공 대신 크고 가벼운 흰색 종이컵 3개를 세워두면 센서가 훨씬 잘 인식하여 즉각적인 성공 경험을 줄 수 있습니다.",
+        extend: "두 대의 루미가 동시에 링에 올라가 서로를 밀어내는 ‘친선 스모 경기’로 확장합니다(종이컵 방패 꾸미기 연계).",
+        rubric: [
+          ["매우 잘함", "3초 카운트다운 동안 손을 떼는 이유를 알고, 바닥 회피와 전방 추적의 복합 원리를 설명한다."],
+          ["잘함", "모드 9를 실행해 쓰레기 청소 미션을 완수하고 두 센서의 역할을 구분한다."],
+          ["노력 요함", "카운트다운에 맞춰 시작하며 루미가 물체를 밀고 선에서 멈추는 모습을 관찰한다."]
+        ]
+      },
+      {
+        id: 11,
+        unit: "4단원. 예술가 루미 (소리와 빛의 융합)",
+        modeText: "모드 10 (SELECT 10회)",
+        modeFeedback: "🔘 SELECT 10회 ➔ 🟠 LED 주황(깜박임) + 🎵 '높은 레' 소리 ➔ START 후 조종기 8버튼 건반 연주 (L1: 4옥타브 / 기본: 5옥타브 / R1: 6옥타브)",
+        title: "조종기로 연주하는 무지개 앙상블!",
+        stage1Title: "루미 밴드 합주회",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["데이터 매핑(버튼→주파수·색)", "무선 통신", "옥타브(주파수 2배)", "협동 합주"],
+        curriculumLink: "누리과정 [예술경험] 악기 연주 / 초등 통합교과 [음악] 계이름과 리듬",
+        goals: [
+          "조종기 버튼 입력이 무선으로 전달되어 서로 다른 음계(주파수)와 무지개 LED 빛으로 변환됨을 이해할 수 있다.",
+          "친구들과 계이름 역할을 나누어 <비행기> 또는 <나비야> 동요를 박자에 맞춰 합주할 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 조종기 1대, 색깔 계이름 악보(<비행기>, <나비야>) 대형 출력물",
+        studentMaterials: "모둠별 루미 1대 + 조종기 1대, 계이름 스티커(도레미파솔라시도), 색깔 악보",
+        intro: {
+          title: "동기 유발: 로봇이 피아노가 된다면?",
+          t: "“로봇이 달리기만 할까요? 아니에요! 오늘은 조종기가 피아노 건반이 되고, 루미가 노래하며 눈에서 무지개 빛을 쏘는 ‘루미 밴드’를 만들어 볼 거예요!”",
+          s: "“우와! 노래도 불러요?”, “무슨 노래 칠 수 있어요?”",
+          note: "▲ 조종기 8개 방향 버튼에 색깔별 계이름 스티커를 붙여두면 저학년도 즉시 연주 가능."
+        },
+        explore: {
+          title: "8음계 건반 & L1/R1 3옥타브 변신 체험",
+          t: "“모드 10을 켜고 조종기 버튼을 하나씩 눌러보세요! 도-레-미-파-솔-라-시-도 소리와 함께 눈 색깔도 바뀌죠? 이번엔 L1을 누른 채 눌러볼까요? (낮은 아저씨 목소리!) R1을 누르면? (높은 아기새 목소리!)”",
+          s: "“L1 누르니 낮아져요!”, “R1 누르니 엄청 높고 예쁜 소리 나요!”",
+          note: "▲ 최신 펌웨어: 기본 5옥타브, L1=4옥타브, R1=6옥타브 시프트 기능을 소리 높이 놀이로 자연스럽게 체험."
+        },
+        stage1Steps: [
+          "모둠원 2~4명이 조종기 계이름 역할을 나눕니다. (예: A는 도·레·미, B는 파·솔·라 등 또는 릴레이 연주)",
+          "색깔 악보를 보며 <비행기>(미-레-도-레-미-미-미) 첫 소절을 천천히 연습합니다.",
+          "박자 지휘자 친구가 “하나, 둘, 셋, 넷!” 박자를 맞춰주면 끊기지 않게 합주합니다.",
+          "모둠별로 작은 음악회를 열어 다른 친구들 앞에서 연주하고, R1(높은 옥타브) 버전으로도 한 번 더 연주해 봅니다."
+        ],
+        roles: ["🎹 연주자 1 (도·레·미 담당)", "🎹 연주자 2 (파·솔·라·시 담당)", "🎼 지휘자 (박자 맞추기 & 악보 짚기)"],
+        debugging: "버튼을 눌렀는데 소리가 안 난다면? ➔ “1) 루미가 모드 10(주황 깜박임 + 높은 레)에서 START를 눌렀나요? 2) 조종기 전원이 켜져 있고 페어링이 되어 있는지 확인해 보세요.”",
+        wrapUp: {
+          title: "데이터 변환(매핑) 정리",
+          t: "“조종기 버튼을 누를 때마다 루미는 눈에 안 보이는 신호를 받아 두 가지로 바꾸어 주었어요. 무엇과 무엇이었나요?”",
+          s: "“소리(음계)랑 눈 색깔(LED)이요!”",
+          note: "▲ 작은 음악회 발표에 큰 박수로 격려하며 마무리."
+        },
+        worksheet: {
+          title: "🎵 루미 밴드 색깔 악보 & 합주 체크표 (1단계)",
+          guide: "색깔 계이름을 보며 모둠 친구들과 <비행기>를 연주하고 체크해요!",
+          headers: ["곡명", "계이름 악보", "기본(5옥타브)", "높은음(R1·6옥타브)"],
+          rows: [
+            ["✈️ 비행기 (1줄)", "🟡미 🟠레 🔴도 🟠레 🟡미 🟡미 🟡미", "☐ 성공", "☐ 도전"],
+            ["✈️ 비행기 (2줄)", "🟠레 🟠레 🟠레 / 🟡미 🔵솔 🔵솔", "☐ 성공", "☐ 도전"],
+            ["🦋 나비야 (1줄)", "🔵솔 🟡미 🟡미 / 🟢파 🟠레 🟠레", "☐ 성공", "☐ 도전"]
+          ]
+        },
+        support: "유아는 3개 음(도·레·미)만 사용하는 <비행기> 1줄부터 시작하고, 교사가 손가락으로 악보 음표를 짚어줍니다.",
+        extend: "두 모둠이 한 모둠은 L1(낮은 4옥타브), 다른 모둠은 R1(높은 6옥타브)으로 동시에 연주하는 ‘화음 오케스트라’를 시도합니다.",
+        rubric: [
+          ["매우 잘함", "8개 버튼 계이름과 L1/R1 옥타브 변화를 이해하고, 모둠원과 박자를 맞춰 동요 1곡을 완주한다."],
+          ["잘함", "악보를 보며 맡은 계이름 버튼을 제때 눌러 합주에 참여할 수 있다."],
+          ["노력 요함", "버튼을 눌러 소리와 LED 색이 바뀌는 것을 탐색하며 즐겁게 참여한다."]
+        ]
+      },
+      {
+        id: 12,
+        unit: "4단원. 예술가 루미 (소리와 빛의 융합)",
+        modeText: "모드 11 (SELECT 11회)",
+        modeFeedback: "🔘 SELECT 11회 ➔ 🟡 LED 노랑(깜박임) + 🎵 '높은 미' 소리 ➔ START 실행 (300~3500Hz 연속 음정 + 초록↔빨강 그라데이션)",
+        title: "우주의 소리, 센서 악기 테레민!",
+        stage1Title: "우주선 발사 카운트다운",
+        target: "유치원(만 4~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["아날로그 연속 데이터", "주파수(음높이)", "그라데이션 출력", "비접촉 인터페이스"],
+        curriculumLink: "누리과정 [예술경험] 소리 탐색 / 초등 과학 [소리의 성질]",
+        goals: [
+          "손과 센서의 거리가 연속적으로 바뀔 때 소리의 높낮이(주파수)와 LED 색이 끊김 없이 변하는 아날로그 개념을 이해할 수 있다.",
+          "허공에서 손의 높이를 조절해 우주선 이륙 효과음을 창의적으로 연출할 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 우주선 그림 카드, 자(거리 감각 표시용)",
+        studentMaterials: "모둠별 루미 1대, 종이 로켓(손등에 붙이거나 손에 들기), 활동지",
+        intro: {
+          title: "동기 유발: 만지지 않고 허공에서 연주하는 마법 악기!",
+          t: "“세상에는 건반도 줄도 없이 허공에서 손만 흔들어 연주하는 ‘테레민’이라는 신기한 우주 악기가 있어요! 오늘 루미를 테레민 악기로 변신시켜 우주선 발사 소리를 만들어 볼까요?”",
+          s: "“만지지 않는데 소리가 나요?”, “우주선 삐이잉~ 소리 같아요!”",
+          note: "▲ 앞 차시(모드 10: 계단처럼 끊어진 도·레·미 = 디지털)와 이번 차시(미끄럼틀처럼 이어진 소리 = 아날로그)를 가볍게 대비해 주면 효과적."
+        },
+        explore: {
+          title: "손 거리별 주파수 & 초록↔빨강 색 변화 탐색",
+          t: "“모드 11을 켜고 루미 앞에서 손을 아주 멀리서부터 천천히 가까이 대어 보세요! 소리가 어떻게 변하고, 눈 색깔은 무슨 색에서 무슨 색으로 변하나요? 손을 확 치우면요?”",
+          s: "“멀 때는 초록불에 낮은 소리, 가까워지니 노랑→빨강으로 변하며 엄청 높아져요!”, “손 떼면 조용해지고 불도 꺼져요!”",
+          note: "▲ 최신 펌웨어: 300Hz(초록) ~ 3500Hz(빨강) 연속 글리산도, 미감지 시 자동 무음·소등."
+        },
+        stage1Steps: [
+          "루미를 책상 위에 올려놓고 모드 11(노랑 깜박임, ‘높은 미’)을 실행합니다.",
+          "손에 작은 종이 로켓을 쥐고 루미 센서에서 15cm 떨어진 곳(초록불·낮은 웅~ 소리)에 준비합니다.",
+          "모둠원들이 “3, 2, 1, 발사!”를 외치면 손을 루미 쪽으로 천천히 가까이 대며 초록→노랑→빨강으로 높아지는 이륙 엔진 소리를 연출합니다.",
+          "반대로 우주선이 착륙하는 소리(빨강 높은 음 → 초록 낮은 음 → 손 떼고 착륙 완료!)도 차례로 연출해 봅니다."
+        ],
+        roles: ["🚀 음향 감독 (손 거리로 테레민 연주)", "📣 발사 통제관 (3-2-1 카운트다운)", "🎨 빛 관찰자 (초록→노랑→빨강 변화 확인)"],
+        debugging: "손을 안 댔는데도 계속 소리가 난다면? ➔ “루미 바로 앞에 필통이나 벽이 가까이 있지 않나요? 앞이 탁 트인 곳에서 START를 눌러야 빈 공간 기준값이 정확히 잡혀요.”",
+        wrapUp: {
+          title: "아날로그(연속) 데이터 정리",
+          t: "“지난 시간 피아노(모드 10)는 계단처럼 딱딱 끊어진 소리였는데, 오늘 테레민(모드 11)은 미끄럼틀처럼 부드럽게 이어졌죠? 가까이 대면 소리가 높아졌나요, 낮아졌나요?”",
+          s: "“가까우면 빨간불에 높은 소리, 멀면 초록불에 낮은 소리였어요!”",
+          note: "▲ 사이렌 소리, 바람 소리 등 일상 속 연속적인 소리 변화와 연결."
+        },
+        worksheet: {
+          title: "🚀 우주선 테레민 음향 연출표 (1단계)",
+          guide: "손의 위치에 따라 소리와 색이 어떻게 변했는지 선으로 이어보고 미션을 체크해요!",
+          headers: ["연출 미션", "손 움직임 방향", "LED 색 변화", "연출 성공"],
+          rows: [
+            ["1. 우주선 이륙!", "멀리 ➔ 가까이", "🟢초록 ➔ 🟡노랑 ➔ 🔴빨강", "☐ 성공"],
+            ["2. 우주선 착륙!", "가까이 ➔ 멀리 ➔ 손 떼기", "🔴빨강 ➔ 🟢초록 ➔ 꺼짐", "☐ 성공"],
+            ["3. 외계인 사이렌!", "가까이↔멀리 반복", "🔴↔🟢 반짝반짝!", "☐ 성공"]
+          ]
+        },
+        support: "거리 조절이 어려운 유아는 책상 위에 5cm, 10cm, 15cm 선을 그어두고 그 위에 손을 옮기며 음높이 차이를 느낍니다.",
+        extend: "눈을 감고 친구가 테레민으로 내는 소리만 듣고 ‘이륙(높아짐)’인지 ‘착륙(낮아짐)’인지 맞히는 청각 퀴즈로 확장합니다.",
+        rubric: [
+          ["매우 잘함", "손 거리에 따른 주파수·LED 색의 연속 변화를 정확히 조절하여 이륙·착륙 효과음을 표현한다."],
+          ["잘함", "손을 가까이/멀리 움직여 음높이와 색깔이 바뀌는 것을 체험하고 설명할 수 있다."],
+          ["노력 요함", "허공에 손을 대어 테레민 소리가 나는 신기한 현상을 탐색한다."]
+        ]
+      },
+      {
+        id: 13,
+        unit: "5단원. 코딩 마스터! 역매핑 & 메모리 경로 코딩",
+        modeText: "모드 12 (SELECT 12회)",
+        modeFeedback: "🔘 SELECT 12회 ➔ 🟢 LED 초록(깜박임) + 🎵 '높은 파' 소리 ➔ START 후 역매핑 조종 (목숨 LED: 파랑3 → 노랑2 → 빨강1 → 0 종료)",
+        title: "뒤집힌 세상! 루미 꼬리잡기 대작전",
+        stage1Title: "청개구리 운전 면허증",
+        target: "유치원(만 5~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["역매핑(조작 반전)", "변수(목숨 카운터)", "공간 지각력", "조건 종료"],
+        curriculumLink: "누리과정 [신체운동·건강] 공간·방향 인지 / 초등 수학 [규칙 찾기]",
+        goals: [
+          "앞으로 누르면 뒤로 가는 ‘역매핑(청개구리 조종)’에 적응하여 장애물 코스를 통과할 수 있다.",
+          "꼬리(전방 센서)가 잡힐 때마다 목숨 변수가 3→2→1→0으로 줄어들며 LED 색이 변하는 원리를 이해할 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 조종기 1대, 종이컵 장애물 3개, 꼬리 장식(종이 리본)",
+        studentMaterials: "모둠별 루미 1대 + 조종기 1대, 종이컵 3개, 마스킹 테이프(결승선)",
+        intro: {
+          title: "동기 유발: 청개구리 세상에 온 루미!",
+          t: "“동화 속 청개구리는 엄마가 앞으로 가라고 하면 어디로 갔죠? 뒤로 갔죠! 오늘은 루미가 청개구리가 되어 앞뒤가 거꾸로 움직이고, 목숨 3개를 지키는 꼬리잡기 훈련을 해볼 거예요!”",
+          s: "“거꾸로 가면 엄청 헷갈리겠다!”, “목숨 3개가 다 없어지면 게임 오버예요?”",
+          note: "▲ 바로 대결하기보다 1단계에서 ‘청개구리 운전 면허증’으로 역매핑 조작에 충분히 적응시키는 것이 핵심."
+        },
+        explore: {
+          title: "모드 12 역매핑 & 목숨 변수(3→2→1→0) 확인",
+          t: "“모드 12를 켜면 파란불이 켜지죠? 목숨이 3개라는 뜻이에요! 루미 꼬리(전방 센서)에 손을 한 번 대어 볼까요? 루미가 부르르 떨고 3초 쉬더니 무슨 색(노랑·목숨 2)이 됐나요?”",
+          s: "“한 번 더 대니까 빨간불(목숨 1)이 됐어요!”, “세 번째 대니까 ‘솔-미-도’ 노래 나오며 멈췄어요!”",
+          note: "▲ 최신 펌웨어: 피격 시 좌우 진동 + 3초 무적 대기 후 파랑(3)→노랑(2)→빨강(1)→게임오버(0, 솔-미-도 & 정지)."
+        },
+        stage1Steps: [
+          "바닥에 종이컵 3개를 40cm 간격으로 일렬로 세워 ‘청개구리 운전 시험장’을 만듭니다.",
+          "모드 12를 실행하고(파란불·목숨 3), 위(↑)를 누르면 후진, 아래(↓)를 누르면 전진하는 역매핑을 천천히 익힙니다.",
+          "종이컵 3개를 쓰러뜨리지 않고 지그재그(S자)로 돌아 결승선까지 통과하면 ‘청개구리 운전 면허증’ 합격!",
+          "연습이 끝나면 모둠 내에서 친구 손(술래)을 피해 30초 동안 목숨(파랑→노랑→빨강)을 지키는 미니 꼬리잡기도 체험합니다."
+        ],
+        roles: ["🐸 청개구리 드라이버 (역매핑 운전)", "🚧 코스 심판 (컵 쓰러짐·완주 확인)", "❤️ 목숨 기록원 (파랑3/노랑2/빨강1 확인)"],
+        debugging: "자꾸 반대로 가서 컵에 부딪힌다면? ➔ “조종기를 잡은 채로 루미의 꼬리(전방 센서)가 뒤쪽을 보도록 놓으면, 아래(↓) 버튼이 앞으로 나가는 버튼이 되어 훨씬 쉽게 적응할 수 있어요!”",
+        wrapUp: {
+          title: "변수(Variable)와 역매핑 정리",
+          t: "“게임 속 ‘목숨’처럼 숫자가 3에서 2, 1, 0으로 변하는 상자를 코딩에서는 ‘변수’라고 불러요. 목숨이 0이 되자 루미는 어떻게 되었나요?”",
+          s: "“게임 오버 소리가 나고 불이 꺼지며 멈췄어요!”",
+          note: "▲ 게임 속 점수·시간·체력도 모두 ‘변수’임을 알려주며 마무리."
+        },
+        worksheet: {
+          title: "🐸 청개구리 운전 면허 시험표 (1단계)",
+          guide: "역매핑 조작으로 종이컵 코스를 통과하고 목숨 LED 변화를 기록해요!",
+          headers: ["남은 목숨 (변수)", "루미 눈 LED 색깔", "운전 시험 미션", "통과 체크"],
+          rows: [
+            ["목숨 3개 (시작)", "🔵 파랑", "1단계: 직선 후진(↑) / 전진(↓) 연습", "☐ 통과"],
+            ["목숨 2개 (1회 피격)", "🟡 노랑", "2단계: 종이컵 3개 지그재그 통과", "☐ 통과"],
+            ["목숨 1개 (2회 피격)", "🔴 빨강", "3단계: 30초 꼬리 지키기 생존!", "☐ 통과"]
+          ]
+        },
+        support: "역매핑이 어려운 유아는 조종기를 180도 거꾸로 돌려 잡고 연습한 뒤, 익숙해지면 원래 방향으로 잡아보게 합니다.",
+        extend: "2대의 루미가 링 안에서 서로의 꼬리(전방 센서)를 터치하며 목숨 3개를 뺏는 ‘루미 꼬리잡기 토너먼트’로 확장합니다.",
+        rubric: [
+          ["매우 잘함", "역매핑 조작에 적응해 장애물 3개를 무충돌 통과하고, 목숨 변수(3→2→1→0) 감소 원리를 설명한다."],
+          ["잘함", "시행착오를 거쳐 역매핑 방향으로 루미를 움직이고, 피격 시 LED 색 변화를 안다."],
+          ["노력 요함", "반대 방향 조작의 재미를 느끼며 전진/후진 위주로 연습한다."]
+        ]
+      },
+      {
+        id: 14,
+        unit: "5단원. 코딩 마스터! 역매핑 & 메모리 경로 코딩",
+        modeText: "모드 13 (SELECT 13회)",
+        modeFeedback: "🔘 SELECT 13회 ➔ 🔵 LED 파랑(깜박임) + 🎵 '높은 솔' 소리 ➔ START 후 조종기로 최대 99단계 저장 ➔ R_UP 실행! (초기화: R_LEFT+R_RIGHT)",
+        title: "시간으로 달리는 스텝 경로 코딩!",
+        stage1Title: "0.4초 보폭 실측 착륙",
+        target: "유치원(만 5~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["시간 기반 순차 제어(Open-loop)", "메모리 저장", "거리 측정·예측", "디버깅"],
+        curriculumLink: "누리과정 [자연탐구] 길이 재기 / 초등 수학 [2학년] 길이 재기·곱셈",
+        goals: [
+          "바닥 선 없이도 조종기 버튼으로 직진(0.4초)·회전/후진(0.2초) 명령을 메모리에 저장해 한 번에 실행할 수 있다.",
+          "직진 1회(0.4초) 이동 거리를 자로 실측하고, 목표 지점까지 필요한 클릭 횟수를 수학적으로 예측·검증할 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 조종기 1대, 30cm 자(또는 줄자), 착륙장 과녁 종이",
+        studentMaterials: "모둠별 루미 1대 + 조종기 1대, 자, 마스킹 테이프, 착륙 기록표",
+        intro: {
+          title: "동기 유발: 검은 선이 없는 달나라에 착륙하라!",
+          t: "“달나라에는 검은 선도 없고, 실시간으로 조종할 수도 없대요! 대신 ‘앞으로 1걸음, 2걸음, 3걸음 가라!’고 미리 명령을 적어 넣어 보내야 해요. 루미의 1걸음(0.4초)은 몇 cm일까요?”",
+          s: "“자로 재어 보면 알 수 있어요!”, “몇 번 눌러야 도착하는지 계산할 수 있어요!”",
+          note: "▲ Bee-Bot의 핵심 활동(1스텝 거리 실측 후 횟수 계산)을 루미 모드 13(직진 0.4초, 회전·후진 0.2초)에 정확히 적용."
+        },
+        explore: {
+          title: "모드 13 명령 저장·실행·초기화 규칙 익히기",
+          t: "“모드 13에서 왼쪽 위(↑) 버튼을 딱 1번 누르면 ‘삐!’ 하고 메모리에 저장돼요(아직 안 가요!). 이제 오른쪽 위(R_UP)를 누르면 파란불이 켜지며 0.4초 동안 딱 한 걸음 가요! 지울 땐 R_LEFT+R_RIGHT 동시!”",
+          s: "“우와! 눌렀을 때 저장만 되고 R_UP 누르니 움직여요!”, “좌회전은 초록불, 우회전은 노란불, 후진은 빨간불이네요!”",
+          note: "▲ 최신 펌웨어: 직진 0.4초(파랑), 좌회전 0.2초(초록), 우회전 0.2초(노랑), 후진 0.2초(빨강), 스텝 간 0.2초 휴지, 최대 99단계."
+        },
+        stage1Steps: [
+          "출발선에 루미를 놓고 ↑ 버튼 1회 저장 → R_UP 실행 후, 루미가 0.4초 동안 이동한 거리(1보폭)를 자로 잽니다.",
+          "출발선에서 30cm(또는 50cm) 떨어진 곳에 ‘달나라 착륙장’ 종이를 붙입니다.",
+          "1보폭 길이를 바탕으로 착륙장에 딱 멈추려면 ↑ 버튼을 몇 번 눌러야 할지 모둠에서 예측해 활동지에 적습니다.",
+          "예측한 횟수만큼 ↑ 버튼을 저장하고 R_UP으로 발사! 못 미치거나 지나쳤다면 횟수를 고쳐(디버깅) 정확히 착륙시킵니다."
+        ],
+        roles: ["📏 측량사 (1보폭 거리 자로 재기)", "💻 프로그래머 (조종기 버튼 저장·실행)", "📝 기록원 (예측 횟수 vs 실제 결과 기록)"],
+        debugging: "아까 넣은 명령이 남아서 너무 멀리 갔다면? ➔ “실행이 끝나면 자동 초기화되지만, 입력 중 실수했다면 반드시 오른쪽 LEFT+RIGHT 버튼을 동시에 눌러 ‘멍멍멍’ 초기화 소리를 듣고 처음부터 다시 입력하세요!”",
+        wrapUp: {
+          title: "예측·실행·디버깅 정리",
+          t: "“처음 예측과 실제 도착 위치가 달랐을 때 어떻게 고쳤나요? 이렇게 틀린 부분을 찾아 숫자를 고치는 것을 ‘디버깅’이라고 해요!”",
+          s: "“조금 짧아서 한 번 더 눌렀더니 딱 착륙했어요!”",
+          note: "▲ 배터리 잔량이나 바닥 마찰에 따라 보폭이 조금씩 달라질 수 있음(오픈루프 제어의 특징)을 자연스럽게 안내."
+        },
+        worksheet: {
+          title: "🌕 0.4초 보폭 실측 & 달나라 착륙 기록표 (1단계)",
+          guide: "루미의 1걸음(0.4초) 거리를 재고, 목표 착륙장까지 필요한 버튼 횟수를 계산해 보세요!",
+          headers: ["목표 거리", "내 1보폭(0.4초)", "예측 클릭 횟수", "결과 (짧음/딱맞음/지나침)", "수정 횟수"],
+          rows: [
+            ["1단계: 30cm", "약 (   ) cm", "(   ) 번", "짧음 / 딱맞음 / 지나침", "(   ) 번"],
+            ["2단계: 50cm", "약 (   ) cm", "(   ) 번", "짧음 / 딱맞음 / 지나침", "(   ) 번"],
+            ["3단계: 꺾어 착륙", "직진+회전(0.2초)", "직진( ) 회전( )", "성공 / 재도전", ""]
+          ]
+        },
+        support: "나눗셈이 어려운 유아는 자 대신 루미 1보폭 길이로 자른 종이 띠를 바닥에 대어보며 몇 번 놓이는지 세어봅니다.",
+        extend: "직진과 0.2초 회전(초록/노랑)을 조합해 90도 코너를 돌아 착륙하는 ‘ㄱ자 우주 정거장 도킹’ 미션에 도전합니다.",
+        rubric: [
+          ["매우 잘함", "1보폭(0.4초) 거리를 실측해 목표 거리 클릭 횟수를 논리적으로 예측하고, 오차를 디버깅해 정확히 착륙시킨다."],
+          ["잘함", "모드 13의 저장·실행·초기화 방법을 익히고 2~3회 시도 끝에 목표 지점에 도달한다."],
+          ["노력 요함", "버튼을 누른 횟수만큼 루미가 단계별로 움직이는 순차 실행 원리를 체험한다."]
+        ]
+      },
+      {
+        id: 15,
+        unit: "5단원. 코딩 마스터! 역매핑 & 메모리 경로 코딩",
+        modeText: "모드 14 (SELECT 14회)",
+        modeFeedback: "🔘 SELECT 14회 ➔ 🔷 LED 청록(깜박임) + 🎵 '높은 라' 소리 ➔ START 시 자동 도리도리 스캔(초록 준비) ➔ 경로 저장(최대 99단계) ➔ R_UP 실행!",
+        title: "나의 첫 메모리 경로 코딩 & 미로 설계자",
+        stage1Title: "보물찾기 미로 역산 대결",
+        target: "유치원(만 5~6세) · 초등 1~3학년",
+        duration: "40분 (도입 5 · 탐색 10 · 1단계 활동 20 · 정리 5)",
+        concepts: ["순차 프로그래밍(Sequence)", "교차로 격자 메모리", "역산 사고", "알고리즘 설계"],
+        curriculumLink: "누리과정 [자연탐구] 길 찾기·문제 해결 / 초등 실과·정보 [알고리즘과 순차]",
+        goals: [
+          "출발지에서 목적지(보물)까지의 격자 교차로 경로를 화살표 카드로 먼저 설계(알고리즘)할 수 있다.",
+          "설계한 경로를 모드 14 메모리에 순서대로 저장하고 R_UP으로 일괄 자율주행시켜 보물에 도달할 수 있다."
+        ],
+        teacherMaterials: "루미 1대, 조종기 1대, 3×3(또는 4×4) 십자 교차로 격자 맵, 방향 화살표 카드(↑←→), 보물(사탕/스티커)",
+        studentMaterials: "모둠별 루미 1대 + 조종기 1대, 교차로 격자 맵, 종이 화살표 카드 세트, 활동지",
+        intro: {
+          title: "동기 유발: 보물지도 암호를 한 번에 입력하라!",
+          t: "“15차시 마지막 미션! 십자 교차로 미로 끝에 보물이 숨겨져 있어요. 루미에게 미리 전체 지도를 다 외우게 한 다음, 시작 버튼 딱 한 번으로 보물 앞에 도착시켜 볼까요?”",
+          s: "“우와! 진짜 코딩 같아요!”, “먼저 종이 화살표로 길을 짜보면 안 틀릴 것 같아요!”",
+          note: "▲ Bee-Bot/Cubetto 표준 2단계 설계법 적용: [1] 종이 화살표 카드 배열 → [2] 조종기 입력 → [3] 실행 & 디버깅!"
+        },
+        explore: {
+          title: "모드 14 자동 스캔 & L1 실시간 1칸 테스트",
+          t: "“출발선 교차로에서 START를 누르면 루미가 도리도리 스캔 후 초록불을 켜요! 먼저 L1을 누른 채 ↑를 누르면 1칸 테스트 이동을 해볼 수 있고, 이제 L1을 떼고 화살표 카드 순서대로 눌러 저장한 뒤 R_UP을 눌러보세요!”",
+          s: "“교차로마다 딱딱 멈춰서 90도로 정확히 돌아요!”, “보물 바로 앞에서 멈췄어요!”",
+          note: "▲ 최신 펌웨어: 진입 시 자동 도리도리 스캔, L1+방향키 실시간 1칸 테스트, R1+R_DN 수동 오토센싱 재실행, R_LEFT+R_RIGHT 초기화."
+        },
+        stage1Steps: [
+          "3×3 격자 교차로 맵의 출발 칸에 루미를 놓고, 3~4칸 떨어진 교차로에 보물(스티커/사탕)을 놓습니다.",
+          "조종기를 누르기 전에 먼저 종이 화살표 카드(↑ 직진, ← 좌회전, → 우회전)를 책상 위에 순서대로 늘어놓아 알고리즘을 설계합니다.",
+          "모드 14를 실행해 자동 스캔(초록 LED)이 끝나면, 화살표 카드 순서대로 조종기 방향 버튼을 눌러 메모리에 저장합니다.",
+          "R_UP 버튼을 눌러 일괄 주행! 보물 앞에서 정확히 멈추면 성공, 빗나가면 화살표 카드 중 틀린 칸을 찾아 수정(디버깅) 후 재도전합니다."
+        ],
+        roles: ["🗺️ 경로 설계자 (화살표 카드 배열)", "⌨️ 코더 (카드 보고 조종기 버튼 입력)", "🔍 디버거 (실행 경로 추적 및 오류 찾기)"],
+        debugging: "회전 후 다음 칸으로 안 가고 제자리에서 끝났다면? ➔ “좌회전(←)이나 우회전(→)은 그 교차로에서 방향만 90도 돌리는 명령이에요! 회전한 뒤에 앞으로 가려면 꼭 직진(↑) 카드를 한 장 더 넣어줘야 해요.”",
+        wrapUp: {
+          title: "언플러그드 코딩 총정리 & 수료 소감",
+          t: "“오늘 우리는 종이 화살표로 계획을 세우고, 루미 메모리에 저장해 한 번에 실행하는 진짜 ‘프로그래밍’을 완성했어요! 이제 다음엔 컴퓨터 화면(엔트리)으로도 루미를 코딩할 수 있겠죠?”",
+          s: "“내가 짠 대로 루미가 보물을 찾아서 너무 신기했어요!”",
+          note: "▲ 15차시 언플러그드 과정 완주를 축하하며, 엔트리 블록코딩 트랙과의 자연스러운 연계 소개."
+        },
+        worksheet: {
+          title: "💎 보물찾기 메모리 경로 설계표 (1단계)",
+          guide: "조종기를 누르기 전에 먼저 칸 안에 화살표(↑, ←, →)를 그려 경로를 설계하세요!",
+          headers: ["순서", "1단계", "2단계", "3단계", "4단계", "5단계", "6단계"],
+          rows: [
+            ["내 설계 코드", "", "", "", "", "", ""],
+            ["수정(디버깅) 코드", "", "", "", "", "", ""]
+          ]
+        },
+        support: "회전이 1번만 들어가는 단순 경로(직진 2칸 → 우회전 → 직진 1칸)부터 시작하고, 루미 모형(또는 손가락)을 맵 위에서 먼저 움직여 보며 카드를 놓게 합니다.",
+        extend: "맵 중간에 ‘용암(통과 금지) 칸’ 2개를 배치하고, 가장 적은 명령 횟수로 보물에 도달하는 최단 경로(최적화) 대결을 펼칩니다.",
+        rubric: [
+          ["매우 잘함", "회전과 직진을 구분하여 전체 경로를 화살표로 정확히 설계·입력하고, 오류 발생 시 해당 단계를 스스로 디버깅한다."],
+          ["잘함", "모둠원과 협력해 3~5단계 경로를 메모리에 저장하고 R_UP 실행으로 목적지에 도달한다."],
+          ["노력 요함", "교사의 도움으로 한 단계씩 화살표를 놓으며 순차 실행의 개념을 경험한다."]
+        ]
+      }
+    ];
+
+    function getLessonId() {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get("id"), 10);
+      if (id >= 1 && id <= LESSON_PLANS.length) return id;
+      return 1;
+    }
+
+    function renderPlan(id) {
+      const plan = LESSON_PLANS.find(p => p.id === id) || LESSON_PLANS[0];
+      document.title = `[${plan.id}차시 예시 교안] ${plan.title} - 루미(Rumi) 언플러그드`;
+
+      const selectEl = document.getElementById("lessonSelect");
+      selectEl.value = String(plan.id);
+      document.getElementById("prevBtn").disabled = plan.id <= 1;
+      document.getElementById("nextBtn").disabled = plan.id >= LESSON_PLANS.length;
+
+      const container = document.getElementById("planContainer");
+      container.innerHTML = `
+        <header class="plan-hero">
+          <div class="plan-badges">
+            <span class="pill">📚 ${plan.unit}</span>
+            <span class="pill">🤖 ${plan.id}차시 · ${plan.modeText}</span>
+            <span class="pill stage">🟢 1단계 기본 활동 예시 교안</span>
+          </div>
+          <h1 class="plan-title">${plan.id}차시. ${plan.title}</h1>
+          <p class="plan-subtitle">핵심 1단계 활동: <strong>「${plan.stage1Title}」</strong> — 교사용 표준 교수학습과정안 (40분 기준)</p>
+        </header>
+
+        <div class="plan-body">
+          <!-- 1. 수업 개요 -->
+          <section>
+            <h2 class="section-h">
+              <span>📋 1. 수업 개요 (Lesson Overview)</span>
+              <span class="tag-sub">표준 교수학습과정안</span>
+            </h2>
+            <table class="meta-table">
+              <tbody>
+                <tr>
+                  <th>적용 차시</th>
+                  <td><strong>${plan.id}차시</strong> (${plan.unit})</td>
+                  <th>적용 모드</th>
+                  <td><strong>${plan.modeText}</strong></td>
+                </tr>
+                <tr>
+                  <th>대상 학령</th>
+                  <td>${plan.target}</td>
+                  <th>권장 시간</th>
+                  <td>${plan.duration}</td>
+                </tr>
+                <tr>
+                  <th>핵심 개념</th>
+                  <td>${plan.concepts.map(c => `<span style="display:inline-block;background:#eff6ff;color:#1d4ed8;padding:1px 8px;border-radius:999px;font-size:0.8rem;font-weight:700;margin:1px 3px 1px 0;">#${c}</span>`).join("")}</td>
+                  <th>교과 연계</th>
+                  <td>${plan.curriculumLink}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="mode-feedback-box">
+              <strong>🔔 하드웨어 선택 및 동작 피드백 (최신 펌웨어 기준):</strong><br>
+              ${plan.modeFeedback}
+            </div>
+          </section>
+
+          <!-- 2. 학습 목표 및 준비물 -->
+          <section class="two-col">
+            <div class="info-card">
+              <h3>🎯 학습 목표 (Objectives)</h3>
+              <ul>
+                ${plan.goals.map(g => `<li>${g}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>🎒 준비물 (Materials)</h3>
+              <ul>
+                <li><strong>[교사용]</strong> ${plan.teacherMaterials}</li>
+                <li><strong>[학생·모둠용]</strong> ${plan.studentMaterials}</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 3. 40분 교수학습 과정안 -->
+          <section>
+            <h2 class="section-h">
+              <span>⏱️ 2. 본시 교수학습 과정안 (40분 수업 흐름)</span>
+              <span class="tag-sub">도입 → 탐색 → 1단계 활동 → 정리</span>
+            </h2>
+            <table class="flow-table">
+              <thead>
+                <tr>
+                  <th>단계 (시간)</th>
+                  <th>교수 · 학습 활동 (교사 발문 T / 예상 반응 S)</th>
+                  <th class="note-cell">유의점(▲) 및 자료(※)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="phase-cell">도입<br><span class="phase-time">5분</span></td>
+                  <td>
+                    <div class="flow-title">▣ ${plan.intro.title}</div>
+                    <div class="dialogue-box">
+                      <div class="t-line">T: ${plan.intro.t}</div>
+                      <div class="s-line">S: ${plan.intro.s}</div>
+                    </div>
+                  </td>
+                  <td class="note-cell">${plan.intro.note.replace(/\n/g, "<br>")}</td>
+                </tr>
+                <tr>
+                  <td class="phase-cell">전개 1<br><span class="phase-time">10분</span></td>
+                  <td>
+                    <div class="flow-title">▣ ${plan.explore.title}</div>
+                    <div class="dialogue-box">
+                      <div class="t-line">T: ${plan.explore.t}</div>
+                      <div class="s-line">S: ${plan.explore.s}</div>
+                    </div>
+                  </td>
+                  <td class="note-cell">${plan.explore.note.replace(/\n/g, "<br>")}</td>
+                </tr>
+                <tr>
+                  <td class="phase-cell phase-core">전개 2<br>1단계 활동<br><span class="phase-time">20분</span></td>
+                  <td>
+                    <div class="flow-title">▣ 1단계 핵심 활동: 「${plan.stage1Title}」</div>
+                    <ol style="padding-left:18px; margin-top:6px;">
+                      ${plan.stage1Steps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join("")}
+                    </ol>
+                  </td>
+                  <td class="note-cell">▲ 2~3인 1조로 역할을 교대하며 모든 학생이 직접 조작하도록 순회 지도함.<br>※ 모둠별 루미 1대, 활동지</td>
+                </tr>
+                <tr>
+                  <td class="phase-cell">정리<br><span class="phase-time">5분</span></td>
+                  <td>
+                    <div class="flow-title">▣ ${plan.wrapUp.title}</div>
+                    <div class="dialogue-box">
+                      <div class="t-line">T: ${plan.wrapUp.t}</div>
+                      <div class="s-line">S: ${plan.wrapUp.s}</div>
+                    </div>
+                  </td>
+                  <td class="note-cell">${plan.wrapUp.note.replace(/\n/g, "<br>")}</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 4. 1단계 활동 실전 가이드 & 디버깅 -->
+          <section>
+            <h2 class="section-h">
+              <span>🟢 3. 1단계 활동 실전 진행 가이드 & 디버깅 팁</span>
+              <span class="tag-sub">모둠 협동 놀이</span>
+            </h2>
+            <div class="stage1-box">
+              <div class="stage1-header">
+                <div class="stage1-title">🎮 ${plan.stage1Title}</div>
+                <span class="stage1-badge">Step-by-Step 4단계</span>
+              </div>
+              <ol class="step-list">
+                ${plan.stage1Steps.map((st, idx) => `
+                  <li class="step-item">
+                    <span class="step-num">STEP ${idx + 1}</span>
+                    <div>${st}</div>
+                  </li>
+                `).join("")}
+              </ol>
+              <div style="font-size:0.84rem; font-weight:800; color:#14532d; margin-top:6px;">👥 추천 모둠 역할 분담 (2~3인 1조, 라운드별 교대):</div>
+              <div class="roles-strip">
+                ${plan.roles.map(r => `<span class="role-chip">${r}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="debug-box" style="margin-top:14px;">
+              <strong>🛠️ 현장 디버깅(시행착오 해결) 질문 가이드:</strong><br>
+              ${plan.debugging}
+            </div>
+          </section>
+
+          <!-- 5. 인쇄용 미니 활동지 -->
+          <section>
+            <h2 class="section-h">
+              <span>📝 4. 수업 활용 미니 활동지 (복사·인쇄용 예시)</span>
+              <span class="tag-sub">학생 기록지</span>
+            </h2>
+            <div class="worksheet-box">
+              <div class="ws-header">
+                <div class="ws-title">${plan.worksheet.title}</div>
+                <div class="ws-meta">반: _______ &nbsp;|&nbsp; 이름(모둠): ______________</div>
+              </div>
+              <p style="font-size:0.86rem; color:var(--gray-600); margin-bottom:8px;">👉 ${plan.worksheet.guide}</p>
+              <table class="ws-table">
+                <thead>
+                  <tr>${plan.worksheet.headers.map(h => `<th>${h}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${plan.worksheet.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 6. 수준별 지도 & 관찰 평가 기준 -->
+          <section>
+            <h2 class="section-h">
+              <span>📊 5. 수준별 지도 방안 & 관찰 평가 기준</span>
+              <span class="tag-sub">개별화 교육 · 루브릭</span>
+            </h2>
+            <div class="diff-grid" style="margin-bottom:14px;">
+              <div class="diff-card support">
+                <strong>🌱 도움이 필요한 학생 (스캐폴딩 지원)</strong>
+                <p style="margin-top:6px;">${plan.support}</p>
+              </div>
+              <div class="diff-card extend">
+                <strong>🚀 심화 도전 (2단계 응용·확장 연계)</strong>
+                <p style="margin-top:6px;">${plan.extend}</p>
+              </div>
+            </div>
+            <table class="rubric-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">평가 수준</th>
+                  <th>관찰 평가 기준 (1단계 활동 중심)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${plan.rubric.map(([lvl, desc]) => `
+                  <tr>
+                    <td style="text-align:center; font-weight:800; color:var(--primary-dark);">${lvl}</td>
+                    <td>${desc}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <footer class="plan-footer">
+          루미(Rumi) 언플러그드 교사용 예시 교안 · 최신 펌웨어(lumi261210) 동작 기준 · 인쇄 시 A4 용지에 최적화됩니다.
+        </footer>
+      `;
+    }
+
+    function navigateToLesson(id) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("id", id);
+      window.history.pushState({}, "", url);
+      renderPlan(id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const selectEl = document.getElementById("lessonSelect");
+      LESSON_PLANS.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = String(p.id);
+        opt.textContent = `${p.id}차시. ${p.title} (${p.modeText.split(" ")[0]} ${p.modeText.split(" ")[1] || ""})`.trim();
+        selectEl.appendChild(opt);
+      });
+
+      const currentId = getLessonId();
+      renderPlan(currentId);
+
+      selectEl.addEventListener("change", (e) => {
+        navigateToLesson(parseInt(e.target.value, 10));
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        const cur = getLessonId();
+        if (cur > 1) navigateToLesson(cur - 1);
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        const cur = getLessonId();
+        if (cur < LESSON_PLANS.length) navigateToLesson(cur + 1);
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      window.addEventListener("popstate", () => {
+        renderPlan(getLessonId());
+      });
+    });
+  </script>
+</body>
+</html>

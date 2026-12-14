@@ -1695,6 +1695,46 @@
       .nav-group-buttons { width: 100%; }
       .nav-btn { flex: 1; min-width: 140px; }
     }
+    .lesson-plan-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #16a34a;
+      color: #ffffff !important;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid #15803d;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.22);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .lesson-plan-btn:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.32);
+    }
+    .lesson-plan-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #15803d !important;
+      border: 1px solid #86efac;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .lesson-plan-chip:hover {
+      background: #16a34a;
+      color: #ffffff !important;
+      border-color: #15803d;
+    }
   </style>
 </head>
 <body>
@@ -3859,13 +3899,13 @@
         mongolEduMeaning: "Шалны мэдрэгчгүйгээр моторын ажиллах хугацааг (0.4 сек чигээрээ, 0.2 сек эргэлт) тооцоолон зам төлөвлөх цагийн дараалал ба нээлттэй хяналтын зарчим.",
         teacherPrompt: "루미야, 앞으로 0.4초, 또 0.4초! 그리고 왼쪽으로 0.2초 찰칵 돌아보자! 바닥에 검은 선이 없어도 우리가 버튼을 누른 시간만큼 루미가 똑똑하게 걸어갈 수 있단다!",
         mongolTeacherPrompt: "Руми урагшаа 0.4 секунд, дахин 0.4 секунд! Тэгээд зүүн тийш 0.2 секунд зөөлөн эргэе! Шал дээр зураас байхгүй ч бидний товчлуур дарсан хугацаагаар Руми яг очих ёстой газраа алхаж очно шүү!",
-        extensionActivity: "【수학/측정 융합: 루미 보폭 측정소 & 목표 지점 착륙 게임】 UP 버튼 1회(약 1초)에 루미가 몇 cm 가는지 자로 재어보고, 30cm 떨어진 착륙장까지 가려면 UP 버튼을 몇 번 눌러야 할지(1초×횟수)와 회전 횟수를 계산하여 정확히 멈추는 거리 추정 챌린지를 진행합니다.",
+        extensionActivity: "【수학/측정 융합: 루미 보폭 측정소 & 목표 지점 착륙 게임】 UP 버튼 1회(0.4초)에 루미가 몇 cm 가는지 자로 재어보고, 30cm 떨어진 착륙장까지 가려면 UP 버튼을 몇 번 눌러야 할지(0.4초×횟수)와 회전 횟수를 계산하여 정확히 멈추는 거리 추정 챌린지를 진행합니다.",
         mongolExtensionActivity: "【Математик/Хэмжилт: Румигийн алхаа хэмжих ба Зорилтот газарт буух тоглоом】 Дээш товчлуур 1 дарахад (0.4 секунд) Руми хэдэн см явж байгааг шугамаар хэмжээд, 30 см зайд байрлах буух талбайд очихын тулд хэдэн удаа дарах, эргэх тоог урьдчилан тооцоолох тэмцээн явуулна.",
                 eduGoal: "누른 횟수와 모터 구동 시간(직진 0.4초, 회전·후진 0.2초)을 계산하여 목표 지점으로 이동하는 시간 기반 순차 제어 알고리즘 이해하기.",
         mongolEduGoal: "Товч дарсан тоо ба моторын ажиллах хугацааг (урагш 0.4 сек, эргэх 0.2 сек) тооцоолон хугацаанд суурилсан дараалсан алгоритмыг ойлгох.",
-        actBasicTitle: "1초 보폭 실측 착륙",
+        actBasicTitle: "0.4초 보폭 실측 착륙",
         mongolActBasicTitle: "0.4 секундийн алхмыг хэмжиж буух даалгавар",
-        actBasicDesc: "위쪽 버튼(LU) 1회 누르면 1초 동안 이동하는 거리를 자로 재어보고, 30cm 떨어진 목표 착륙장에 정확히 도착하려면 몇 번(몇 초)을 눌러야 하는지 예측하여 미션을 완수합니다.",
+        actBasicDesc: "위쪽 버튼(LU) 1회 누르면 0.4초 동안 이동하는 거리를 자로 재어보고, 30cm 떨어진 목표 착륙장에 정확히 도착하려면 몇 번을 눌러야 하는지 예측하여 미션을 완수합니다.",
         mongolActBasicDesc: "Дээш товчийг (LU) 1 дарахад 0.4 секундэд явах зайг шугамаар хэмжиж, 30см зайд буух талбайд яг хүрэхийн тулд хэдэн удаа (хэдэн секунд) дарахыг тооцоолно.",
         actAppliedTitle: "직각 코너링(0.2초 회전 누적) 탈출",
         mongolActAppliedTitle: "Зөв өнцгөөр эргэх (0.2 сек хуримтлуулах) гарц",
@@ -4541,13 +4581,19 @@
               <div class="act-cards-grid">
                 <!-- 1. 기본 활동 -->
                 <div class="act-card-item basic">
-                  <div class="act-tier-header">
+                  <div class="act-tier-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
                     <span class="act-tier-pill basic">
                       <span>🟢</span>
                       <span class="ko-txt">[기본 활동]</span>
                       <span class="mn-txt">[Суурь дадлага]</span>
                       <span class="vi-txt">[Hoạt động cơ bản]</span>
                     </span>
+                    <a href="lesson-plan.html?id=${item.id}" target="_blank" rel="noopener noreferrer" class="lesson-plan-btn" title="새 창에서 1단계 활동 예시 교안 열기">
+                      <span>📄</span>
+                      <span class="ko-txt">예시 교안 보기 ↗</span>
+                      <span class="mn-txt">Жишиг хичээлийн төлөвлөгөө ↗</span>
+                      <span class="vi-txt">Xem giáo án mẫu ↗</span>
+                    </a>
                   </div>
                   <div class="act-title-text">
                     <span class="ko-txt">${item.actBasicTitle}</span>
@@ -4629,6 +4675,12 @@
                     <span style="color:var(--gray-400);">•</span>
                     <span>${item.modeText}</span>
                     ${item.videoId ? `<span class="has-video-tag"><span class="ko-txt">🎬 영상 재생</span><span class="mn-txt">🎬 Бичлэг үзэх</span><span class="vi-txt">🎬 Xem video</span></span>` : ''}
+                    <a href="lesson-plan.html?id=${item.id}" target="_blank" rel="noopener noreferrer" class="lesson-plan-chip" onclick="event.stopPropagation()" title="새 창에서 ${item.id}차시 1단계 예시 교안 열기">
+                      <span>📄</span>
+                      <span class="ko-txt">예시 교안</span>
+                      <span class="mn-txt">Жишиг төлөвлөгөө</span>
+                      <span class="vi-txt">Giáo án mẫu</span>
+                    </a>
                   </div>
                   <div class="lesson-title-text">
                     <span class="ko-txt">${item.title}</span>
