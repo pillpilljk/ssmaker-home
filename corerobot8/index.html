@@ -87,6 +87,56 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* ==================== CLASSROOM FULLSCREEN PRESENTATION MODE ==================== */
+    body.is-fullscreen {
+      background-color: #0f172a;
+      overflow: hidden;
+    }
+    body.is-fullscreen > header,
+    body.is-fullscreen > #timelineWrapper,
+    body.is-fullscreen #normalBottomControls {
+      display: none !important;
+    }
+    body.is-fullscreen > main {
+      padding: 0 !important;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    body.is-fullscreen #slideStageWrapper {
+      max-width: none !important;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.is-fullscreen #slideCanvas {
+      flex: 1 1 auto;
+      min-height: 0 !important;
+      width: 100% !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      overflow-y: auto;
+    }
+    body.is-fullscreen #fsBottomBar {
+      display: flex !important;
+    }
+    /* Keep presenter bottom bar crisp and fixed-height regardless of root rem scale */
+    #fsBottomBar {
+      font-size: 13px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+    #fsBottomBar button,
+    #fsBottomBar select,
+    #fsBottomBar span {
+      font-size: 13px;
+      line-height: 1.2;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100">
@@ -130,7 +180,7 @@
   </header>
 
   <!-- ==================== 80-MINUTE LIVE PROGRESS STEPPER ==================== -->
-  <div class="bg-white border-b border-slate-200 shadow-sm z-30">
+  <div id="timelineWrapper" class="bg-white border-b border-slate-200 shadow-sm z-30">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
       <div id="timelineBar" class="flex items-center gap-1.5 min-w-max"></div>
       <div class="hidden xl:flex items-center gap-2 text-xs font-bold text-slate-500 shrink-0 pl-3 border-l border-slate-200">
@@ -148,8 +198,8 @@
         <!-- Dynamic Slide Content Injected Here -->
       </section>
 
-      <!-- Bottom Slide Controls -->
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+      <!-- Bottom Slide Controls (Normal Mode) -->
+      <div id="normalBottomControls" class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
         <button id="prevBtn" onclick="prevSlide()" class="bg-white hover:bg-slate-50 active:scale-95 text-slate-800 border border-slate-300 font-bold px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
           <i class="fa-solid fa-chevron-left"></i>
           <span>이전 슬라이드</span>
@@ -165,6 +215,36 @@
           <span>다음 슬라이드</span>
           <i class="fa-solid fa-chevron-right"></i>
         </button>
+      </div>
+
+      <!-- Fullscreen Classroom Presenter Bar (Hidden in Normal Mode) -->
+      <div id="fsBottomBar" class="hidden bg-slate-950/95 text-white border-t border-slate-800 px-4 items-center justify-between gap-3 z-40">
+        <div class="flex items-center gap-2 min-w-0">
+          <select id="fsModelSelect" onchange="selectModel(Number(this.value))" class="bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold px-2.5 py-1 rounded-lg border border-slate-700 outline-none cursor-pointer"></select>
+          <span id="fsStageBadge" class="hidden md:inline text-slate-400 font-bold truncate"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="fsPrevBtn" onclick="prevSlide()" class="bg-slate-800 hover:bg-slate-700 disabled:opacity-35 text-white font-bold px-3 py-1 rounded-lg transition">
+            <i class="fa-solid fa-chevron-left mr-1"></i>이전
+          </button>
+          <span id="fsSlideCounter" class="font-extrabold text-amber-300 px-2.5 py-1 bg-slate-900 rounded-lg border border-slate-700">1 / 11</span>
+          <button id="fsNextBtn" onclick="nextSlide()" class="bg-amber-400 hover:bg-amber-300 disabled:opacity-35 text-slate-950 font-black px-3 py-1 rounded-lg transition">
+            다음<i class="fa-solid fa-chevron-right ml-1"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="openGalleryModal()" class="hidden sm:inline-flex items-center gap-1 bg-sky-600 hover:bg-sky-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            <i class="fa-solid fa-images"></i><span>8종 모형</span>
+          </button>
+          <button onclick="toggleScriptDrawer()" class="inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-2.5 py-1 rounded-lg transition">
+            <i class="fa-solid fa-chalkboard-user"></i><span>대본</span>
+          </button>
+          <button onclick="toggleFullscreen()" class="inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition" title="전체화면 종료 (ESC)">
+            <i class="fa-solid fa-compress"></i><span>종료</span>
+          </button>
+        </div>
       </div>
     </div>
   </main>
@@ -527,6 +607,23 @@
       document.getElementById('slideCounter').textContent = `${currentSlideIdx + 1} / ${slideStages.length}`;
       document.getElementById('prevBtn').disabled = currentSlideIdx === 0;
       document.getElementById('nextBtn').disabled = currentSlideIdx === slideStages.length - 1;
+
+      // Sync Fullscreen Classroom Presenter Bar
+      const fsCounter = document.getElementById('fsSlideCounter');
+      if (fsCounter) fsCounter.textContent = `${currentSlideIdx + 1} / ${slideStages.length}`;
+      const fsPrev = document.getElementById('fsPrevBtn');
+      const fsNext = document.getElementById('fsNextBtn');
+      if (fsPrev) fsPrev.disabled = currentSlideIdx === 0;
+      if (fsNext) fsNext.disabled = currentSlideIdx === slideStages.length - 1;
+      const fsStage = document.getElementById('fsStageBadge');
+      if (fsStage) fsStage.textContent = `${slideStages[currentSlideIdx].short} · ${slideStages[currentSlideIdx].time}`;
+      const fsSelect = document.getElementById('fsModelSelect');
+      if (fsSelect) {
+        if (fsSelect.options.length !== models.length) {
+          fsSelect.innerHTML = models.map((m, idx) => `<option value="${idx}">${m.emoji} ${m.id}. ${m.name}</option>`).join('');
+        }
+        fsSelect.value = String(currentModelIdx);
+      }
     }
 
     function renderSlide() {
@@ -1840,18 +1937,63 @@
       modal.classList.remove('flex');
     }
 
-    // Fullscreen Toggle
-    function toggleFullscreen() {
-      try {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen();
-        } else {
-          document.exitFullscreen();
-        }
-      } catch (e) {
-        showToast('브라우저 미리보기에서는 F11 또는 전체화면 아이콘을 이용해 주세요.');
+    // Classroom Fullscreen Presentation Mode (Monitor-Fit Scaling)
+    let isPseudoFullscreen = false;
+
+    function applyFullscreenScale() {
+      const isFs = Boolean(document.fullscreenElement) || isPseudoFullscreen;
+      const icon = document.getElementById('fullscreenIcon');
+      if (isFs) {
+        document.body.classList.add('is-fullscreen');
+        // Scale root font-size so Tailwind rem units fill the classroom monitor crisply
+        const availW = window.innerWidth;
+        const availH = Math.max(480, window.innerHeight - 46);
+        const scale = Math.max(1.0, Math.min(1.68, Math.min(availW / 1220, availH / 670)));
+        document.documentElement.style.fontSize = `${(16 * scale).toFixed(2)}px`;
+        if (icon) icon.className = 'fa-solid fa-compress';
+      } else {
+        document.body.classList.remove('is-fullscreen');
+        document.documentElement.style.fontSize = '';
+        if (icon) icon.className = 'fa-solid fa-expand';
       }
     }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement && !isPseudoFullscreen) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().then(() => {
+              applyFullscreenScale();
+            }).catch(() => {
+              isPseudoFullscreen = true;
+              applyFullscreenScale();
+            });
+          } else {
+            isPseudoFullscreen = true;
+            applyFullscreenScale();
+          }
+        } else {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+          isPseudoFullscreen = false;
+          applyFullscreenScale();
+        }
+      } catch (e) {
+        isPseudoFullscreen = !isPseudoFullscreen;
+        applyFullscreenScale();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) isPseudoFullscreen = false;
+      applyFullscreenScale();
+    });
+    window.addEventListener('resize', () => {
+      if (document.fullscreenElement || isPseudoFullscreen) {
+        applyFullscreenScale();
+      }
+    });
 
     // Toast helper
     let toastTimeout = null;
@@ -1882,6 +2024,7 @@
           if (videoOpen) closeVideoModal();
           if (planOpen) closeCurriculumModal();
           if (isScriptOpen) toggleScriptDrawer();
+          if (isPseudoFullscreen) { isPseudoFullscreen = false; applyFullscreenScale(); }
           return;
         }
         if (videoOpen || demoVideoOpen || planOpen || photoOpen || galleryOpen) return;
