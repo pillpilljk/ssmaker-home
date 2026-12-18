@@ -143,7 +143,7 @@
       <div id="timelineBar" class="flex items-center gap-1.5 min-w-max"></div>
       <div class="hidden lg:flex items-center gap-1.5 text-xs font-bold text-slate-500 shrink-0 pl-3 border-l border-slate-200">
         <i class="fa-regular fa-clock text-emerald-600"></i>
-        <span id="currentStageTimeBadge">Engage · 도입 · 0~5분 (5분)</span>
+        <span id="currentStageTimeBadge">Engage · 도입 · 0~4분 (4분)</span>
       </div>
     </div>
   </div>
@@ -428,8 +428,8 @@
     let checkedTips = new Set();
     let revealedQuizzes = new Set();
 
-    let assemblySeconds = 30 * 60;
-    let assemblyTotal = 30 * 60;
+    let assemblySeconds = 40 * 60;
+    let assemblyTotal = 40 * 60;
     let assemblyInterval = null;
 
     let gameSeconds = 3 * 60;
@@ -550,7 +550,7 @@
                   난이도 ${renderStars(m.diff)}
                 </span>
               </div>
-              <span class="bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-full">⏱️ 0~5분 · Engage 도입</span>
+              <span class="bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-full">⏱️ 0~4분 · Engage 도입</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-4 flex-1">
@@ -597,7 +597,7 @@
                 <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">${m.storyTitle}</h2>
                 <p class="text-sm sm:text-base text-slate-600 font-medium mt-0.5">${m.storySubtitle}</p>
               </div>
-              <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 5~11분 (6분)</span>
+              <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 4~9분 (5분)</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-5 flex-1 items-stretch">
@@ -645,7 +645,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <button onclick="revealAllSecrets()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">모두 열기</button>
-                <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 11~15분 (4분)</span>
+                <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 9~12분 (3분)</span>
               </div>
             </div>
 
@@ -702,7 +702,7 @@
                   <h2 class="font-cute text-2xl sm:text-3xl text-slate-900 mt-1">🎬 영상으로 만나는 ${m.shortName} 탐구!</h2>
                 </div>
               </div>
-              <span class="bg-red-100 text-red-700 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 15~20분 (5분)</span>
+              <span class="bg-red-100 text-red-700 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 12~16분 (4분)</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-4 flex-1 items-stretch">
@@ -764,7 +764,7 @@
                 <span class="text-xs sm:text-sm font-extrabold text-indigo-600 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">⚙️ 로봇 공학 원리 & STEAM 탐구</span>
                 <h2 class="font-cute text-3xl sm:text-4xl text-slate-900 mt-2">${m.principleTitle}</h2>
               </div>
-              <span class="bg-indigo-100 text-indigo-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 20~25분 (5분)</span>
+              <span class="bg-indigo-100 text-indigo-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 16~20분 (4분)</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-5">
@@ -792,7 +792,7 @@
         `;
       }
 
-      /* ---------- SLIDE 5: 30분조립 (25~55분) ---------- */
+      /* ---------- SLIDE 5: 40분조립 (20~60분) ---------- */
       else if (currentSlideIdx === 5) {
         const mins = String(Math.floor(assemblySeconds / 60)).padStart(2, '0');
         const secs = String(assemblySeconds % 60).padStart(2, '0');
@@ -806,7 +806,7 @@
                 ${m.img ? `<img src="${m.img}" alt="${m.name}" class="w-14 h-14 rounded-2xl bg-white border-2 border-amber-300 object-contain p-1 shadow-sm" />` : ''}
                 <div>
                   <span class="text-xs font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full">🔧 집중 메이커 타임 · ${st.short}</span>
-                  <h2 class="font-cute text-2xl sm:text-3xl text-slate-900 mt-1">${m.emoji} ${m.name} 30분 조립하기!</h2>
+                  <h2 class="font-cute text-2xl sm:text-3xl text-slate-900 mt-1">${m.emoji} ${m.name} 40분 조립하기!</h2>
                 </div>
               </div>
               <div class="flex items-center gap-2">
@@ -814,7 +814,7 @@
                   <i class="fa-solid fa-wrench"></i>
                   <span>${showSlideDebug ? '체크리스트 보기' : '디버깅 FAQ'}</span>
                 </button>
-                <span class="bg-amber-400 text-slate-900 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ 25~55분 (30분)</span>
+                <span class="bg-amber-400 text-slate-900 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ 20~60분 (40분)</span>
               </div>
             </div>
 
@@ -841,15 +841,16 @@
                   <div class="flex items-center justify-center gap-2">
                     <button onclick="toggleAssemblyTimer()" class="flex-1 ${isRunning ? 'bg-rose-500 hover:bg-rose-400' : 'bg-emerald-500 hover:bg-emerald-400'} text-slate-950 font-black py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-1.5">
                       <i class="fa-solid ${isRunning ? 'fa-pause' : 'fa-play'}"></i>
-                      <span>${isRunning ? '일시정지' : '30분 시작'}</span>
+                      <span>${isRunning ? '일시정지' : '40분 시작'}</span>
                     </button>
-                    <button onclick="resetAssemblyTimer(30)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 px-4 rounded-xl transition" title="30분으로 초기화">
+                    <button onclick="resetAssemblyTimer(40)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 px-4 rounded-xl transition" title="40분으로 초기화">
                       <i class="fa-solid fa-rotate-left"></i>
                     </button>
                   </div>
                   <div class="flex items-center justify-center gap-1.5 text-xs">
-                    <button onclick="resetAssemblyTimer(30)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">30분</button>
-                    <button onclick="resetAssemblyTimer(15)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">15분</button>
+                    <button onclick="resetAssemblyTimer(40)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">40분</button>
+                    <button onclick="resetAssemblyTimer(20)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">20분</button>
+                    <button onclick="resetAssemblyTimer(10)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">10분</button>
                     <button onclick="resetAssemblyTimer(5)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg font-bold">5분 마무리</button>
                   </div>
                 </div>
@@ -923,7 +924,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <button onclick="revealAllQuizzes()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">정답 모두 보기</button>
-                <span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 55~60분 (5분)</span>
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-full">⏱️ 60~64분 (4분)</span>
               </div>
             </div>
 
@@ -985,7 +986,7 @@
                   <p class="text-xs sm:text-sm text-slate-600 font-medium">${m.gameSubtitle}</p>
                 </div>
               </div>
-              <span class="bg-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ 60~75분 (15분)</span>
+              <span class="bg-purple-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">⏱️ 64~75분 (11분)</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-4 flex-1 items-stretch">
@@ -1082,17 +1083,19 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="bg-white/10 rounded-2xl p-4 text-center border border-white/10">
-                <p class="font-cute text-xl text-amber-300">1️⃣ 교재 활동지 마무리</p>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1">다른 그림 찾기·미로·생각 쓰기</p>
+              <div class="bg-white/10 rounded-2xl p-4 text-center border border-emerald-400/40">
+                <p class="font-cute text-xl text-emerald-300">1️⃣ 부품 정리 정돈</p>
+                <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-snug">전원 스위치 OFF · 바닥 떨어진 핀 줍기<br/>남은 브릭·핀툴을 부품통 칸에 정리해요!</p>
               </div>
-              <div class="bg-white/10 rounded-2xl p-4 text-center border border-white/10">
-                <p class="font-cute text-xl text-emerald-300">2️⃣ 전원 OFF · 정리 정돈</p>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1">스위치 OFF · 바닥 핀 줍기</p>
+              <div class="bg-amber-400/15 rounded-2xl p-4 text-center border-2 border-amber-400/70">
+                <p class="font-cute text-xl text-amber-300">2️⃣ 다음 시간 분해 약속!</p>
+                <p class="text-xs sm:text-sm text-amber-100 mt-1 leading-snug font-bold">
+                  ${m.name.endsWith(' 1') ? '※ 2차시 연계 모형! 분해하지 않고 이름표 붙여 보관해요!' : '집에서 가족들과 재미있게 논 뒤,<br/>다음 시간 전까지 분해해서 부품통에 담아 와요!'}
+                </p>
               </div>
-              <div class="bg-white/10 rounded-2xl p-4 text-center border border-white/10">
-                <p class="font-cute text-xl text-sky-300">3️⃣ 미션 스탬프 & 알림장</p>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1">목차 스탬프 찍고 칭찬 인사!</p>
+              <div class="bg-white/10 rounded-2xl p-4 text-center border border-sky-400/40">
+                <p class="font-cute text-xl text-sky-300">3️⃣ 활동지 & 미션 스탬프</p>
+                <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-snug">교재 활동지 마무리 · 목차 스탬프 받기<br/>선생님과 인사하고 안전하게 귀가해요!</p>
               </div>
             </div>
 
@@ -1225,8 +1228,8 @@
         `• 즉석 실험: ${m.experimentTitle}\n• 실제 핵심 부품(${m.parts})을 손에 들고 보여주면 원리 이해가 빨라집니다.`,
         `• [저학년/입문] ${m.diffGuide.low}\n• [고학년/심화] ${m.diffGuide.high}`,
         '• "하나, 둘, 셋!" 신호에 맞춰 머리 위로 O/X를 만든 뒤 [정답 확인]을 눌러 주세요.',
-        `• 라운드 1(5분): 연습 및 튜닝 → 라운드 2(10분): 본선 팀 대결\n• 안전 수칙: ${m.gameSafety}`,
-        '• 전원 스위치 OFF, 바닥 핀 확인, 교재 활동지 및 미션 스탬프 후 [학부모 알림장]을 복사해 발송하세요!'
+        `• 라운드 1(4분): 연습 및 튜닝 → 라운드 2(7분): 본선 팀 대결\n• 안전 수칙: ${m.gameSafety}`,
+        '• [부품 정리] 스위치 OFF → 바닥·책상 핀 줍기 → 남은 부품·핀툴을 부품통에 정리합니다.\n• [다음 시간 안내] 완성 로봇은 집에서 즐겁게 가지고 논 뒤, 다음 수업 전까지 핀툴로 분해해서 부품통에 담아 오도록 꼭 안내하세요! (2차시 연계 1차시 모형 제외)'
       ];
 
       document.getElementById('drawerSlideTitle').textContent = `${st.short} ${m.id}. ${m.name} — ${stageTime.short} (${stageTime.time})`;
@@ -1326,51 +1329,51 @@
               </thead>
               <tbody class="divide-y divide-slate-200">
                 <tr class="bg-white">
-                  <td class="p-3 font-bold text-sky-700">0~5분 (5분)</td>
+                  <td class="p-3 font-bold text-sky-700">0~4분 (4분)</td>
                   <td class="p-3 font-bold">Engage<br/><span class="text-[11px] text-slate-400">도입·동기유발</span></td>
                   <td class="p-3">인사, 완성 로봇 사진 관찰 및 호기심 질문: <em>"${m.openingQuestion}"</em></td>
                   <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(0);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">1번</button></td>
                 </tr>
                 <tr class="bg-slate-50">
-                  <td class="p-3 font-bold text-sky-700">5~15분 (10분)</td>
+                  <td class="p-3 font-bold text-sky-700">4~12분 (8분)</td>
                   <td class="p-3 font-bold">Explore<br/><span class="text-[11px] text-slate-400">스토리·비밀</span></td>
                   <td class="p-3"><strong>${m.storyTitle}</strong> (교재 지식&탐구) + 참여형 깜짝 비밀 카드 3가지 추측·공개</td>
                   <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(1);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">2~3번</button></td>
                 </tr>
                 <tr class="bg-white">
-                  <td class="p-3 font-bold text-red-600">15~20분 (5분)</td>
+                  <td class="p-3 font-bold text-red-600">12~16분 (4분)</td>
                   <td class="p-3 font-bold">Explain<br/><span class="text-[11px] text-slate-400">영상 탐구</span></td>
-                  <td class="p-3">① ${m.videoQueries[0].title} / ② ${m.videoQueries[1].title} 시청 후 핵심 원리 토크</td>
+                  <td class="p-3">엄선된 유튜브 영상 4선 중 상황에 맞는 1~2편 바로 재생 및 시청 후 토크</td>
                   <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(3);" class="text-xs bg-red-50 text-red-700 hover:bg-red-100 font-bold px-2.5 py-1 rounded-lg">4번</button></td>
                 </tr>
                 <tr class="bg-slate-50">
-                  <td class="p-3 font-bold text-indigo-700">20~25분 (5분)</td>
+                  <td class="p-3 font-bold text-indigo-700">16~20분 (4분)</td>
                   <td class="p-3 font-bold">Explain<br/><span class="text-[11px] text-slate-400">원리·1분실험</span></td>
                   <td class="p-3"><strong>${m.principleTitle}</strong> + 1분 즉석 실험: <strong>${m.experimentTitle}</strong></td>
                   <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(4);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">5번</button></td>
                 </tr>
                 <tr class="bg-amber-50">
-                  <td class="p-3 font-black text-amber-800">25~55분 (30분)</td>
+                  <td class="p-3 font-black text-amber-800">20~60분 (40분)</td>
                   <td class="p-3 font-black text-amber-900">Elaborate<br/><span class="text-[11px] text-amber-700">로봇 제작</span></td>
-                  <td class="p-3 font-medium">부품 수량 확인 → 안전 약속 체크 → <strong>30분 타이머 집중 조립</strong> 및 개별 디버깅 지도</td>
+                  <td class="p-3 font-medium">부품 수량 확인 → 안전 약속 체크 → <strong>40분 타이머 집중 조립</strong> 및 개별 디버깅 지도</td>
                   <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(5);" class="text-xs bg-amber-400 text-slate-900 hover:bg-amber-300 font-black px-2.5 py-1 rounded-lg">6번</button></td>
                 </tr>
                 <tr class="bg-white">
-                  <td class="p-3 font-bold text-emerald-700">55~60분 (5분)</td>
+                  <td class="p-3 font-bold text-emerald-700">60~64분 (4분)</td>
                   <td class="p-3 font-bold">Evaluate<br/><span class="text-[11px] text-slate-400">형성평가 퀴즈</span></td>
                   <td class="p-3">몸으로 푸는 반짝 O/X 퀴즈 3문항으로 오늘 배운 과학·공학 원리 확인</td>
                   <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(6);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">7번</button></td>
                 </tr>
                 <tr class="bg-purple-50">
-                  <td class="p-3 font-black text-purple-800">60~75분 (15분)</td>
+                  <td class="p-3 font-black text-purple-800">64~75분 (11분)</td>
                   <td class="p-3 font-black text-purple-900">Elaborate<br/><span class="text-[11px] text-purple-700">미션·팀경기</span></td>
                   <td class="p-3"><strong>${m.gameTitle}</strong> (${m.gameRounds[0].name} → ${m.gameRounds[1].name})</td>
                   <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(7);" class="text-xs bg-purple-600 text-white hover:bg-purple-500 font-bold px-2.5 py-1 rounded-lg">8번</button></td>
                 </tr>
                 <tr class="bg-slate-50">
                   <td class="p-3 font-bold text-slate-700">75~80분 (5분)</td>
-                  <td class="p-3 font-bold">Evaluate<br/><span class="text-[11px] text-slate-400">성찰·정리</span></td>
-                  <td class="p-3">핵심 키워드 3가지(${m.recapKeywords.join(', ')}) 복습, 교재 활동지, 전원 OFF·정리, 미션 스탬프</td>
+                  <td class="p-3 font-bold">Evaluate<br/><span class="text-[11px] text-slate-400">정리·분해안내</span></td>
+                  <td class="p-3">핵심 키워드(${m.recapKeywords.join(', ')}) 복습, <strong>전원 OFF·부품통 정리</strong>, <strong>다음 시간 전 로봇 분해해 오기 안내</strong>, 미션 스탬프</td>
                   <td class="p-3 text-center"><button onclick="closeCurriculumModal(); goToSlide(8);" class="text-xs bg-slate-100 hover:bg-slate-200 font-bold px-2.5 py-1 rounded-lg">9번</button></td>
                 </tr>
               </tbody>
@@ -1558,44 +1561,44 @@
           </thead>
           <tbody>
             <tr>
-              <td>0~5분 (5분)</td><td>도입 (Engage)</td>
+              <td>0~4분 (4분)</td><td>도입 (Engage)</td>
               <td>• 인사 및 완성 로봇 관찰<br/>• 호기심 질문: "${m.openingQuestion}"</td>
               <td>학생들의 자유로운 상상 유도</td>
             </tr>
             <tr>
-              <td>5~15분 (10분)</td><td>탐구 (Explore)</td>
+              <td>4~12분 (8분)</td><td>탐구 (Explore)</td>
               <td>• <strong>${m.storyTitle}</strong>: ${m.storyPoints.map(p => p.title).join(', ')}<br/>• 깜짝 비밀 카드 3가지 추측 및 공개</td>
               <td>교재 [지식&탐구] 연계</td>
             </tr>
             <tr>
-              <td>15~20분 (5분)</td><td>영상 (Explain)</td>
-              <td>• 추천 영상 시청: ① ${m.videoQueries[0].title} / ② ${m.videoQueries[1].title}<br/>• 시청 후 원리 발문 및 의견 나누기</td>
-              <td>3~5분 핵심 클립 시청</td>
+              <td>12~16분 (4분)</td><td>영상 (Explain)</td>
+              <td>• 엄선된 유튜브 영상 4선 중 1~2편 바로 재생 및 원리 토크</td>
+              <td>수업 상황에 맞춰 선택 재생</td>
             </tr>
             <tr>
-              <td>20~25분 (5분)</td><td>원리 (Explain)</td>
+              <td>16~20분 (4분)</td><td>원리 (Explain)</td>
               <td>• <strong>${m.principleTitle}</strong> (${m.principleSteps.map(s => s.title).join(' → ')})<br/>• 1분 즉석 실험: ${m.experimentTitle} — ${m.experimentDesc}</td>
               <td>실제 부품 시연 병행</td>
             </tr>
             <tr>
-              <td>25~55분 (30분)</td><td>제작 (Elaborate)</td>
-              <td>• 부품 수량 확인 및 30분 집중 조립<br/>• 조립 약속: ${m.assemblyTips.join(' / ')}</td>
-              <td>핀툴 안전 사용·15분 중간점검</td>
+              <td>20~60분 (40분)</td><td>제작 (Elaborate)</td>
+              <td>• 부품 수량 확인 및 <strong>40분 집중 조립</strong><br/>• 조립 약속: ${m.assemblyTips.join(' / ')}</td>
+              <td>핀툴 안전·20분 중간점검</td>
             </tr>
             <tr>
-              <td>55~60분 (5분)</td><td>확인 (Evaluate)</td>
+              <td>60~64분 (4분)</td><td>확인 (Evaluate)</td>
               <td>• 반짝 O/X 퀴즈 3문항: ${m.quizzes.map((q, i) => `Q${i+1}(${q.a}) ${q.q}`).join(' / ')}</td>
               <td>오개념 즉시 피드백</td>
             </tr>
             <tr>
-              <td>60~75분 (15분)</td><td>경기 (Elaborate)</td>
+              <td>64~75분 (11분)</td><td>경기 (Elaborate)</td>
               <td>• <strong>${m.gameTitle}</strong><br/>• ${m.gameRounds[0].name}: ${m.gameRounds[0].desc}<br/>• ${m.gameRounds[1].name}: ${m.gameRounds[1].desc}</td>
               <td>안전 약속: ${m.gameSafety}</td>
             </tr>
             <tr>
               <td>75~80분 (5분)</td><td>정리 (Evaluate)</td>
-              <td>• 핵심 키워드(${m.recapKeywords.join(', ')}) 정리, 교재 활동지, 스위치 OFF·부품 정리, 미션 스탬프</td>
-              <td>바닥 분실 핀 점검</td>
+              <td>• 핵심 키워드(${m.recapKeywords.join(', ')}) 정리, <strong>전원 OFF·부품통 정리</strong>, <strong>다음 수업 전 로봇 분해해서 부품통에 담아 오기 안내</strong>, 미션 스탬프</td>
+              <td>바닥 분실 핀·분해 약속 점검</td>
             </tr>
           </tbody>
         </table>
@@ -1662,21 +1665,23 @@
         ...m.principleSteps.map((s) => `  - ${s.step} ${s.title}: ${s.desc}`),
         `  - 1분 실험: ${m.experimentTitle} (${m.experimentDesc})`,
         ``,
-        `6. 로봇 집중 조립 (25~55분 / 30분 / Elaborate)`,
+        `6. 로봇 집중 조립 (20~60분 / 40분 / Elaborate)`,
         ...m.assemblyTips.map((t, i) => `  ${i + 1}) ${t}`),
         `  [트러블슈팅]`,
         ...m.debug.map((d) => `  - ${d[0]} => ${d[1]}`),
         `  [수준별 지도] 저학년: ${m.diffGuide.low} / 고학년: ${m.diffGuide.high}`,
         ``,
-        `7. 반짝 O/X 퀴즈 (55~60분 / Evaluate)`,
+        `7. 반짝 O/X 퀴즈 (60~64분 / 4분 / Evaluate)`,
         ...m.quizzes.map((q, i) => `  Q${i + 1}. ${q.q} -> 정답: ${q.a} (${q.explain})`),
         ``,
-        `8. 완성 로봇 게임 (60~75분 / 15분 / Elaborate): ${m.gameTitle}`,
+        `8. 완성 로봇 게임 (64~75분 / 11분 / Elaborate): ${m.gameTitle}`,
         ...m.gameRounds.map((r) => `  - ${r.name}: ${r.desc}`),
         `  - 안전 약속: ${m.gameSafety}`,
         ``,
-        `9. 마무리 (75~80분 / Evaluate)`,
+        `9. 마무리 · 부품정리 · 분해안내 (75~80분 / 5분 / Evaluate)`,
         ` - 핵심 키워드: ${m.recapKeywords.join(', ')}`,
+        ` - 부품 정리: 스위치 OFF, 바닥·책상 핀 줍기, 남은 부품·핀툴 부품통 칸별 정리`,
+        ` - 다음 시간 안내: 완성 로봇은 집에서 가족들과 재미있게 논 뒤, 다음 수업 전까지 분해해서 부품통에 담아 오기!`,
         ``,
         `[학부모 알림장 문구]`,
         m.parentMsg
@@ -1959,8 +1964,8 @@
       checkedTips.clear();
       revealedQuizzes.clear();
       stopAssemblyTimer();
-      assemblySeconds = 30 * 60;
-      assemblyTotal = 30 * 60;
+      assemblySeconds = 40 * 60;
+      assemblyTotal = 40 * 60;
       stopGameTimer();
       gameSeconds = 3 * 60;
       gameTotal = 3 * 60;
@@ -2035,7 +2040,7 @@
     function toggleAssemblyTimer() {
       if (assemblyInterval) { stopAssemblyTimer(); renderSlide(); }
       else {
-        if (assemblySeconds <= 0) { assemblySeconds = 30 * 60; assemblyTotal = 30 * 60; }
+        if (assemblySeconds <= 0) { assemblySeconds = 40 * 60; assemblyTotal = 40 * 60; }
         SoundFX.pop();
         assemblyInterval = setInterval(() => {
           assemblySeconds--;
@@ -2043,7 +2048,7 @@
           if (assemblySeconds <= 0) {
             stopAssemblyTimer();
             SoundFX.timerDone();
-            showToast('⏰ 30분 조립 시간이 완료되었습니다! 이제 O/X 퀴즈로 이동해요!');
+            showToast('⏰ 40분 조립 시간이 완료되었습니다! 이제 O/X 퀴즈로 이동해요!');
             renderSlide();
           }
         }, 1000);

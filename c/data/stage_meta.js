@@ -212,15 +212,15 @@ window.STAGE_META = {
 };
 
 window.SLIDE_STAGES = [
-  { idx: 0, short: '1. 도입',     time: '0~5분 (5분)',   phase: 'Engage · 도입' },
-  { idx: 1, short: '2. 스토리',   time: '5~11분 (6분)',  phase: 'Explore · 탐구' },
-  { idx: 2, short: '3. 깜짝비밀', time: '11~15분 (4분)', phase: 'Explore · 발견' },
-  { idx: 3, short: '4. 유튜브',   time: '15~20분 (5분)', phase: 'Explain · 영상' },
-  { idx: 4, short: '5. 과학원리', time: '20~25분 (5분)', phase: 'Explain · 실험' },
-  { idx: 5, short: '6. 30분조립', time: '25~55분 (30분)', phase: 'Elaborate · 제작' },
-  { idx: 6, short: '7. OX퀴즈',   time: '55~60분 (5분)', phase: 'Evaluate · 확인' },
-  { idx: 7, short: '8. 로봇게임', time: '60~75분 (15분)', phase: 'Elaborate · 경기' },
-  { idx: 8, short: '9. 마무리',   time: '75~80분 (5분)', phase: 'Evaluate · 성찰' }
+  { idx: 0, short: '1. 도입',     time: '0~4분 (4분)',    phase: 'Engage · 도입' },
+  { idx: 1, short: '2. 스토리',   time: '4~9분 (5분)',    phase: 'Explore · 탐구' },
+  { idx: 2, short: '3. 깜짝비밀', time: '9~12분 (3분)',   phase: 'Explore · 발견' },
+  { idx: 3, short: '4. 유튜브',   time: '12~16분 (4분)',  phase: 'Explain · 영상' },
+  { idx: 4, short: '5. 과학원리', time: '16~20분 (4분)',  phase: 'Explain · 실험' },
+  { idx: 5, short: '6. 40분조립', time: '20~60분 (40분)', phase: 'Elaborate · 제작' },
+  { idx: 6, short: '7. OX퀴즈',   time: '60~64분 (4분)',  phase: 'Evaluate · 확인' },
+  { idx: 7, short: '8. 로봇게임', time: '64~75분 (11분)', phase: 'Elaborate · 경기' },
+  { idx: 8, short: '9. 마무리',   time: '75~80분 (5분)',  phase: 'Evaluate · 정리·분해안내' }
 ];
 
 window.buildLesson = function(stageKey, idx, r) {
@@ -261,8 +261,12 @@ window.buildLesson = function(stageKey, idx, r) {
     { level: '하 (노력)', desc: `조립 단계에서 도움이 필요하나, 흥미를 가지고 끝까지 완성하여 작동 원리를 체험함.` }
   ];
 
+  const isTwoWeekPart1 = r.n.endsWith(' 1');
+  const disassembleNote = isTwoWeekPart1
+    ? `※ 이번 모형은 2주 완성 대형 프로젝트(1차시)이므로 분해하지 않고 다음 주에 이어서 조립합니다!`
+    : `※ 집에서 완성한 로봇을 충분히 가지고 논 뒤, 다음 수업 전까지 핀툴로 분해해서 부품통에 모두 담아 보내주세요!`;
   const parentMsg = r.parentMsg ||
-    `[코어로봇테크닉 ${st.short} ${id}차시 수업 안내]\n안녕하세요, 학부모님! 오늘 우리 아이들은 '${r.n}' 로봇을 직접 제작하며 [${r.b}] 원리를 탐구했습니다.\n1분 즉석 실험('${r.ex[0]}')으로 원리를 몸소 체험한 뒤, 30분 집중 조립과 '${r.gm[0]}' 팀 미션까지 멋지게 완수했답니다.\n집에서도 아이가 완성한 로봇의 원리를 이야기할 수 있도록 "오늘 만든 ${shortName}은 어떤 원리로 움직여?"라고 물어봐 주세요! 😊`;
+    `[코어로봇테크닉 ${st.short} ${id}차시 수업 안내]\n안녕하세요, 학부모님! 오늘 우리 아이들은 '${r.n}' 로봇을 직접 제작하며 [${r.b}] 원리를 탐구했습니다.\n1분 즉석 실험('${r.ex[0]}')으로 원리를 몸소 체험한 뒤, 40분 집중 조립과 '${r.gm[0]}' 팀 미션까지 멋지게 완수했답니다.\n집에서도 아이가 완성한 로봇의 원리를 이야기할 수 있도록 "오늘 만든 ${shortName}은 어떤 원리로 움직여?"라고 물어봐 주세요! 😊\n${disassembleNote}`;
 
   const lessonKey = `${stageKey}_${id}`;
   const curatedVideos = (window.CORE_ROBOT_VIDEOS && window.CORE_ROBOT_VIDEOS[lessonKey]) || [];
@@ -308,8 +312,8 @@ window.buildLesson = function(stageKey, idx, r) {
     gameTitle: r.gm[0],
     gameSubtitle: r.gm[1],
     gameRounds: [
-      { name: `ROUND 1 · ${r.gm[2]} (5분)`, desc: r.gm[3] },
-      { name: `ROUND 2 · ${r.gm[4]} (10분)`, desc: r.gm[5] }
+      { name: `ROUND 1 · ${r.gm[2]} (4분)`, desc: r.gm[3] },
+      { name: `ROUND 2 · ${r.gm[4]} (7분)`, desc: r.gm[5] }
     ],
     gameSafety: r.gm[6] || '로봇이 책상 아래로 떨어지지 않게 안전 가드를 만들고, 전선과 회전 부품에 손가락을 대지 않아요!',
     recapKeywords: r.kw,
@@ -319,10 +323,10 @@ window.buildLesson = function(stageKey, idx, r) {
       `"선물 카드를 하나씩 눌러볼까요? 열기 전에 어떤 비밀이 숨어 있을지 먼저 추측해 보세요!"`,
       `"상황에 맞는 추천 영상 4개 중 1~2개를 골라 바로 재생해 볼게요! 영상을 보고 아래 두 가지 질문으로 생각을 나눠 봅시다!"`,
       `"우리 '${r.n}'이 움직이는 핵심 원리는 '${r.prT}'예요! 다 같이 1분 즉석 실험 '${r.ex[0]}'을 해볼까요?"`,
-      `"30분 집중 조립 타이머를 시작합니다! 부품 수량을 먼저 확인하고, 핀툴을 안전하게 사용하며 조립 약속 4가지를 체크해 봐요!"`,
+      `"40분 집중 조립 타이머를 시작합니다! 부품 수량을 먼저 확인하고, 핀툴을 안전하게 사용하며 조립 약속 4가지를 체크하며 차근차근 완성해 봐요!"`,
       `"로봇 완성! 모두 큰 박수~ 머리 위로 O, X를 만들며 반짝 복습 퀴즈 3문제를 풀어 볼까요?"`,
-      `"기다리던 15분 로봇 게임 '${r.gm[0]}' 시간! 먼저 5분 연습·튜닝 후 본선 팀 대결을 진행할게요. 점수판을 주목해 주세요!"`,
-      `"오늘 ${st.short} ${id}차시 정말 최고였어요! 핵심 키워드 3가지를 큰 소리로 읽고, 스위치 OFF·정리 정돈 후 칭찬 도장을 받아 가세요!"`
+      `"기다리던 로봇 게임 '${r.gm[0]}' 시간! 먼저 4분 연습·튜닝 후 7분 본선 팀 대결을 진행할게요. 점수판을 주목해 주세요!"`,
+      `"오늘 ${st.short} ${id}차시 정말 최고였어요! 먼저 스위치 OFF하고 책상·바닥에 떨어진 핀과 남은 부품을 부품통에 깔끔하게 정리해 주세요. 그리고 중요한 약속! 오늘 만든 '${r.n}'은 집에서 가족들과 재미있게 가지고 논 뒤, 다음 수업 시간 전까지 핀툴로 안전하게 분해해서 부품통에 모두 담아 가져와야 다음 로봇을 만들 수 있어요! 꼭 기억하고 칭찬 도장 받아 가세요!"`
     ]
   };
 };
