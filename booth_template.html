@@ -18,7 +18,13 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="다함께 로봇 사커 (10인용) - 상상만들기 로봇 체험 프로그램">
   <meta property="og:description" content="다수의 인원이 2개 팀으로 나뉘어 소형 로봇으로 즐기는 대규모 협동 축구 경기.">
-  <meta property="og:image" content="images/booth-soccer-og.jpg">
+  <meta property="og:image" content="https://ssmakerplay.co.kr/image/img63.jpg">
+  <meta property="og:url" content="https://ssmakerplay.co.kr/booth_template.html">
+  <link rel="canonical" href="https://ssmakerplay.co.kr/booth_template.html">
+
+  <!-- Pretendard Webfont -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
@@ -98,7 +104,7 @@
         
         <!-- 로고: 상상만들기 (image/ssmaker_logo.png 적용) -->
         <a href="index.html" class="flex items-center gap-3 flex-shrink-0 group">
-          <img src="image/ssmaker_logo.png" alt="상상만들기 SSMAKER" class="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform" onerror="this.onerror=null; this.src='images/ssmaker_logo.png';">
+          <img src="image/ssmaker_logo.png" alt="상상만들기 SSMAKER" class="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform">
           <div class="hidden sm:block border-l border-slate-200 pl-3">
             <p class="text-xs font-black text-slate-800 leading-tight">로봇대회 &amp; 체험부스</p>
             <p class="text-[10px] text-slate-500 font-semibold leading-tight">위탁 운영 전문 기업</p>
@@ -278,7 +284,7 @@
           
           <div class="lg:col-span-6 space-y-4">
             <div class="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-950 flex items-center justify-center group min-h-[340px] sm:min-h-[460px]">
-              <img id="booth-main-img" src="image/img63.jpg" alt="부스 현장 사진" class="w-full h-80 sm:h-[460px] object-contain group-hover:scale-[1.01] transition-transform duration-500" onerror="this.onerror=null; this.src='images/img63.jpg';">
+              <img id="booth-main-img" src="image/img63.jpg" alt="부스 현장 사진" class="w-full h-80 sm:h-[460px] object-contain group-hover:scale-[1.01] transition-transform duration-500">
               <div class="absolute bottom-0 inset-x-0 bg-slate-900/85 backdrop-blur-md text-white text-xs font-semibold px-4 py-2.5 flex items-center justify-between gap-2 border-t border-slate-800">
                 <div class="flex items-center gap-2 truncate">
                   <i class="fa-solid fa-camera text-brand-400"></i>
@@ -366,6 +372,8 @@
                   <span>무중단 배터리 교체 시스템</span>
                 </div>
               </div>
+
+              <div id="overview-links" class="hidden pt-3 border-t border-slate-100 flex flex-wrap gap-2"></div>
 
             </div>
           </div>
@@ -709,7 +717,7 @@
         
         <div class="md:col-span-5 space-y-3">
           <div class="flex items-center gap-3">
-            <img src="image/ssmaker_logo.png" onerror="this.src='images/ssmaker_logo.png'" alt="상상만들기" class="h-9 w-auto bg-white/95 p-1 rounded-md">
+            <img src="image/ssmaker_logo.png" alt="상상만들기" class="h-9 w-auto bg-white/95 p-1 rounded-md">
             <div>
               <span class="text-xl font-black text-white tracking-tight">상상만들기</span>
               <span class="text-xs font-bold text-brand-400 ml-1">SSMAKER</span>
@@ -1333,6 +1341,10 @@
           { title: 'PC 없는 안전한 언플러그드 코딩', desc: '스크린 노출 없이 버튼과 방향 카드로 논리적 절차성을 익히는 교육' },
           { title: '케이로봇 루미 핵심 펌웨어 탑재', desc: '상상만들기가 R&D 개발한 15가지 스마트 내장 프로그램 보드' },
           { title: '유아 및 초등 저학년 맞춤 교재', desc: '동화 속 미로 탈출과 보물찾기 스토리텔링 미션 매트 제공' }
+        ],
+        relatedLinks: [
+          { label: '루미 언플러그드·엔트리 가이드', url: 'rumi/index.html', icon: 'fa-puzzle-piece', style: 'bg-emerald-600 hover:bg-emerald-700 text-white' },
+          { label: '루미 15차시 예시 교안', url: 'rumi/lesson-plan.html', icon: 'fa-book-open', style: 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200' }
         ]
       },
       '24': {
@@ -1463,6 +1475,11 @@
           { title: '자체 제작한 8 in 1 키트 사용', desc: '상상만들기가 자체 제작한 8 in 1 로봇 키트로 8가지 다양한 형태를 조립' },
           { title: '전력 및 설비 불필요', desc: '배터리 구동으로 행사장 내 전기 및 별도 설비 공사 없이 즉시 운영 가능' },
           { title: '초등 전 학년 맞춤 메이커 교육', desc: '전문 강사 스탭 4명이 1:1로 지도하여 초등 전 학년 누구나 쉽고 안전하게 완성' }
+        ],
+        relatedLinks: [
+          { label: '8in1 키트 상세 (8종 모델)', url: 'https://corerobot.co.kr/kit-8in1.html', icon: 'fa-cubes', style: 'bg-orange-500 hover:bg-orange-600 text-white', external: true },
+          { label: '8in1 80분 수업 슬라이드', url: 'https://corerobot.co.kr/8/', icon: 'fa-display', style: 'bg-slate-900 hover:bg-slate-800 text-white', external: true },
+          { label: '코어로봇 공식 홈페이지', url: 'https://corerobot.co.kr/', icon: 'fa-robot', style: 'bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300', external: true }
         ]
       },
       '29': {
@@ -1504,6 +1521,11 @@
           { title: '자체 제작한 8 in 1 키트 사용', desc: '상상만들기가 자체 제작한 고품질 8 in 1 키트를 합리적인 비용으로 구입 소장' },
           { title: '전력 및 설비 불필요', desc: '배터리 구동 완제품으로 행사장 전기 및 설비 필요 없이 유연한 부스 운영' },
           { title: '초등 전 학년 완성품 소장', desc: '초등 전 학년 눈높이에 맞춘 1:1 조립 지도와 완성품 영구 소장으로 만족도 극대화' }
+        ],
+        relatedLinks: [
+          { label: '8in1 키트 상세 (8종 모델)', url: 'https://corerobot.co.kr/kit-8in1.html', icon: 'fa-cubes', style: 'bg-orange-500 hover:bg-orange-600 text-white', external: true },
+          { label: '8in1 80분 수업 슬라이드', url: 'https://corerobot.co.kr/8/', icon: 'fa-display', style: 'bg-slate-900 hover:bg-slate-800 text-white', external: true },
+          { label: '쇼핑몰 키트 구매', url: 'https://www.ssmaker.co.kr/goods/goods_list.php?cateCd=016', icon: 'fa-bag-shopping', style: 'bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300', external: true }
         ]
       },
       '30': {
@@ -1669,7 +1691,7 @@
       const gallery = document.getElementById('booth-gallery');
 
       const isDrone = (data.num === '01');
-      const defaultImg = isDrone ? 'image/img27.jpg' : 'images/booth-soccer-main.jpg';
+      const defaultImg = isDrone ? 'image/img27.jpg' : 'image/img63.jpg';
       const mainSrc = data.mainImage || defaultImg;
       const defaultCap = isDrone ? '실제 행사 현장: 1:1 드론 비행 조종 지도 및 LED 링 통과 코스' : `실제 축제 현장 부스 운영 (${data.name})`;
 
@@ -1726,7 +1748,7 @@
           }
           gallery.innerHTML = data.gallery.map(g => `
             <div onclick="setMainImage('${g.src}', '${g.title}')" class="group relative rounded-xl overflow-hidden border-2 border-slate-200 hover:border-brand-500 cursor-pointer shadow-sm transition-all bg-slate-900 flex items-center justify-center aspect-[4/3] sm:aspect-[16/10]">
-              <img src="${g.src}" alt="${g.title}" class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-300">
+              <img src="${g.src}" alt="${g.title}" class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent flex flex-col justify-end p-2 pointer-events-none">
                 <span class="text-[11px] font-bold text-white leading-tight flex items-center gap-1">
                   <i class="fa-solid fa-magnifying-glass-plus text-brand-300 text-[10px]"></i> ${g.title}
@@ -1805,6 +1827,22 @@
             <span>${b.text}</span>
           </div>
         `).join('');
+      }
+
+      // 연계 교육자료 / 공식 사이트 버튼
+      const ovLinks = document.getElementById('overview-links');
+      if (ovLinks) {
+        if (data.relatedLinks && data.relatedLinks.length > 0) {
+          ovLinks.classList.remove('hidden');
+          ovLinks.innerHTML = data.relatedLinks.map(l => {
+            const extAttrs = l.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+            const arrowIcon = l.external ? 'fa-arrow-up-right-from-square' : 'fa-arrow-right';
+            return `<a href="${l.url}"${extAttrs} class="px-3.5 py-2 rounded-xl text-xs font-bold transition-colors inline-flex items-center gap-1.5 ${l.style}"><i class="fa-solid ${l.icon} text-[11px]"></i><span>${l.label}</span><i class="fa-solid ${arrowIcon} text-[10px] opacity-80"></i></a>`;
+          }).join('');
+        } else {
+          ovLinks.classList.add('hidden');
+          ovLinks.innerHTML = '';
+        }
       }
 
       // 핵심 특징 3개 그리드
